@@ -1,0 +1,109 @@
+---
+title: "Módulos do Curso"
+subtitle: "Mapa completo do curso de R para Ciências Sociais"
+---
+
+## Visão Geral
+
+O curso está organizado em **10 módulos** divididos em três partes progressivas. Cada módulo inclui código executável, exemplos práticos e exercícios.
+
+::: {.callout-tip}
+## Como usar
+Recomendamos seguir os módulos na ordem, mas você pode pular para tópicos específicos se já tiver o conhecimento prévio.
+:::
+
+---
+
+## Parte I: Fundamentos {#fundamentos}
+
+A base necessária para trabalhar com R. Ideal para quem nunca programou.
+
+::: {.module-card .fundamentos}
+### [1. O Básico do R](01-basico.qmd)
+Tipos de dados, objetos, importação e exportação de arquivos.
+
+[📊 Tempo estimado: 2 horas]{.meta}
+:::
+
+::: {.module-card .fundamentos}
+### [2. Tidyverse](02-tidyverse.qmd)
+Manipulação de dados com dplyr: pipes, filtragem, agrupamento e transformações.
+
+[📊 Tempo estimado: 2 horas]{.meta}
+:::
+
+::: {.module-card .fundamentos}
+### [3. Compreendendo Dados](03-compreensao.qmd)
+Estatísticas descritivas e visualizações exploratórias.
+
+[📊 Tempo estimado: 2 horas]{.meta}
+:::
+
+---
+
+## Parte II: Análises Estatísticas {#analises}
+
+Técnicas estatísticas aplicadas à pesquisa social.
+
+::: {.module-card .analises}
+### [4. Análises Básicas](04-analises.qmd)
+Testes t, ANOVA, correlação e regressão linear.
+
+[📊 Tempo estimado: 2 horas]{.meta}
+:::
+
+::: {.module-card .analises}
+### [5. Modelos Lineares Generalizados](05-glm.qmd)
+Regressão logística, Poisson e modelos beta.
+
+[📊 Tempo estimado: 2 horas]{.meta}
+:::
+
+::: {.module-card .analises}
+### [6. Modelos Multinível](06-multinivel.qmd)
+GEE e modelos de efeitos mistos.
+
+[📊 Tempo estimado: 2 horas]{.meta}
+:::
+
+::: {.module-card .analises}
+### [7. Outras Técnicas](07-outras-tecnicas.qmd)
+Análise de mediação, SEM e introdução a Machine Learning.
+
+[📊 Tempo estimado: 2 horas]{.meta}
+:::
+
+---
+
+## Parte III: Tópicos Avançados {#avancado}
+
+Habilidades avançadas para pesquisadores.
+
+::: {.module-card .avancado}
+### [8. Funções](08-funcoes.qmd)
+Criando suas próprias funções e automatizando tarefas.
+
+[📊 Tempo estimado: 1.5 horas]{.meta}
+:::
+
+::: {.module-card .avancado}
+### [9. Visualização Avançada](09-visualizacao.qmd)
+ggplot2 avançado: facetas, temas, anotações e exportação.
+
+[📊 Tempo estimado: 2.5 horas]{.meta}
+:::
+
+::: {.module-card .avancado}
+### [10. Text Mining](10-textmining.qmd)
+Análise de texto com tidytext: tokenização, frequências e word clouds.
+
+[📊 Tempo estimado: 2 horas]{.meta}
+:::
+
+---
+
+## Materiais de Apoio
+
+- [📥 Downloads](../recursos/downloads.qmd) — Slides PDF e datasets
+- [✏️ Exercícios](../recursos/exercicios.qmd) — Exercícios compilados de todos os módulos
+- [❓ FAQ](../recursos/faq.qmd) — Dúvidas frequentes e erros comuns

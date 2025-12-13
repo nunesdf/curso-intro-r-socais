@@ -1,0 +1,401 @@
+::: {.callout-note}
+## Objetivos de Aprendizagem
+
+Ao final deste capítulo, você será capaz de:
+
+- Entender os principais tipos de objetos em R
+- Criar e manipular vetores, fatores e data frames
+- Importar dados de diferentes formatos (CSV, Excel, SPSS, Stata)
+- Exportar seus dados e resultados
+- Identificar e corrigir erros comuns
+:::
+
+## Objetos em R: A Metáfora da Mesa
+
+Para entender como o R funciona, imagine objetos do mundo real. Uma mesa, por exemplo, é ótima para comer, escrever e razoável para sentar. Mas é péssima para te levar de São Paulo a Salvador.
+
+Da mesma forma, **objetos em R** são úteis para algumas coisas e não para outras. Objetos são como interagimos com os dados, os analisamos e geramos saídas.
+
+Vamos discutir os objetos mais importantes para trabalhar com dados:
+
+- **Vetores**: Sequências de valores do mesmo tipo
+- **Fatores**: Variáveis categóricas
+- **Data Frames**: Tabelas de dados (como planilhas)
+- **Listas**: Coleções de objetos diversos
+
+## Vetores
+
+Um **vetor** é a estrutura mais básica do R. É uma sequência de elementos do mesmo tipo.
+
+### Criando vetores
+
+Use a função `c()` (de "concatenar") para criar vetores:
+
+```{r}
+# Vetor numérico
+idades <- c(25, 32, 45, 28, 51)
+idades
+
+# Vetor de caracteres
+nomes <- c("Maria", "João", "Ana", "Pedro")
+nomes
+
+# Vetor lógico
+empregado <- c(TRUE, FALSE, TRUE, TRUE)
+empregado
+```
+
+### Operações com vetores
+
+O R realiza operações elemento por elemento:
+
+```{r}
+# Matemática vetorizada
+idades + 10        # Adiciona 10 a cada idade
+idades * 2         # Multiplica cada idade por 2
+
+# Estatísticas básicas
+mean(idades)       # Média
+sd(idades)         # Desvio padrão
+sum(idades)        # Soma
+length(idades)     # Número de elementos
+```
+
+### Acessando elementos
+
+Use colchetes `[]` para acessar elementos específicos:
+
+```{r}
+idades[1]          # Primeiro elemento
+idades[2:4]        # Elementos 2 a 4
+idades[c(1, 3, 5)] # Elementos 1, 3 e 5
+idades[-2]         # Todos exceto o segundo
+```
+
+## Fatores
+
+**Fatores** são usados para representar variáveis categóricas. Eles são essenciais para análises estatísticas em R.
+
+```{r}
+# Criando um fator a partir de números
+classe <- c(1, 3, 2, 1, 1, 2, 1, 3, 4, 2)
+classe <- factor(classe,
+  labels = c("baixa", "media_baixa", "media_alta", "alta")
+)
+classe
+```
+
+::: {.callout-tip}
+## Por que usar fatores?
+
+Fatores permitem que o R:
+
+1. Reconheça a variável como categórica em análises
+2. Ordene corretamente em gráficos e tabelas
+3. Use automaticamente dummies em regressões
+:::
+
+### Fatores ordenados
+
+Para variáveis ordinais (com ordem significativa):
+
+```{r}
+escolaridade <- factor(
+  c("fundamental", "medio", "superior", "medio", "fundamental"),
+  levels = c("fundamental", "medio", "superior"),
+  ordered = TRUE
+)
+escolaridade
+
+# Agora podemos comparar
+escolaridade[1] < escolaridade[3]
+```
+
+## Data Frames
+
+**Data frames** são tabelas de dados, a estrutura mais utilizada para análise. Cada coluna é uma variável e cada linha é uma observação.
+
+### Criando data frames
+
+```{r}
+# Criando dados simulados de uma pesquisa sociológica
+df <- data.frame(
+  id = 1:5,
+  idade = c(25, 32, 45, 28, 51),
+  sexo = c("F", "M", "F", "M", "F"),
+  renda = c(2500, 4800, 3200, 5500, 2800),
+  escolaridade = c(12, 16, 14, 18, 11)
+)
+df
+```
+
+### Explorando data frames
+
+```{r}
+# Estrutura do data frame
+str(df)
+
+# Primeiras linhas
+head(df)
+
+# Resumo estatístico
+summary(df)
+
+# Dimensões (linhas x colunas)
+dim(df)
+nrow(df)
+ncol(df)
+
+# Nomes das variáveis
+names(df)
+```
+
+### Acessando variáveis
+
+Existem três formas principais:
+
+```{r}
+# Usando $
+df$idade
+
+# Usando [[ ]]
+df[["idade"]]
+
+# Usando [ , ]
+df[, "idade"]
+df[, 2]  # pela posição
+```
+
+### Filtrando linhas
+
+```{r}
+# Pessoas com mais de 30 anos
+df[df$idade > 30, ]
+
+# Mulheres
+df[df$sexo == "F", ]
+
+# Renda acima de 3000
+df[df$renda > 3000, ]
+```
+
+### Criando novas variáveis
+
+```{r}
+# Renda per capita (assumindo 3 pessoas por domicílio)
+df$renda_percapita <- df$renda / 3
+df
+
+# Faixa etária
+df$faixa_etaria <- ifelse(df$idade < 30, "Jovem",
+  ifelse(df$idade < 50, "Adulto", "Maduro"))
+df
+```
+
+## Listas
+
+**Listas** podem conter objetos de diferentes tipos e tamanhos. São úteis para armazenar resultados de análises.
+
+```{r}
+# Criando uma lista
+minha_lista <- list(
+  numeros = c(1, 2, 3),
+  texto = "Hello",
+  dataframe = df[1:2, ],
+  logico = TRUE
+)
+minha_lista
+
+# Acessando elementos
+minha_lista$numeros
+minha_lista[[1]]
+minha_lista[["texto"]]
+```
+
+## Importando Dados
+
+Na prática, você raramente digitará dados manualmente. Vamos aprender a importar de diferentes fontes.
+
+### Arquivos CSV
+
+O formato mais comum e universal:
+
+```{r}
+#| eval: false
+# Usando base R
+dados <- read.csv("meu_arquivo.csv")
+
+# Usando readr (mais rápido e robusto)
+library(readr)
+dados <- read_csv("meu_arquivo.csv")
+```
+
+::: {.callout-warning}
+## Atenção ao separador decimal
+
+No Brasil, usamos vírgula como separador decimal. Se seu CSV usa vírgula:
+
+```{r}
+#| eval: false
+# Para CSVs brasileiros
+dados <- read.csv2("arquivo.csv")  # Usa ; como separador de campo
+```
+:::
+
+### Arquivos do Excel
+
+```{r}
+#| eval: false
+library(readxl)
+dados <- read_excel("arquivo.xlsx", sheet = 1)
+```
+
+### Arquivos do SPSS
+
+```{r}
+#| eval: false
+library(haven)
+dados <- read_sav("arquivo.sav")
+```
+
+### Arquivos do Stata
+
+```{r}
+#| eval: false
+library(haven)
+dados <- read_dta("arquivo.dta")
+```
+
+### Arquivos RData
+
+O formato nativo do R:
+
+```{r}
+#| eval: false
+# Carregar
+load("dados.RData")
+
+# Salvar
+save(df, file = "meus_dados.RData")
+```
+
+## Exportando Dados
+
+Após suas análises, você pode querer exportar os resultados:
+
+```{r}
+#| eval: false
+# Para CSV
+write.csv(df, "resultados.csv", row.names = FALSE)
+
+# Para Excel
+library(writexl)
+write_xlsx(df, "resultados.xlsx")
+
+# Para Stata
+library(haven)
+write_dta(df, "resultados.dta")
+```
+
+## Obtendo Ajuda
+
+Quando tiver dúvidas sobre uma função:
+
+```{r}
+#| eval: false
+?mean              # Documentação da função mean
+help(mean)         # Equivalente
+??regression       # Busca por "regression"
+```
+
+## Erros Comuns
+
+### Erro 1: Objeto não encontrado
+
+```{r}
+#| error: true
+# ERRADO - objeto y não existe
+print(y)
+```
+
+**Solução**: Verifique se você executou a linha que cria o objeto antes de usá-lo.
+
+### Erro 2: Parênteses desbalanceados
+
+```{r}
+#| eval: false
+# ERRADO - falta fechar parênteses
+c(1, 2, 3
+
+# CERTO  
+c(1, 2, 3)
+```
+
+**Dica**: O RStudio destaca parênteses correspondentes. Se um parêntese ficar vermelho, está faltando o par!
+
+### Erro 3: Pacote não carregado
+
+```{r}
+#| error: true
+#| eval: false
+# Isso dá erro se o pacote não foi carregado
+read_csv("arquivo.csv")
+```
+
+**Solução**: Sempre carregue os pacotes no início do script:
+
+```{r}
+#| eval: false
+library(readr)
+read_csv("arquivo.csv")
+```
+
+### Erro 4: Aspas não fechadas
+
+```{r}
+#| eval: false
+# ERRADO
+nome <- "Maria
+
+# CERTO
+nome <- "Maria"
+```
+
+## Exercícios {.unnumbered}
+
+### Exercício 1
+
+Crie um vetor chamado `notas` com as seguintes notas de uma turma: 7.5, 8.0, 6.5, 9.0, 5.5, 7.0. Depois:
+
+a) Calcule a média da turma
+b) Encontre a nota máxima e mínima
+c) Quantos alunos tiraram acima de 7?
+
+### Exercício 2
+
+Crie um data frame chamado `alunos` com 5 estudantes fictícios contendo:
+
+- Nome
+- Idade
+- Curso (use fator: "Sociologia", "Ciência Política", "Antropologia")
+- Nota final
+
+Depois, filtre apenas os alunos de Sociologia.
+
+### Exercício 3
+
+Se você tem um arquivo de dados de pesquisa (CSV, Excel, ou SPSS), tente importá-lo para o R e explore usando `str()`, `head()` e `summary()`.
+
+## Resumo do Capítulo {.unnumbered}
+
+Neste capítulo, aprendemos:
+
+- **Vetores** são sequências de valores do mesmo tipo
+- **Fatores** representam variáveis categóricas
+- **Data frames** são tabelas de dados (estrutura principal para análise)
+- **Listas** armazenam objetos diversos
+- R pode importar dados de CSV, Excel, SPSS, Stata e outros formatos
+- Use `?funcao` para obter ajuda
+- Erros comuns incluem objetos não definidos, parênteses desbalanceados e pacotes não carregados
+
+No próximo capítulo, aprenderemos a manipular dados de forma eficiente usando o **tidyverse**.

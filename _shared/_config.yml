@@ -1,0 +1,60 @@
+## Configuração Centralizada do Curso
+## Introdução ao R para Ciências Sociais
+
+curso:
+  titulo: "Introdução ao R para Ciências Sociais"
+  subtitulo: "Um Guia Prático para Sociólogos"
+  autor: "Daniel Nunes"
+  instituicao: "Universidade de Brasília"
+  ano: 2025
+  data: "Dezembro 2025"
+  
+repositorio:
+  github: "leomartinsjf/intro-r-ciencias-sociais"
+  url: "https://github.com/leomartinsjf/intro-r-ciencias-sociais"
+
+licenca:
+  tipo: "CC BY-NC-SA 4.0"
+  url: "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+
+modulos:
+  - id: "01-basico"
+    titulo: "O Básico do R"
+    duracao: "2 horas"
+    parte: 1
+  - id: "02-tidyverse"
+    titulo: "Tidyverse"
+    duracao: "2 horas"
+    parte: 1
+  - id: "03-compreensao"
+    titulo: "Compreendendo Dados"
+    duracao: "2 horas"
+    parte: 1
+  - id: "04-analises"
+    titulo: "Análises Básicas"
+    duracao: "2 horas"
+    parte: 2
+  - id: "05-glm"
+    titulo: "Modelos Lineares Generalizados"
+    duracao: "2 horas"
+    parte: 2
+  - id: "06-multinivel"
+    titulo: "Modelos Multinível"
+    duracao: "2 horas"
+    parte: 2
+  - id: "07-outras-tecnicas"
+    titulo: "Outras Técnicas"
+    duracao: "2 horas"
+    parte: 2
+  - id: "08-funcoes"
+    titulo: "Funções"
+    duracao: "1.5 horas"
+    parte: 3
+  - id: "09-visualizacao"
+    titulo: "Visualização Avançada"
+    duracao: "2.5 horas"
+    parte: 3
+  - id: "10-textmining"
+    titulo: "Text Mining"
+    duracao: "2 horas"
+    parte: 3

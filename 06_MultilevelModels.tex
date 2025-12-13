@@ -1,0 +1,737 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+  11pt,
+  ignorenonframetext,
+]{beamer}
+\newif\ifbibliography
+\usepackage{pgfpages}
+\setbeamertemplate{caption}[numbered]
+\setbeamertemplate{caption label separator}{: }
+\setbeamercolor{caption name}{fg=normal text.fg}
+\beamertemplatenavigationsymbolsempty
+% remove section numbering
+\setbeamertemplate{part page}{
+  \centering
+  \begin{beamercolorbox}[sep=16pt,center]{part title}
+    \usebeamerfont{part title}\insertpart\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{section page}{
+  \centering
+  \begin{beamercolorbox}[sep=12pt,center]{section title}
+    \usebeamerfont{section title}\insertsection\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{subsection page}{
+  \centering
+  \begin{beamercolorbox}[sep=8pt,center]{subsection title}
+    \usebeamerfont{subsection title}\insertsubsection\par
+  \end{beamercolorbox}
+}
+% Prevent slide breaks in the middle of a paragraph
+\widowpenalties 1 10000
+\raggedbottom
+\AtBeginPart{
+  \frame{\partpage}
+}
+\AtBeginSection{
+  \ifbibliography
+  \else
+    \frame{\sectionpage}
+  \fi
+}
+\AtBeginSubsection{
+  \frame{\subsectionpage}
+}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\usetheme[]{metropolis}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Capítulo 6: Modelagem Multinível},
+  pdfauthor={Daniel Nunes},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Capítulo 6: Modelagem Multinível}
+\author{Daniel Nunes}
+\date{Dezembro 2025}
+\institute{Universidade de Brasília}
+
+\begin{document}
+\frame{\titlepage}
+
+\begin{frame}[allowframebreaks]
+  \setcounter{tocdepth}{3}
+  \tableofcontents
+\end{frame}
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+\section{Introdução}\label{introduuxe7uxe3o}
+
+\begin{frame}{Boa Citação}
+\protect\phantomsection\label{boa-citauxe7uxe3o}
+\begin{quote}
+``Simplicidade não precede complexidade, mas a segue.''
+
+--- Alan Perlis
+\end{quote}
+\end{frame}
+
+\begin{frame}{Introdução}
+\protect\phantomsection\label{introduuxe7uxe3o-1}
+Dados multinível são mais complexos e não atendem aos pressupostos de
+modelos lineares ou lineares generalizados regulares. Mas com os
+esquemas de modelagem corretos, os resultados podem ser muito
+interpretáveis e acionáveis.
+
+Duas formas poderosas de modelagem multinível são:
+
+\begin{enumerate}
+\tightlist
+\item
+  Equações de Estimação Generalizadas (GEE)
+\item
+  Efeitos mistos (ME; ou seja, modelagem linear hierárquica, modelagem
+  multinível)
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{GEE e ME}
+\protect\phantomsection\label{gee-e-me}
+Similaridades:
+
+\begin{itemize}
+\tightlist
+\item
+  ambos tentam controlar a falta de independência dentro de clusters,
+  embora façam isso de maneiras diferentes.
+\item
+  construídos sobre regressão linear, o que os torna flexíveis e
+  poderosos para encontrar relações nos dados.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{GEE e ME}
+\protect\phantomsection\label{gee-e-me-1}
+Diferenças:
+
+\begin{itemize}
+\tightlist
+\item
+  A interpretação é um pouco diferente entre os dois.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    GEE é um modelo de média populacional (ex: marginal) enquanto ME é
+    específico ao sujeito. Em outras palavras, \emph{GEE é o efeito
+    médio} enquanto \emph{ME é o efeito encontrado na pessoa média}.
+  \item
+    Em um modelo linear, esses coeficientes são os mesmos, mas quando
+    usamos diferentes formas como logística ou poisson, esses podem ser
+    bem diferentes (embora na minha experiência geralmente contem uma
+    história similar). - Modelos ME são muito mais complexos que os
+    modelos GEE e podem ter problemas de convergência comparados ao GEE.
+  \end{itemize}
+\item
+  Isso também significa que GEEs são geralmente ajustados muito mais
+  rapidamente.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{GEE e ME}
+\protect\phantomsection\label{gee-e-me-2}
+Ainda assim, a escolha da técnica de modelagem deve ser orientada pelas
+suas hipóteses e não totalmente dependente da velocidade da computação.
+\end{frame}
+
+\begin{frame}{Preparar os Dados}
+\protect\phantomsection\label{preparar-os-dados}
+Para ambas as técnicas de modelagem, queremos nossos dados em formato
+longo.
+
+\begin{itemize}
+\tightlist
+\item
+  O que isso implica é que cada linha é uma observação.
+\item
+  O que isso realmente significa sobre os dados depende dos dados.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Por exemplo, se você tem medidas repetidas, então frequentemente os
+    dados são armazenados em formato largo---uma linha é um indivíduo.
+  \item
+    Para tornar isso longo, queremos que cada ponto de tempo dentro de
+    uma pessoa seja uma linha---um único indivíduo pode ter múltiplas
+    linhas, mas cada linha é uma observação única.
+  \end{itemize}
+\end{itemize}
+
+Os dados da pesquisa estão em formato longo já que estamos trabalhando
+dentro de clusters de bairros nesses dados. Então, cada linha é uma
+observação e cada cluster tem múltiplas linhas.
+\end{frame}
+
+\begin{frame}{Preparar os Dados}
+\protect\phantomsection\label{preparar-os-dados-1}
+\large
+
+Note que embora essas análises sejam dentro de clusters de bairros em
+vez de dentro de sujeitos (ou seja, medidas repetidas), os passos gerais
+serão exatamente os mesmos.
+\end{frame}
+
+\begin{frame}{Lembrete}
+\protect\phantomsection\label{lembrete}
+\large
+
+Este não é um curso de modelagem multinível. Para este curso, vamos
+apenas demonstrar exemplos básicos.
+\end{frame}
+
+\section{Equações de Estimação
+Generalizadas}\label{equauxe7uxf5es-de-estimauxe7uxe3o-generalizadas}
+
+\begin{frame}[fragile]{GEE}
+\protect\phantomsection\label{gee}
+Há dois pacotes, intimamente relacionados, que nos permitem realizar
+modelagem GEE
+
+\begin{enumerate}
+\tightlist
+\item
+  \texttt{gee} e
+\item
+  \texttt{geepack}.
+\end{enumerate}
+
+Estes têm algumas ótimas características e tornam a execução de um
+modelo bastante complexo bem simples.
+
+No entanto, por melhores que sejam, há algumas limitações irritantes.
+\end{frame}
+
+\begin{frame}{GEE}
+\protect\phantomsection\label{gee-1}
+GEEs, em geral, querem algumas informações de você.
+
+\begin{enumerate}
+\tightlist
+\item
+  O resultado e os preditores
+\item
+  Uma estrutura de correlação
+\item
+  Uma variável que são os IDs dos clusters.
+\item
+  A família (ou seja, o tipo de distribuição).
+\end{enumerate}
+
+\emph{Como isso não é longitudinal, mas sim agrupado dentro de bairros,
+assumiremos para esta análise uma estrutura de correlação não
+estruturada. É a mais flexível e temos poder suficiente para ela aqui.}
+\end{frame}
+
+\begin{frame}[fragile]{GEE}
+\protect\phantomsection\label{gee-2}
+Para o \texttt{geepack} funcionar, precisamos filtrar os valores
+ausentes para as variáveis que estarão no modelo.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{df2 }\OtherTok{\textless{}{-}}\NormalTok{ df }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{filter}\NormalTok{(}\FunctionTok{complete.cases}\NormalTok{(alienacao, tamfam, participacao, raca, associacao))}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}{GEE}
+\protect\phantomsection\label{gee-3}
+Vamos construir o modelo com ambos os pacotes (apenas para
+demonstração).
+\end{frame}
+
+\begin{frame}[fragile]{GEE}
+\protect\phantomsection\label{gee-4}
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(gee)}
+\NormalTok{fit\_gee }\OtherTok{\textless{}{-}} \FunctionTok{gee}\NormalTok{(alienacao }\SpecialCharTok{\textasciitilde{}}\NormalTok{ associacao }\SpecialCharTok{+}\NormalTok{ tamfam }\SpecialCharTok{+}\NormalTok{ participacao }\SpecialCharTok{+}\NormalTok{ raca,}
+  \AttributeTok{data =}\NormalTok{ df2,}
+  \AttributeTok{id =}\NormalTok{ df2}\SpecialCharTok{$}\NormalTok{bairro,}
+  \AttributeTok{corstr =} \StringTok{"exchangeable"}
+\NormalTok{)}
+\FunctionTok{summary}\NormalTok{(fit\_gee)}\SpecialCharTok{$}\NormalTok{coef}
+
+\FunctionTok{library}\NormalTok{(geepack)}
+\NormalTok{fit\_geeglm }\OtherTok{\textless{}{-}} \FunctionTok{geeglm}\NormalTok{(alienacao }\SpecialCharTok{\textasciitilde{}}\NormalTok{ associacao }\SpecialCharTok{+}\NormalTok{ tamfam }\SpecialCharTok{+}\NormalTok{ participacao }\SpecialCharTok{+}\NormalTok{ raca,}
+  \AttributeTok{data =}\NormalTok{ df2,}
+  \AttributeTok{id =}\NormalTok{ df2}\SpecialCharTok{$}\NormalTok{bairro,}
+  \AttributeTok{corstr =} \StringTok{"exchangeable"}
+\NormalTok{)}
+\FunctionTok{summary}\NormalTok{(fit\_geeglm)}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}[fragile]{GEE}
+\protect\phantomsection\label{gee-5}
+\tiny
+
+\begin{verbatim}
+##              (Intercept) associacaoCom Associacao                   tamfam 
+##              12.94656806               0.31341001              -0.04461061 
+##             participacao                racaPreta                racaParda 
+##               0.01101485              -1.07889113              -0.44715809 
+##              racaAmarela             racaIndigena 
+##              -3.25574077               0.58522923
+\end{verbatim}
+
+\begin{verbatim}
+##                             Estimate Naive S.E.    Naive z Robust S.E.
+## (Intercept)              12.61091894 1.08962717 11.5736091  1.22560557
+## associacaoCom Associacao -0.10996498 0.69236956 -0.1588241  0.88191131
+## tamfam                   -0.05631355 0.14997774 -0.3754794  0.15402229
+## participacao              0.02474606 0.01216264  2.0345959  0.01483447
+## racaPreta                -1.50557436 1.10879770 -1.3578441  1.17513682
+## racaParda                -0.52193212 0.78362035 -0.6660523  1.01644152
+## racaAmarela              -3.84362126 1.33614368 -2.8766527  1.18535478
+## racaIndigena              0.66346217 3.04996166  0.2175313  3.18704801
+##                            Robust z
+## (Intercept)              10.2895411
+## associacaoCom Associacao -0.1246894
+## tamfam                   -0.3656195
+## participacao              1.6681457
+## racaPreta                -1.2811907
+## racaParda                -0.5134896
+## racaAmarela              -3.2425914
+## racaIndigena              0.2081745
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{GEE}
+\protect\phantomsection\label{gee-6}
+\tiny
+
+\begin{verbatim}
+## 
+## Call:
+## geeglm(formula = alienacao ~ associacao + tamfam + participacao + 
+##     raca, data = df2, id = df2$bairro, corstr = "exchangeable")
+## 
+##  Coefficients:
+##                          Estimate  Std.err    Wald Pr(>|W|)    
+## (Intercept)              12.86439  1.08456 140.692  < 2e-16 ***
+## associacaoCom Associacao  0.29143  0.72748   0.160  0.68871    
+## tamfam                   -0.04879  0.15331   0.101  0.75028    
+## participacao              0.01342  0.01248   1.156  0.28229    
+## racaPreta                -1.17443  1.15435   1.035  0.30897    
+## racaParda                -0.44408  0.83059   0.286  0.59289    
+## racaAmarela              -3.32094  1.13118   8.619  0.00333 ** 
+## racaIndigena              0.60966  3.12520   0.038  0.84533    
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Correlation structure = exchangeable 
+## Estimated Scale Parameters:
+## 
+##             Estimate Std.err
+## (Intercept)    61.74   2.645
+##   Link = identity 
+## 
+## Estimated Correlation Parameters:
+##       Estimate Std.err
+## alpha   0.2354   0.112
+## Number of clusters:   487  Maximum cluster size: 2
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{GEE}
+\protect\phantomsection\label{gee-7}
+O pacote \texttt{gee} não fornece diretamente valores-p, mas fornece os
+escores z, que podem ser usados para encontrar os valores-p.~
+
+O \texttt{geepack} fornece os valores-p da maneira que você verá nas
+funções \texttt{lm()} e \texttt{glm()}.
+
+Esses modelos são interpretados assim como o GLM regular. Ele ajustou
+para as correlações dentro dos clusters e fornece erros padrão e
+valores-p válidos.
+\end{frame}
+
+\section{Efeitos Mistos}\label{efeitos-mistos}
+
+\begin{frame}{Efeitos Mistos}
+\protect\phantomsection\label{efeitos-mistos-1}
+É chamado ``efeitos mistos'' porque incluímos tanto efeitos fixos quanto
+aleatórios no modelo simultaneamente.
+
+\begin{itemize}
+\tightlist
+\item
+  Efeitos aleatórios são aqueles que não nos importamos necessariamente
+  com os valores específicos, mas queremos controlar e/ou estimar a
+  variância.
+\item
+  Efeitos fixos são aqueles que estamos acostumados a estimar em modelos
+  lineares e GLMs.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Efeitos Mistos}
+\protect\phantomsection\label{efeitos-mistos-2}
+Estes são um pouco mais claros com um exemplo.
+
+\begin{itemize}
+\tightlist
+\item
+  Faremos o mesmo modelo geral que fizemos com o GEE, mas usaremos ME.
+\item
+  Use o pacote \texttt{lme4}
+\end{itemize}
+
+\footnotesize
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(lme4)}
+\NormalTok{fit\_me }\OtherTok{\textless{}{-}} \FunctionTok{lmer}\NormalTok{(alienacao }\SpecialCharTok{\textasciitilde{}}\NormalTok{ associacao }\SpecialCharTok{+}\NormalTok{ tamfam }\SpecialCharTok{+}\NormalTok{ participacao }\SpecialCharTok{+}\NormalTok{ raca }\SpecialCharTok{+}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{|}\NormalTok{ bairro),}
+  \AttributeTok{data =}\NormalTok{ df2,}
+  \AttributeTok{REML =} \ConstantTok{FALSE}
+\NormalTok{)}
+\FunctionTok{summary}\NormalTok{(fit\_me)}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}[fragile]{Efeitos Mistos}
+\protect\phantomsection\label{efeitos-mistos-3}
+\tiny
+
+\begin{verbatim}
+## Linear mixed model fit by maximum likelihood  ['lmerMod']
+## Formula: alienacao ~ associacao + tamfam + participacao + raca + (1 |  
+##     bairro)
+##    Data: df2
+## 
+##       AIC       BIC    logLik -2*log(L)  df.resid 
+##      3500      3542     -1740      3480       490 
+## 
+## Scaled residuals: 
+##     Min      1Q  Median      3Q     Max 
+## -1.8082 -0.8214 -0.0181  0.7494  1.9925 
+## 
+## Random effects:
+##  Groups   Name        Variance Std.Dev.
+##  bairro   (Intercept)  0.0     0.00    
+##  Residual             61.7     7.86    
+## Number of obs: 500, groups:  bairro, 30
+## 
+## Fixed effects:
+##                          Estimate Std. Error t value
+## (Intercept)               12.9466     1.1134   11.63
+## associacaoCom Associacao   0.3134     0.7122    0.44
+## tamfam                    -0.0446     0.1526   -0.29
+## participacao               0.0110     0.0122    0.90
+## racaPreta                 -1.0789     1.1369   -0.95
+## racaParda                 -0.4472     0.7981   -0.56
+## racaAmarela               -3.2557     1.4056   -2.32
+## racaIndigena               0.5852     3.0212    0.19
+## 
+## Correlation of Fixed Effects:
+##             (Intr) asscCA tamfam prtcpc racPrt racPrd rcAmrl
+## assccCmAssc -0.305                                          
+## tamfam      -0.624 -0.015                                   
+## participaca -0.561  0.071  0.014                            
+## racaPreta   -0.183  0.059 -0.075 -0.021                     
+## racaParda   -0.274 -0.069 -0.017 -0.031  0.311              
+## racaAmarela -0.093 -0.046 -0.049 -0.087  0.181  0.260       
+## racaIndigen -0.112  0.005 -0.001  0.051  0.082  0.116  0.063
+## optimizer (nloptwrap) convergence code: 0 (OK)
+## boundary (singular) fit: see help('isSingular')
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Efeitos Mistos}
+\protect\phantomsection\label{efeitos-mistos-4}
+Não há valores-p fornecidos aqui. Isso porque graus de liberdade não são
+bem definidos no framework ME.
+
+Uma boa maneira de testar pode ser através da função \texttt{anova()},
+comparando modelos. Vamos comparar um modelo com e sem
+\texttt{associacao} para ver se o modelo é significativamente melhor com
+ela.
+\end{frame}
+
+\begin{frame}[fragile]{Efeitos Mistos}
+\protect\phantomsection\label{efeitos-mistos-5}
+\footnotesize
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{fit\_me1 }\OtherTok{\textless{}{-}} \FunctionTok{lmer}\NormalTok{(alienacao }\SpecialCharTok{\textasciitilde{}}\NormalTok{ tamfam }\SpecialCharTok{+}\NormalTok{ participacao }\SpecialCharTok{+}\NormalTok{ raca }\SpecialCharTok{+}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{|}\NormalTok{ bairro),}
+  \AttributeTok{data =}\NormalTok{ df2,}
+  \AttributeTok{REML =} \ConstantTok{FALSE}
+\NormalTok{)}
+
+\FunctionTok{anova}\NormalTok{(fit\_me, fit\_me1)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Data: df2
+## Models:
+## fit_me1: alienacao ~ tamfam + participacao + raca + (1 | bairro)
+## fit_me: alienacao ~ associacao + tamfam + participacao + raca + (1 | bairro)
+##         npar  AIC  BIC logLik -2*log(L) Chisq Df Pr(>Chisq)
+## fit_me1    9 3499 3536  -1740      3481                    
+## fit_me    10 3500 3542  -1740      3480  0.19  1       0.66
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Efeitos Mistos}
+\protect\phantomsection\label{efeitos-mistos-6}
+Esta comparação sugere fortemente que \texttt{associacao} é um preditor
+significativo (\$\chi\^{}2 = \$ valor calculado, p \textless{} .05 se
+significativo). Podemos fazer isso com efeitos fixos e aleatórios, como
+abaixo:
+
+\footnotesize
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{fit\_me2 }\OtherTok{\textless{}{-}} \FunctionTok{lmer}\NormalTok{(alienacao }\SpecialCharTok{\textasciitilde{}}\NormalTok{ tamfam }\SpecialCharTok{+}\NormalTok{ participacao }\SpecialCharTok{+}\NormalTok{ raca }\SpecialCharTok{+}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{|}\NormalTok{ bairro),}
+  \AttributeTok{data =}\NormalTok{ df2,}
+  \AttributeTok{REML =} \ConstantTok{TRUE}
+\NormalTok{)}
+\NormalTok{fit\_me3 }\OtherTok{\textless{}{-}} \FunctionTok{lmer}\NormalTok{(alienacao }\SpecialCharTok{\textasciitilde{}}\NormalTok{ tamfam }\SpecialCharTok{+}\NormalTok{ participacao }\SpecialCharTok{+}\NormalTok{ raca }\SpecialCharTok{+}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{+}\NormalTok{ associacao }\SpecialCharTok{|}\NormalTok{ bairro),}
+  \AttributeTok{data =}\NormalTok{ df2,}
+  \AttributeTok{REML =} \ConstantTok{TRUE}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}[fragile]{Efeitos Mistos}
+\protect\phantomsection\label{efeitos-mistos-7}
+\footnotesize
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{anova}\NormalTok{(fit\_me2, fit\_me3, }\AttributeTok{refit =} \ConstantTok{FALSE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Data: df2
+## Models:
+## fit_me2: alienacao ~ tamfam + participacao + raca + (1 | bairro)
+## fit_me3: alienacao ~ tamfam + participacao + raca + (1 + associacao | bairro)
+##         npar  AIC  BIC logLik -2*log(L) Chisq Df Pr(>Chisq)
+## fit_me2    9 3498 3536  -1740      3480                    
+## fit_me3   11 3502 3548  -1740      3480  0.17  2       0.92
+\end{verbatim}
+
+Aqui, incluir slopes aleatórios para associacao parece ser significativo
+ou não, dependendo dos dados.
+\end{frame}
+
+\begin{frame}{Efeitos Mistos}
+\protect\phantomsection\label{efeitos-mistos-8}
+Modelos lineares de efeitos mistos convergem bem. Você verá que as
+conclusões e estimativas são muito similares às do GEE.
+
+Para versões generalizadas de ME, a convergência pode ser mais difícil e
+delicada. Como veremos abaixo, ele pode reclamar de autovalores grandes
+e nos dizer para reescalar algumas variáveis.
+\end{frame}
+
+\begin{frame}[fragile]{Efeitos Mistos Generalizados}
+\protect\phantomsection\label{efeitos-mistos-generalizados}
+\footnotesize
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(lme4)}
+\NormalTok{fit\_gme }\OtherTok{\textless{}{-}} \FunctionTok{glmer}\NormalTok{(alien2 }\SpecialCharTok{\textasciitilde{}}\NormalTok{ associacao }\SpecialCharTok{+}\NormalTok{ tamfam }\SpecialCharTok{+}\NormalTok{ participacao }\SpecialCharTok{+}\NormalTok{ raca }\SpecialCharTok{+}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{|}\NormalTok{ bairro),}
+  \AttributeTok{data =}\NormalTok{ df2,}
+  \AttributeTok{family =} \StringTok{"binomial"}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}[fragile]{Efeitos Mistos Generalizados}
+\protect\phantomsection\label{efeitos-mistos-generalizados-1}
+\begin{block}{Avisos!}
+\protect\phantomsection\label{avisos}
+\begin{itemize}
+\tightlist
+\item
+  \texttt{participacao} pode ser grande comparada às outras variáveis.
+\item
+  Se simplesmente reescalarmos, usando a função \texttt{I()} dentro da
+  fórmula do modelo, podemos reescalar por 100. - Aqui, isso pode ser
+  tudo que precisa para convergir.
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Efeitos Mistos Generalizados}
+\protect\phantomsection\label{efeitos-mistos-generalizados-2}
+\footnotesize
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(lme4)}
+\NormalTok{fit\_gme }\OtherTok{\textless{}{-}} \FunctionTok{glmer}\NormalTok{(alien2 }\SpecialCharTok{\textasciitilde{}}\NormalTok{ associacao }\SpecialCharTok{+}\NormalTok{ tamfam }\SpecialCharTok{+} \FunctionTok{I}\NormalTok{(participacao }\SpecialCharTok{/} \DecValTok{100}\NormalTok{) }\SpecialCharTok{+}\NormalTok{ raca }\SpecialCharTok{+}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{|}\NormalTok{ bairro),}
+  \AttributeTok{data =}\NormalTok{ df2,}
+  \AttributeTok{family =} \StringTok{"binomial"}
+\NormalTok{)}
+\FunctionTok{summary}\NormalTok{(fit\_gme)}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}[fragile]{Efeitos Mistos Generalizados}
+\protect\phantomsection\label{efeitos-mistos-generalizados-3}
+\tiny
+
+\begin{verbatim}
+## Generalized linear mixed model fit by maximum likelihood (Laplace
+##   Approximation) [glmerMod]
+##  Family: binomial  ( logit )
+## Formula: alien2 ~ associacao + tamfam + I(participacao/100) + raca + (1 |  
+##     bairro)
+##    Data: df2
+## 
+##       AIC       BIC    logLik -2*log(L)  df.resid 
+##     697.7     735.7    -339.9     679.7       491 
+## 
+## Scaled residuals: 
+##    Min     1Q Median     3Q    Max 
+## -1.019 -0.910 -0.806  1.087  1.761 
+## 
+## Random effects:
+##  Groups Name        Variance Std.Dev.
+##  bairro (Intercept) 0        0       
+## Number of obs: 500, groups:  bairro, 30
+## 
+## Fixed effects:
+##                          Estimate Std. Error z value Pr(>|z|)  
+## (Intercept)              -0.25980    0.28722   -0.90    0.366  
+## associacaoCom Associacao -0.04312    0.18381   -0.23    0.815  
+## tamfam                    0.00889    0.03948    0.23    0.822  
+## I(participacao/100)       0.24330    0.31485    0.77    0.440  
+## racaPreta                -0.22015    0.29273   -0.75    0.452  
+## racaParda                -0.09742    0.20413   -0.48    0.633  
+## racaAmarela              -0.89798    0.39666   -2.26    0.024 *
+## racaIndigena             -0.13751    0.77711   -0.18    0.860  
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Correlation of Fixed Effects:
+##             (Intr) asscCA tamfam I(/100 racPrt racPrd rcAmrl
+## assccCmAssc -0.306                                          
+## tamfam      -0.627 -0.016                                   
+## I(prtc/100) -0.563  0.074  0.015                            
+## racaPreta   -0.177  0.059 -0.076 -0.023                     
+## racaParda   -0.268 -0.069 -0.018 -0.033  0.308              
+## racaAmarela -0.077 -0.042 -0.047 -0.084  0.163  0.235       
+## racaIndigen -0.111  0.005 -0.001  0.051  0.081  0.115  0.056
+## optimizer (Nelder_Mead) convergence code: 0 (OK)
+## boundary (singular) fit: see help('isSingular')
+\end{verbatim}
+\end{frame}
+
+\section{Conclusões}\label{conclusuxf5es}
+
+\begin{frame}[fragile]{Conclusões}
+\protect\phantomsection\label{conclusuxf5es-1}
+Esta foi uma introdução realmente breve a um campo próspero e grande de
+análises estatísticas. Estes são os métodos gerais para usar \texttt{R}
+para analisar dados multinível. Nosso próximo capítulo discutirá mais
+técnicas de modelagem em \texttt{R}, incluindo modelagem de mediação,
+mistura e equações estruturais.
+\end{frame}
+
+\end{document}

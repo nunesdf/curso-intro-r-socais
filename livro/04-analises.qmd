@@ -1,0 +1,3 @@
+# Análises Básicas {#sec-analises}
+
+{{< include ../_shared/capitulos/04-analises.qmd >}}

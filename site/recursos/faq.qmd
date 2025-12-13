@@ -1,0 +1,232 @@
+---
+title: "FAQ"
+subtitle: "Perguntas frequentes e erros comuns"
+---
+
+## Instalação e Configuração
+
+::: {.faq-item}
+<details>
+<summary>Como instalo o R e RStudio?</summary>
+<div>
+
+1. **Instale o R primeiro**: Acesse [cran.r-project.org](https://cran.r-project.org/) e baixe a versão para seu sistema operacional.
+
+2. **Depois instale o RStudio**: Acesse [posit.co/download/rstudio-desktop](https://posit.co/download/rstudio-desktop/) e baixe a versão gratuita.
+
+A ordem é importante! O RStudio precisa encontrar o R já instalado.
+
+</div>
+</details>
+:::
+
+::: {.faq-item}
+<details>
+<summary>Qual versão do R devo usar?</summary>
+<div>
+
+Recomendamos usar a versão mais recente (4.0 ou superior). Para verificar sua versão:
+
+```r
+R.version.string
+```
+
+</div>
+</details>
+:::
+
+::: {.faq-item}
+<details>
+<summary>Como instalo pacotes no R?</summary>
+<div>
+
+Use a função `install.packages()`:
+
+```r
+# Instalar um pacote
+install.packages("tidyverse")
+
+# Instalar vários pacotes
+install.packages(c("dplyr", "ggplot2", "readr"))
+```
+
+Você só precisa instalar uma vez. Para usar o pacote:
+
+```r
+library(tidyverse)
+```
+
+</div>
+</details>
+:::
+
+---
+
+## Erros Comuns
+
+::: {.faq-item}
+<details>
+<summary>Erro: "could not find function"</summary>
+<div>
+
+**Causa**: Você não carregou o pacote que contém a função.
+
+**Solução**: Carregue o pacote com `library()`:
+
+```r
+# Erro
+dados %>% filter(x > 5)
+# Error in filter(., x > 5) : could not find function "%>%"
+
+# Solução
+library(dplyr)
+dados %>% filter(x > 5)
+```
+
+</div>
+</details>
+:::
+
+::: {.faq-item}
+<details>
+<summary>Erro: "object not found"</summary>
+<div>
+
+**Causa**: A variável ou objeto não existe no ambiente.
+
+**Soluções possíveis**:
+
+1. Verifique se você digitou o nome corretamente (R é case-sensitive)
+2. Execute o código que cria o objeto antes de usá-lo
+3. Verifique o painel "Environment" no RStudio
+
+```r
+# Erro
+mean(dados)
+# Error: object 'dados' not found
+
+# Solução: criar o objeto primeiro
+dados <- c(1, 2, 3, 4, 5)
+mean(dados)
+```
+
+</div>
+</details>
+:::
+
+::: {.faq-item}
+<details>
+<summary>Erro: "unexpected symbol" ou "unexpected string constant"</summary>
+<div>
+
+**Causa**: Erro de sintaxe, geralmente parênteses ou aspas faltando.
+
+**Como diagnosticar**:
+
+1. Verifique se todos os parênteses têm par: `(` precisa de `)`
+2. Verifique se todas as aspas têm par: `"` precisa de `"`
+3. Verifique se não esqueceu vírgulas entre argumentos
+
+```r
+# Erro
+ggplot(mtcars aes(x = mpg))
+
+# Correto
+ggplot(mtcars, aes(x = mpg))
+```
+
+</div>
+</details>
+:::
+
+::: {.faq-item}
+<details>
+<summary>Erro: "package not available"</summary>
+<div>
+
+**Causa**: O nome do pacote está incorreto ou o pacote não está no CRAN.
+
+**Soluções**:
+
+1. Verifique a grafia exata do pacote
+2. Alguns pacotes estão no GitHub e precisam de instalação diferente:
+
+```r
+# Para pacotes do GitHub
+install.packages("remotes")
+remotes::install_github("usuario/pacote")
+```
+
+</div>
+</details>
+:::
+
+::: {.faq-item}
+<details>
+<summary>O console mostra "+" em vez de ">"</summary>
+<div>
+
+**Causa**: Você iniciou um comando mas não terminou (parênteses ou aspas não fechados).
+
+**Solução**: Pressione `Esc` para cancelar e corrija o comando.
+
+</div>
+</details>
+:::
+
+---
+
+## Dúvidas sobre o Curso
+
+::: {.faq-item}
+<details>
+<summary>Preciso ter experiência prévia em programação?</summary>
+<div>
+
+Não! O curso foi desenvolvido para iniciantes absolutos. O Módulo 1 começa do zero, explicando conceitos básicos de programação.
+
+</div>
+</details>
+:::
+
+::: {.faq-item}
+<details>
+<summary>Quanto tempo leva para completar o curso?</summary>
+<div>
+
+O tempo varia conforme seu ritmo, mas estimamos:
+
+- **Parte I (Fundamentos)**: ~6 horas
+- **Parte II (Análises)**: ~8 horas
+- **Parte III (Avançado)**: ~6 horas
+
+Total: aproximadamente 20 horas de estudo.
+
+</div>
+</details>
+:::
+
+::: {.faq-item}
+<details>
+<summary>Os dados usados são reais?</summary>
+<div>
+
+A maioria dos dados é simulada para fins didáticos, mas segue padrões realistas baseados em fontes brasileiras como:
+
+- Atlas da Violência
+- PNAD
+- DATASUS
+
+Isso permite focar no aprendizado sem preocupações com dados sensíveis.
+
+</div>
+</details>
+:::
+
+---
+
+## Precisa de Mais Ajuda?
+
+- Consulte a [documentação oficial do R](https://cran.r-project.org/manuals.html)
+- Pergunte no [Stack Overflow](https://stackoverflow.com/questions/tagged/r) (em inglês)
+- Participe da [comunidade R Brasil](https://t.me/raborabrasil) no Telegram

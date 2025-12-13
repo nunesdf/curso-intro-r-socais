@@ -1,0 +1,3 @@
+# Outras Técnicas {#sec-outras-tecnicas}
+
+{{< include ../_shared/capitulos/07-outras-tecnicas.qmd >}}

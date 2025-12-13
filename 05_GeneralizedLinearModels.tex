@@ -1,0 +1,800 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+  10pt,
+  ignorenonframetext,
+]{beamer}
+\newif\ifbibliography
+\usepackage{pgfpages}
+\setbeamertemplate{caption}[numbered]
+\setbeamertemplate{caption label separator}{: }
+\setbeamercolor{caption name}{fg=normal text.fg}
+\beamertemplatenavigationsymbolsempty
+% remove section numbering
+\setbeamertemplate{part page}{
+  \centering
+  \begin{beamercolorbox}[sep=16pt,center]{part title}
+    \usebeamerfont{part title}\insertpart\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{section page}{
+  \centering
+  \begin{beamercolorbox}[sep=12pt,center]{section title}
+    \usebeamerfont{section title}\insertsection\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{subsection page}{
+  \centering
+  \begin{beamercolorbox}[sep=8pt,center]{subsection title}
+    \usebeamerfont{subsection title}\insertsubsection\par
+  \end{beamercolorbox}
+}
+% Prevent slide breaks in the middle of a paragraph
+\widowpenalties 1 10000
+\raggedbottom
+\AtBeginPart{
+  \frame{\partpage}
+}
+\AtBeginSection{
+  \ifbibliography
+  \else
+    \frame{\sectionpage}
+  \fi
+}
+\AtBeginSubsection{
+  \frame{\subsectionpage}
+}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\usetheme[]{metropolis}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Capítulo 5: Modelos Lineares Generalizados},
+  pdfauthor={Daniel Nunes},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Capítulo 5: Modelos Lineares Generalizados}
+\author{Daniel Nunes}
+\date{Dezembro 2025}
+\institute{Universidade de Brasília}
+
+\begin{document}
+\frame{\titlepage}
+
+\begin{frame}[allowframebreaks]
+  \setcounter{tocdepth}{3}
+  \tableofcontents
+\end{frame}
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+\section{Introdução}\label{introduuxe7uxe3o}
+
+\begin{frame}{Boa Citação}
+\protect\phantomsection\label{boa-citauxe7uxe3o}
+\Large
+
+\begin{quote}
+``Você deve se ater à sua convicção, mas estar pronto para abandonar
+seus pressupostos.''
+
+--- Dennis Waitley
+\end{quote}
+\end{frame}
+
+\begin{frame}{MLGs}
+\protect\phantomsection\label{mlgs}
+\large
+
+Modelos Lineares Generalizados (MLGs):
+
+\begin{enumerate}
+\tightlist
+\item
+  São extensões da regressão linear para áreas onde pressupostos de
+  normalidade e homocedasticidade não se aplicam
+\item
+  Existem várias versões de MLGs, cada uma para diferentes tipos e
+  distribuições de resultados.
+\end{enumerate}
+
+Vamos passar por vários dos MLGs mais comuns.
+\end{frame}
+
+\begin{frame}{Tipos}
+\protect\phantomsection\label{tipos}
+\large
+
+Discutiremos:
+
+\begin{enumerate}
+\tightlist
+\item
+  Regressão Logística
+\item
+  Regressão Poisson
+\item
+  MLG com distribuição Gamma
+\item
+  Binomial Negativo
+\item
+  Regressão Beta
+\end{enumerate}
+\end{frame}
+
+\section{Regressão Logística}\label{regressuxe3o-loguxedstica}
+
+\begin{frame}{Regressão Logística}
+\protect\phantomsection\label{regressuxe3o-loguxedstica-1}
+\large
+
+Para resultados binários (ex: sim ou não, correto ou incorreto,
+participou ou não participou)
+
+\[
+logit(Y) = \beta_0 + \beta_1 X_1 + ... + \epsilon
+\]
+
+onde \(logit(Y) = ln\Big(\frac{Prob(Y = 1)}{1 - Prob(Y = 1)}\Big)\)
+\end{frame}
+
+\begin{frame}[fragile]{Preparar Dados}
+\protect\phantomsection\label{preparar-dados}
+\small
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DocumentationTok{\#\# Primeiro criando variável binária de alienação social}
+\DocumentationTok{\#\# Usar mutate()}
+\NormalTok{df }\OtherTok{\textless{}{-}}\NormalTok{ df }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{alienacao\_total =}\NormalTok{ alienacao) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{alien2 =} \FunctionTok{ifelse}\NormalTok{(alienacao }\SpecialCharTok{\textgreater{}=} \DecValTok{15}\NormalTok{, }\DecValTok{1}\NormalTok{,}
+    \FunctionTok{ifelse}\NormalTok{(alienacao }\SpecialCharTok{\textless{}} \DecValTok{15}\NormalTok{, }\DecValTok{0}\NormalTok{, }\ConstantTok{NA}\NormalTok{)}
+\NormalTok{  ))}
+\DocumentationTok{\#\# Corrigir placeholders se houver}
+\NormalTok{df }\OtherTok{\textless{}{-}}\NormalTok{ df }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{classe =} \FunctionTok{washer}\NormalTok{(classe, }\DecValTok{9}\NormalTok{),}
+    \AttributeTok{participacao =} \FunctionTok{washer}\NormalTok{(participacao, }\DecValTok{999}\NormalTok{)}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\large
+
+Nota:
+
+\begin{enumerate}
+\tightlist
+\item
+  SE alienação \(\geq 15\) então alien2 é 1,
+\item
+  SE alienação \(< 15\), então alien2 é 0,
+\item
+  SENÃO alien2 é NA.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[fragile]{Executando Regressão Logística}
+\protect\phantomsection\label{executando-regressuxe3o-loguxedstica}
+\Large
+
+\begin{itemize}
+\tightlist
+\item
+  \(\beta\)s estão em ``log-odds''
+\item
+  \(e^{\beta}\) é uma ``razão de chances'' (odds ratio)
+\end{itemize}
+
+Em \texttt{R}, isso é simples.
+\end{frame}
+
+\begin{frame}[fragile]{Executando Regressão Logística}
+\protect\phantomsection\label{executando-regressuxe3o-loguxedstica-1}
+\large
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{l\_fit }\OtherTok{\textless{}{-}} \FunctionTok{glm}\NormalTok{(alien2 }\SpecialCharTok{\textasciitilde{}}\NormalTok{ associacao }\SpecialCharTok{+}\NormalTok{ participacao }\SpecialCharTok{+}\NormalTok{ raca }\SpecialCharTok{+}\NormalTok{ tamfam,}
+  \AttributeTok{data =}\NormalTok{ df,}
+  \AttributeTok{family =} \StringTok{"binomial"}
+\NormalTok{)}
+\FunctionTok{summary}\NormalTok{(l\_fit)}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}[fragile]{Executando Regressão Logística}
+\protect\phantomsection\label{executando-regressuxe3o-loguxedstica-2}
+\small
+
+\begin{verbatim}
+## 
+## Call:
+## glm(formula = alien2 ~ associacao + participacao + raca + tamfam, 
+##     family = "binomial", data = df)
+## 
+## Coefficients:
+##               Estimate Std. Error z value Pr(>|z|)  
+## (Intercept)  -0.337903   0.296199  -1.141    0.254  
+## associacao    0.259327   0.182955   1.417    0.156  
+## participacao -0.005439   0.003128  -1.739    0.082 .
+## racaPreta     0.322779   0.302996   1.065    0.287  
+## racaParda    -0.250773   0.204607  -1.226    0.220  
+## racaAmarela   0.008100   0.406494   0.020    0.984  
+## racaIndigena -0.091257   0.606043  -0.151    0.880  
+## tamfam        0.066100   0.040255   1.642    0.101  
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## (Dispersion parameter for binomial family taken to be 1)
+## 
+##     Null deviance: 686.40  on 499  degrees of freedom
+## Residual deviance: 673.98  on 492  degrees of freedom
+## AIC: 689.98
+## 
+## Number of Fisher Scoring iterations: 4
+\end{verbatim}
+
+\Large
+\end{frame}
+
+\begin{frame}[fragile]{Saída da Regressão Logística}
+\protect\phantomsection\label{sauxedda-da-regressuxe3o-loguxedstica}
+\large
+
+Usamos \texttt{glm()} (significa modelo linear generalizado)
+
+\begin{itemize}
+\tightlist
+\item
+  A chave para torná-lo logístico, já que você pode usar \texttt{glm()}
+  para um modelo linear usando máxima verossimilhança em vez de
+  \texttt{lm()} com mínimos quadrados, é \texttt{family\ =\ "binomial"}
+\item
+  O link padrão em ``binomial'' é \texttt{logit}.
+\item
+  Também pode fazer \texttt{probit} para usar regressão probit.
+\end{itemize}
+\end{frame}
+
+\section{Regressão Poisson}\label{regressuxe3o-poisson}
+
+\begin{frame}[fragile]{Regressão Poisson}
+\protect\phantomsection\label{regressuxe3o-poisson-1}
+\large
+
+Novamente, use a função \texttt{glm()}.
+
+\begin{itemize}
+\tightlist
+\item
+  A diferença aqui é que usaremos um resultado que é uma variável de
+  contagem.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Por exemplo, a variável de participação (\texttt{participacao}) que
+    temos em \texttt{df} é uma contagem de atividades cívicas.
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Executando Regressão Poisson}
+\protect\phantomsection\label{executando-regressuxe3o-poisson}
+\large
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{p\_fit }\OtherTok{\textless{}{-}} \FunctionTok{glm}\NormalTok{(participacao }\SpecialCharTok{\textasciitilde{}}\NormalTok{ associacao }\SpecialCharTok{+}\NormalTok{ raca }\SpecialCharTok{+}\NormalTok{ tamfam,}
+  \AttributeTok{data =}\NormalTok{ df,}
+  \AttributeTok{family =} \StringTok{"poisson"}
+\NormalTok{)}
+\FunctionTok{summary}\NormalTok{(p\_fit)}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}[fragile]{Executando Regressão Poisson}
+\protect\phantomsection\label{executando-regressuxe3o-poisson-1}
+\tiny
+
+\begin{verbatim}
+## 
+## Call:
+## glm(formula = participacao ~ associacao + raca + tamfam, family = "poisson", 
+##     data = df)
+## 
+## Coefficients:
+##               Estimate Std. Error z value Pr(>|z|)    
+## (Intercept)   3.963713   0.016941 233.972  < 2e-16 ***
+## associacao   -0.009522   0.012623  -0.754 0.450642    
+## racaPreta    -0.048127   0.021619  -2.226 0.026001 *  
+## racaParda     0.051849   0.013970   3.711 0.000206 ***
+## racaAmarela  -0.140911   0.030260  -4.657 3.21e-06 ***
+## racaIndigena  0.206099   0.038109   5.408 6.37e-08 ***
+## tamfam       -0.011417   0.002774  -4.116 3.85e-05 ***
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## (Dispersion parameter for poisson family taken to be 1)
+## 
+##     Null deviance: 10029  on 499  degrees of freedom
+## Residual deviance:  9930  on 493  degrees of freedom
+## AIC: 12653
+## 
+## Number of Fisher Scoring iterations: 5
+\end{verbatim}
+\end{frame}
+
+\begin{frame}{Executando Regressão Poisson}
+\protect\phantomsection\label{executando-regressuxe3o-poisson-2}
+\small
+
+Participação pode ter sobre-dispersão:
+\pandocbounded{\includegraphics[keepaspectratio]{05_GeneralizedLinearModels_files/figure-beamer/unnamed-chunk-7-1.pdf}}
+\end{frame}
+
+\begin{frame}{Executando Regressão Poisson}
+\protect\phantomsection\label{executando-regressuxe3o-poisson-3}
+\Large
+
+e então outros métodos relacionados ao poisson podem ser necessários.
+
+\begin{itemize}
+\tightlist
+\item
+  Veja gamma, modelos hurdle e modelos binomiais negativos a seguir
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Gamma}
+\protect\phantomsection\label{gamma}
+\Large
+
+\begin{itemize}
+\tightlist
+\item
+  muito similar ao poisson, mas não requer inteiros e pode lidar com
+  mais dispersão.
+\item
+  o resultado deve ter valores \(> 0\).
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Gamma}
+\protect\phantomsection\label{gamma-1}
+\small
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DocumentationTok{\#\# Ajustar participacao}
+\NormalTok{df}\SpecialCharTok{$}\NormalTok{partic\_gamma }\OtherTok{\textless{}{-}}\NormalTok{ df}\SpecialCharTok{$}\NormalTok{participacao }\SpecialCharTok{+}\NormalTok{ .}\DecValTok{01}
+\NormalTok{g\_fit }\OtherTok{\textless{}{-}} \FunctionTok{glm}\NormalTok{(partic\_gamma }\SpecialCharTok{\textasciitilde{}}\NormalTok{ associacao }\SpecialCharTok{+}\NormalTok{ raca }\SpecialCharTok{+}\NormalTok{ tamfam,}
+  \AttributeTok{data =}\NormalTok{ df,}
+  \AttributeTok{family =} \StringTok{"Gamma"}
+\NormalTok{)}
+\FunctionTok{summary}\NormalTok{(g\_fit)}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}[fragile]{Gamma}
+\protect\phantomsection\label{gamma-2}
+\small
+
+\begin{verbatim}
+## 
+## Call:
+## glm(formula = partic_gamma ~ associacao + raca + tamfam, family = "Gamma", 
+##     data = df)
+## 
+## Coefficients:
+##                Estimate Std. Error t value Pr(>|t|)    
+## (Intercept)   0.0189836  0.0013862  13.695   <2e-16 ***
+## associacao    0.0001866  0.0010384   0.180    0.857    
+## racaPreta     0.0009855  0.0018268   0.539    0.590    
+## racaParda    -0.0010143  0.0011430  -0.887    0.375    
+## racaAmarela   0.0030261  0.0026724   1.132    0.258    
+## racaIndigena -0.0037335  0.0028705  -1.301    0.194    
+## tamfam        0.0002257  0.0002285   0.988    0.324    
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## (Dispersion parameter for Gamma family taken to be 0.3429547)
+## 
+##     Null deviance: 398.16  on 499  degrees of freedom
+## Residual deviance: 396.19  on 493  degrees of freedom
+## AIC: 4906
+## 
+## Number of Fisher Scoring iterations: 5
+\end{verbatim}
+
+\Large
+\end{frame}
+
+\begin{frame}[fragile]{Modelos de Duas Partes ou Hurdle}
+\protect\phantomsection\label{modelos-de-duas-partes-ou-hurdle}
+\large
+
+\begin{itemize}
+\tightlist
+\item
+  Use o pacote \texttt{pscl} para executar um modelo hurdle.
+\item
+  Esses modelos são construídos para situações onde há uma variável de
+  contagem com muitos zeros (``inflacionada de zeros'').
+\item
+  O modelo hurdle faz pressupostos ligeiramente diferentes sobre os
+  zeros do que o binomial negativo puro que apresentamos a seguir.
+\item
+  O hurdle consiste em dois modelos: um para se a pessoa tinha zero ou
+  mais (binomial) e se mais que zero, quantos (poisson).
+\end{itemize}
+
+Para executar um modelo hurdle, vamos criar uma variável de participação
+com muito mais zeros para ilustrar e então executaremos um modelo
+hurdle.
+\end{frame}
+
+\begin{frame}[fragile]{Modelos de Duas Partes ou Hurdle}
+\protect\phantomsection\label{modelos-de-duas-partes-ou-hurdle-1}
+\small
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DocumentationTok{\#\# Participação inflacionada de zeros (não se preocupe muito com os detalhes)}
+\NormalTok{df}\SpecialCharTok{$}\NormalTok{partic\_zero }\OtherTok{\textless{}{-}} \FunctionTok{ifelse}\NormalTok{(}\FunctionTok{sample}\NormalTok{(}\DecValTok{1}\SpecialCharTok{:}\DecValTok{100}\NormalTok{,}
+  \AttributeTok{size =} \FunctionTok{length}\NormalTok{(df}\SpecialCharTok{$}\NormalTok{participacao),}
+  \AttributeTok{replace =} \ConstantTok{TRUE}
+\NormalTok{) }\SpecialCharTok{\%in\%} \FunctionTok{c}\NormalTok{(}\DecValTok{5}\NormalTok{, }\DecValTok{10}\NormalTok{, }\DecValTok{11}\NormalTok{, }\DecValTok{20}\SpecialCharTok{:}\DecValTok{25}\NormalTok{), }\DecValTok{0}\NormalTok{,}
+\NormalTok{df}\SpecialCharTok{$}\NormalTok{participacao}
+\NormalTok{)}
+\DocumentationTok{\#\# Modelo Hurdle}
+\FunctionTok{library}\NormalTok{(pscl)}
+\NormalTok{h\_fit }\OtherTok{\textless{}{-}} \FunctionTok{hurdle}\NormalTok{(partic\_zero }\SpecialCharTok{\textasciitilde{}}\NormalTok{ associacao }\SpecialCharTok{+}\NormalTok{ raca }\SpecialCharTok{+}\NormalTok{ tamfam,}
+  \AttributeTok{data =}\NormalTok{ df}
+\NormalTok{)}
+\FunctionTok{summary}\NormalTok{(h\_fit)}
+\end{Highlighting}
+\end{Shaded}
+
+\normalsize
+\end{frame}
+
+\begin{frame}[fragile]{Modelos de Duas Partes ou Hurdle}
+\protect\phantomsection\label{modelos-de-duas-partes-ou-hurdle-2}
+\tiny
+
+\begin{verbatim}
+## 
+## Call:
+## hurdle(formula = partic_zero ~ associacao + raca + tamfam, data = df)
+## 
+## Pearson residuals:
+##     Min      1Q  Median      3Q     Max 
+## -2.8464 -1.6262 -0.1091  1.4610  3.1622 
+## 
+## Count model coefficients (truncated poisson with log link):
+##               Estimate Std. Error z value Pr(>|z|)    
+## (Intercept)   3.958393   0.018138 218.233  < 2e-16 ***
+## associacao   -0.007630   0.013467  -0.567  0.57100    
+## racaPreta    -0.016434   0.022765  -0.722  0.47035    
+## racaParda     0.044747   0.014936   2.996  0.00274 ** 
+## racaAmarela  -0.051146   0.031881  -1.604  0.10866    
+## racaIndigena  0.212021   0.039596   5.355 8.57e-08 ***
+## tamfam       -0.008517   0.002977  -2.861  0.00422 ** 
+## Zero hurdle model coefficients (binomial with logit link):
+##              Estimate Std. Error z value Pr(>|z|)    
+## (Intercept)   1.84201    0.35586   5.176 2.26e-07 ***
+## associacao    0.21131    0.26515   0.797    0.425    
+## racaPreta     0.13819    0.44879   0.308    0.758    
+## racaParda     0.19368    0.29911   0.648    0.517    
+## racaAmarela  -0.28787    0.53106  -0.542    0.588    
+## racaIndigena  0.59824    1.06316   0.563    0.574    
+## tamfam       -0.03179    0.05817  -0.547    0.585    
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1 
+## 
+## Number of iterations in BFGS optimization: 13 
+## Log-likelihood: -5388 on 14 Df
+\end{verbatim}
+
+\Large
+\end{frame}
+
+\begin{frame}{Modelos Hurdle}
+\protect\phantomsection\label{modelos-hurdle}
+\large
+
+Note que a saída tem duas partes:
+
+\begin{enumerate}
+\tightlist
+\item
+  ``Count model coefficients (truncated poisson with log link):'' e
+\item
+  ``Zero hurdle model coefficients (binomial with logit link):''.
+\end{enumerate}
+
+Juntos eles nos contam sobre a relação entre os preditores e uma
+variável de contagem com muitos zeros.
+\end{frame}
+
+\begin{frame}[fragile]{Binomial Negativo}
+\protect\phantomsection\label{binomial-negativo}
+\large
+
+\begin{itemize}
+\tightlist
+\item
+  binomial negativo também é para variáveis de contagem inflacionadas de
+  zeros.
+\item
+  Faz pressupostos ligeiramente diferentes do hurdle e não usa uma
+  abordagem de duas partes.
+\item
+  Use o pacote \texttt{MASS} e a função \texttt{glm.nb()}.
+\end{itemize}
+
+\small
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(MASS)}
+\NormalTok{fit\_nb }\OtherTok{\textless{}{-}} \FunctionTok{glm.nb}\NormalTok{(partic\_zero }\SpecialCharTok{\textasciitilde{}}\NormalTok{ associacao }\SpecialCharTok{+}\NormalTok{ raca }\SpecialCharTok{+}\NormalTok{ tamfam,}
+  \AttributeTok{data =}\NormalTok{ df}
+\NormalTok{)}
+\FunctionTok{summary}\NormalTok{(fit\_nb)}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}{Binomial Negativo}
+\protect\phantomsection\label{binomial-negativo-1}
+\small
+
+\Large
+
+Note que este modelo não é realmente apropriado porque nossos dados são
+um pouco artificiais.
+\end{frame}
+
+\section{Regressão Beta}\label{regressuxe3o-beta}
+
+\begin{frame}{Regressão Beta}
+\protect\phantomsection\label{regressuxe3o-beta-1}
+\large
+
+\begin{itemize}
+\tightlist
+\item
+  Para resultados que são limitados entre um limite inferior e superior
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Por exemplo, se estamos olhando para proporções de renda gasta em
+    necessidades básicas, limitadas entre 0 e 1.
+  \end{itemize}
+\item
+  É um método muito flexível e permite alguma análise extra sobre a
+  variação.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Executando Regressão Beta}
+\protect\phantomsection\label{executando-regressuxe3o-beta}
+\begin{itemize}
+\tightlist
+\item
+  Use o pacote \texttt{betareg}.
+\item
+  Mas primeiro, vamos criar uma variável ficticiamente limitada no
+  conjunto de dados.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DocumentationTok{\#\# Variável limitada entre 0 e 1}
+\NormalTok{df}\SpecialCharTok{$}\NormalTok{beta\_var }\OtherTok{\textless{}{-}} \FunctionTok{sample}\NormalTok{(}\FunctionTok{seq}\NormalTok{(.}\DecValTok{05}\NormalTok{, .}\DecValTok{99}\NormalTok{, }\AttributeTok{by =}\NormalTok{ .}\DecValTok{01}\NormalTok{),}
+  \AttributeTok{size =} \FunctionTok{length}\NormalTok{(df}\SpecialCharTok{$}\NormalTok{associacao),}
+  \AttributeTok{replace =} \ConstantTok{TRUE}
+\NormalTok{)}
+\FunctionTok{library}\NormalTok{(betareg)}
+\NormalTok{fit\_beta }\OtherTok{\textless{}{-}} \FunctionTok{betareg}\NormalTok{(beta\_var }\SpecialCharTok{\textasciitilde{}}\NormalTok{ associacao }\SpecialCharTok{+}\NormalTok{ raca }\SpecialCharTok{+}\NormalTok{ tamfam,}
+  \AttributeTok{data =}\NormalTok{ df}
+\NormalTok{)}
+\FunctionTok{summary}\NormalTok{(fit\_beta)}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}[fragile]{Executando Regressão Beta}
+\protect\phantomsection\label{executando-regressuxe3o-beta-1}
+\tiny
+
+\begin{verbatim}
+## 
+## Call:
+## betareg(formula = beta_var ~ associacao + raca + tamfam, data = df)
+## 
+## Quantile residuals:
+##     Min      1Q  Median      3Q     Max 
+## -2.1251 -0.7514 -0.0486  0.6806  2.6768 
+## 
+## Coefficients (mean model with logit link):
+##               Estimate Std. Error z value Pr(>|z|)
+## (Intercept)   0.185701   0.123600   1.502    0.133
+## associacao    0.004446   0.091466   0.049    0.961
+## racaPreta    -0.076077   0.152756  -0.498    0.618
+## racaParda    -0.141577   0.102000  -1.388    0.165
+## racaAmarela   0.098152   0.205075   0.479    0.632
+## racaIndigena -0.160881   0.302270  -0.532    0.595
+## tamfam        0.002734   0.020075   0.136    0.892
+## 
+## Phi coefficients (precision model with identity link):
+##       Estimate Std. Error z value Pr(>|z|)    
+## (phi)   2.6169     0.1432   18.28   <2e-16 ***
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1 
+## 
+## Type of estimator: ML (maximum likelihood)
+## Log-likelihood: 15.52 on 8 Df
+## Pseudo R-squared: 0.005587
+## Number of iterations: 26 (BFGS) + 2 (Fisher scoring)
+\end{verbatim}
+
+\Large
+\end{frame}
+
+\begin{frame}{Regressão Beta}
+\protect\phantomsection\label{regressuxe3o-beta-2}
+\large
+
+\begin{itemize}
+\tightlist
+\item
+  A saída fornece coeficientes e os coeficientes ``Phi''.
+\item
+  Ambos são partes importantes do uso da regressão beta, mas não vamos
+  discutir isso aqui.
+\end{itemize}
+\end{frame}
+
+\section{Conclusões}\label{conclusuxf5es}
+
+\begin{frame}{Conclusões}
+\protect\phantomsection\label{conclusuxf5es-1}
+\large
+
+Há muitos recursos disponíveis para aprender mais sobre cada um desses
+MLGs.
+
+Por ora, vamos seguir em frente para modelagem mais complexa onde há
+agrupamento ou medidas repetidas nos dados.
+\end{frame}
+
+\begin{frame}[fragile]{Conclusões}
+\protect\phantomsection\label{conclusuxf5es-2}
+\large
+
+Uma das grandes coisas sobre o \texttt{R} é que a maioria das modelagens
+é muito similar à função básica \texttt{lm()}.
+
+\begin{itemize}
+\tightlist
+\item
+  Em todos esses MLGs os argumentos são quase todos os mesmos:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    uma fórmula,
+  \item
+    os dados, e
+  \item
+    família do modelo.
+  \end{itemize}
+\item
+  Como você verá nos capítulos de Modelos Multinível e Outros Modelos,
+  isso não muda muito.
+\item
+  Ter um bom começo com modelos básicos e MLGs te prepara para quase
+  todo outro tipo de modelagem em \texttt{R}.
+\end{itemize}
+\end{frame}
+
+\end{document}

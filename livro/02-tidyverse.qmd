@@ -1,0 +1,3 @@
+# Tidyverse {#sec-tidyverse}
+
+{{< include ../_shared/capitulos/02-tidyverse.qmd >}}

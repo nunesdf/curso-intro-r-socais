@@ -1,0 +1,421 @@
+---
+title: "Capítulo 1: O Básico"
+author: "Daniel Nunes"
+date: "Dezembro 2025"
+institute: "Universidade de Brasília"
+output:
+  beamer_presentation:
+    theme: "metropolis"
+    latex_engine: xelatex
+    toc: true
+    fig_width: 7
+    fig_height: 6
+    fig_caption: true
+    df_print: default
+    keep_tex: true
+    incremental: false
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, comment = "")
+```
+
+# Introdução
+
+-----
+
+\centerline{\includegraphics[height=1.5in]{Figures/Rlogo.png} \text{  \LARGE e    }
+\includegraphics[height=1.5in]{Figures/RStudio_logo.png}}
+
+\vspace{6pt}
+\centering
+Este curso usará R e RStudio para mostrar como o R pode tornar vários aspectos da sua pesquisa mais simples, mais reproduzíveis e mais replicáveis.
+
+## RStudio
+
+\centerline{\includegraphics[height=2.75in]{Figures/FourPanes.png}}
+
+
+
+## Tipos de Dados, Objetos e Mais
+
+Neste capítulo vamos discutir: 
+
+> - tipos de dados e objetos, 
+> - importação de dados, e 
+> - salvamento de dados.
+
+*Esses aspectos do R, embora talvez mundanos, são importantes para: 1) Manipulação de dados, 2) Modelagem, e 3) Saída de resultados.*
+
+
+# Objetos
+
+## Objetos Físicos
+
+**Por Exemplo:** 
+
+\vspace{6pt}
+\centerline{\includegraphics[height=2in]{Figures/table_forest.jpg}}
+
+* Uma mesa é ótima para comer, escrever e razoável para sentar. 
+* Mas é péssima para te levar de São Paulo a Salvador.
+
+## Objetos Virtuais
+
+Da mesma forma, objetos em `R` são úteis para algumas coisas e não para outras. Objetos são como interagimos com os dados, os analisamos e geramos saídas.
+
+Vamos discutir os objetos mais importantes para trabalhar com dados:
+
+> - Vetores
+> - Data Frames
+> - Listas
+
+
+
+# Tipos de Dados: Vetores
+
+## `numeric`
+`numeric` é um vetor com números.[^c_function] Pode ser números inteiros (ou seja, `integer`) ou qualquer número real (ou seja, `double`). Abaixo temos um `double`.
+```{r numeric1, echo = TRUE}
+x <- c(10.1, 2.1, 4.6, 2.3, 8.9)
+x
+```
+Aqui, x é o chamado "apontador" deste vetor. Então, ao digitar o nome do objeto, podemos ver seu conteúdo.
+
+[^c_function]: a função `c()` "cola" os números (ou qualquer coisa entre parênteses) juntos
+
+
+## `character`
+Um vetor `character` é essencialmente apenas letras ou palavras.
+```{r char1, echo = TRUE}
+ch <- c(
+  "Acho isso ótimo.",
+  "Eu sugeriria que você aprendesse R.",
+  "Você parece bem inteligente."
+)
+ch
+```
+
+## `factor`
+Um `factor` é um vetor especial em `R` para variáveis categóricas. Na verdade, é armazenado como números, mas podemos dar rótulos.[^factors]
+```{r factor1, echo = TRUE}
+classe <- c(1, 3, 2, 1, 1, 2, 1, 3, 4, 2)
+classe <- factor(classe,
+  labels = c(
+    "baixa", "media_baixa",
+    "media_alta", "alta"
+  )
+)
+classe
+```
+
+[^factors]: Note que antes de usarmos a função `factor()`, o objeto classe era apenas `numeric`. Uma vez que dissemos que era um "factor", o `R` o trata como categórico.
+
+
+# Tipos de Dados: Data Frames e Listas
+
+
+## Data Frames
+O `data.frame` é o tipo de dados mais importante para a maioria dos projetos.[^df_note]
+
+```{r}
+df <- data.frame(
+  "A" = c(1, 2, 1, 4, 3),
+  "B" = c(1.4, 2.1, 4.6, 2.0, 8.2),
+  "C" = c(0, 0, 1, 1, 1)
+)
+df
+```
+
+[^df_note]: Podemos fazer bastante coisa com o `data.frame` que chamamos de `df`. (Novamente, poderíamos ter chamado de qualquer coisa, embora eu recomende nomes curtos.) 
+
+## Data Frames
+
+Se "A" e "C" são fatores, podemos dizer ao `R` assim:
+
+```{r}
+df$A <- factor(df$A, labels = c(
+  "nivel1", "nivel2",
+  "nivel3", "nivel4"
+))
+df$C <- factor(df$C, labels = c("Masculino", "Feminino"))
+```
+
+No código acima, o `$` acessa o `df` para pegar uma variável (ou seja, coluna). 
+
+## Data Frames
+
+O código a seguir faz exatamente a mesma coisa:[^slight_dif]
+
+```{r, eval=FALSE}
+df[["A"]] <- factor(df$A, labels = c(
+  "nivel1", "nivel2",
+  "nivel3", "nivel4"
+))
+df[["C"]] <- factor(df$C, labels = c("Masculino", "Feminino"))
+```
+
+e também o seguinte: 
+
+```{r, eval=FALSE}
+df[, "A"] <- factor(df$A, labels = c(
+  "nivel1", "nivel2",
+  "nivel3", "nivel4"
+))
+df[, "C"] <- factor(df$C, labels = c("Masculino", "Feminino"))
+```
+
+[^slight_dif]: Existem diferenças muito pequenas, mas realmente não são importantes aqui.
+
+## Data Frames
+
+No slide anterior:
+
+> - `df[["A"]]` pega a variável `A` assim como `df$A`. O último exemplo mostra que podemos pegar tanto colunas quanto linhas. 
+> - Em `df[, "C"]` temos um espaço antes da vírgula. Funciona assim: `df[linhas, colunas]`.
+
+```{r, eval=FALSE}
+df[1:3, "A"]
+df[1:3, 1]
+```
+
+> - Ambas as linhas do código acima pegam as linhas 1 a 3 e a coluna "A".
+
+## Data Frames
+
+Finalmente, podemos combinar a função `c()` para pegar diferentes linhas e colunas. Para pegar as linhas 1 e 5 e as colunas "B" e "C" você pode fazer o seguinte:
+
+```{r, eval=FALSE}
+df[c(1, 5), c("B", "C")]
+```
+
+## Algumas Funções para Data Frames
+
+*Obter os nomes das variáveis:*
+```{r}
+names(df)
+```
+
+*Saber que tipo de variável é:*
+```{r}
+class(df$A)
+```
+
+## Algumas Funções para Data Frames
+
+*Obter estatísticas resumidas rápidas para cada variável:*
+```{r}
+summary(df)
+```
+
+## Algumas Funções para Data Frames
+
+*Obter as primeiras 10 linhas dos seus dados:*
+```{r}
+head(df, n = 10)
+```
+
+
+# Importando Dados
+
+## Importe, Não Digite
+
+Na maioria das vezes você vai querer importar dados para o `R` ao invés de digitá-los manualmente linha por linha, variável por variável.
+
+Existem algumas formas embutidas para importar muitos tipos de dados delimitados[^delim] (ex: delimitado por vírgula--também chamado CSV, delimitado por tabulação, delimitado por espaço). Outros **pacotes**[^packages] foram desenvolvidos para ajudar com isso também. 
+
+[^packages]: Um pacote é uma extensão do `R` que te dá mais funções--habilidades--para trabalhar com dados. Qualquer pessoa pode escrever um pacote, embora para colocá-lo no Comprehensive R Archive Network (CRAN) ele precisa ser verificado em grande medida. Na verdade, após alguma prática, você poderia escrever um pacote para ajudar a fazer seu trabalho mais facilmente.
+
+[^delim]: O delimitador é o que separa os pedaços de dados.
+
+## Nota Importante sobre Importação
+
+Quando você importa dados para o R, ele não faz nada com o arquivo de dados (a menos que você peça). Então, você pode brincar com ele no R, mudar sua forma, fazer subconjuntos, e o que mais quiser sem destruir ou mesmo modificar os dados originais.
+
+Note que os slides que discutem **salvando dados** mostram como você pode sobrescrever (não recomendado) ou salvar arquivos de dados adicionais.
+
+## Importando Dados
+
+O primeiro, se for um arquivo de dados do `R` na forma `.rda` ou `.RData`, simplesmente use:
+
+```{r, eval=FALSE}
+load("arquivo.rda")
+```
+
+Note que você não atribui isso a um nome como `df`. Ao invés disso, ele carrega quaisquer objetos R que foram salvos nele.
+
+## Arquivos Delimitados
+
+A maioria dos arquivos delimitados são salvos como `.csv`, `.txt` ou `.dat`. Desde que você saiba o delimitador, este processo é fácil.
+
+```{r, eval=FALSE}
+## para csv
+df <- read.table("arquivo.csv", sep = ",", header = TRUE)
+## para delimitado por tabulação
+df <- read.table("arquivo.txt", sep = "\t", header = TRUE)
+## para delimitado por espaço
+df <- read.table("arquivo.txt", sep = " ", header = TRUE)
+```
+
+O argumento `sep` diz à função qual tipo de delimitador os dados têm e `header` diz ao `R` se a primeira linha contém os nomes das variáveis.
+
+\small
+Note que no final das linhas você vê que eu deixei um **comentário** usando `#`. Qualquer coisa após um `#` não é lida pelo computador; é apenas para nós humanos.
+
+
+## Outros Formatos de Dados
+
+Dados de outros softwares estatísticos como SAS, SPSS ou Stata também são fáceis de colocar no `R`. Vamos usar dois pacotes poderosos:
+
+1. `haven`
+2. `foreign`
+
+Para instalar, simplesmente execute:
+```{r, eval=FALSE}
+install.packages("nome_do_pacote")
+```
+
+Isso só precisa ser executado uma vez em um computador. Então, para usá-lo em uma única sessão do `R` (isto é, desde quando você abre o `R` até quando você o fecha) execute:
+```{r, eval=FALSE}
+library(nome_do_pacote)
+```
+
+## Outros Formatos de Dados
+Usando esses pacotes, vou mostrar maneiras simples de trazer seus dados de outros formatos.
+
+```{r, eval=FALSE}
+library(haven)
+## para dados do Stata
+df <- read_dta("arquivo.dta")
+## para dados do SPSS
+df <- read_spss("arquivo.sav")
+## para este tipo de arquivo SAS
+df <- read_sas("arquivo.sas7bdat")
+```
+
+```{r, eval=FALSE}
+library(foreign)
+## para arquivos de exportação SAS
+df <- read.xport("arquivo.xpt")
+```
+
+## Dados e Dúvidas
+
+Se você tem outro tipo de arquivo de dados para importar, ajudas online encontradas em sites como www.stackoverflow.com e www.r-bloggers.com frequentemente têm a solução.
+
+# Salvando Dados
+
+## Salvando Dados
+
+Finalmente, existem muitas maneiras de salvar dados. A maioria das funções `read...` tem uma função `write...` correspondente.
+
+```{r, eval=FALSE}
+## para criar um arquivo de dados CSV
+write.table(df, file = "arquivo.csv", sep = ",")
+```
+
+## Salvando Dados
+
+O `R` automaticamente salva dados ausentes como `NA` já que é isso que ele é no `R`. Mas frequentemente quando escrevemos um arquivo CSV, podemos querer que seja em branco ou algum outro valor. Se esse for o caso, podemos adicionar outro argumento `na = " "` após o argumento sep.
+
+## Menu de Ajuda no R
+
+Se você tiver dúvidas sobre os argumentos específicos que uma certa função tem, você pode simplesmente executar:
+
+```{r, eval=FALSE}
+?nome_da_funcao
+```
+
+Então, se você estava curioso sobre os diferentes argumentos em `write.table` simplesmente execute: `?write.table`. No painel com os arquivos, gráficos, pacotes, etc., um documento aparecerá para te dar mais informações.
+
+
+# Conclusões
+
+## R é feito para você
+
+* O `R` é projetado para ser flexível e fazer praticamente qualquer coisa com dados que você precisará fazer como pesquisador. 
+* Com este capítulo dominado, você agora pode ler código básico em `R`, importar e salvar seus dados. 
+* O próximo capítulo introduzirá o "tidyverse" de métodos que podem te ajudar a juntar, remodelar, resumir, agrupar e muito mais.
+
+# Erros Comuns (e como resolvê-los)
+
+## Os 5 Erros Mais Frequentes
+
+Como 100% da turma está começando agora, é **normal** cometer erros! Aqui estão os mais comuns:
+
+> 1. `Error: object 'x' not found` - você não criou o objeto ainda
+> 2. `Error: unexpected ')' in "..."` - parênteses desbalanceados
+> 3. `Error: could not find function` - pacote não carregado
+> 4. `Error in file(file, "rt")` - arquivo não encontrado
+> 5. Nada acontece - você esqueceu de executar o código!
+
+## Erro 1: Objeto Não Encontrado
+
+```{r echo=TRUE, error=TRUE}
+# Isso vai dar erro porque 'y' não existe
+print(y)
+```
+
+**Solução:** Verifique se você executou a linha que cria o objeto antes de usá-lo.
+
+## Erro 2: Parênteses Desbalanceados
+
+```
+# ERRADO - falta fechar parênteses
+c(1, 2, 3
+
+# CERTO  
+c(1, 2, 3)
+```
+
+**Dica:** O RStudio destaca parênteses correspondentes. Se um parêntese ficar vermelho, está faltando o par!
+
+## Erro 3: Pacote Não Carregado
+
+```{r echo=TRUE, error=TRUE}
+# Isso dá erro se o pacote não foi carregado
+# read_csv("arquivo.csv")
+```
+
+**Solução:** Sempre carregue o pacote com `library()` antes de usar suas funções.
+```{r, eval=FALSE}
+library(readr) # Carrega o pacote primeiro
+read_csv("arquivo.csv") # Agora funciona!
+```
+
+## Erro 4: Arquivo Não Encontrado
+
+Este erro acontece quando o R não consegue encontrar o arquivo no caminho especificado.
+
+**Soluções:**
+
+1. Use `getwd()` para ver em qual pasta o R está olhando
+2. Use `setwd("caminho/para/pasta")` para mudar a pasta
+3. Ou use o caminho completo do arquivo
+
+```{r, eval=FALSE}
+getwd() # Mostra a pasta atual
+```
+
+## Dica de Ouro: Console vs. Script
+
+\centering
+\Large
+
+**Console:** Execute código rapidamente (não salva)
+
+**Script (.R ou .Rmd):** Salve seu trabalho!
+
+\normalsize
+
+\vspace{12pt}
+
+Sempre escreva seu código em um script e execute com `Ctrl+Enter` (Windows/Linux) ou `Cmd+Enter` (Mac).
+
+------
+
+\centerline{\includegraphics[height=3.9in]{Figures/Navajo_arch.jpg}}
+
+
+
+

@@ -1,0 +1,484 @@
+---
+title: "Capítulo 7: Outras Técnicas de Modelagem"
+author: "Daniel Nunes"
+date: "Dezembro 2025"
+institute: "Universidade de Brasília"
+fontsize: 11pt
+output:
+  beamer_presentation:
+    theme: "metropolis"
+    latex_engine: xelatex
+    toc: true
+    fig_width: 4.5
+    fig_height: 3.5
+    fig_caption: true
+    df_print: default
+    keep_tex: true
+    incremental: false
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r, echo=FALSE, warning=FALSE, message=FALSE}
+## Executar mas não mostrar
+## Preparando dados sociológicos simulados
+library(furniture)
+library(tidyverse)
+
+set.seed(123)
+n <- 500
+
+df <- data.frame(
+  id = 1:n,
+  idade = sample(18:80, n, replace = TRUE),
+  raca = sample(c(1, 2, 3, 4, 5), n, replace = TRUE, prob = c(0.45, 0.10, 0.35, 0.08, 0.02)),
+  renda = round(runif(n, 500, 15000), 0),
+  alienacao = sample(0:27, n, replace = TRUE),
+  participacao = sample(0:100, n, replace = TRUE),
+  associacao = sample(c(0, 1), n, replace = TRUE),
+  tamfam = sample(1:8, n, replace = TRUE),
+  bairro = sample(1:30, n, replace = TRUE),
+  escolaridade = sample(1:5, n, replace = TRUE)
+)
+
+df <- df %>%
+  mutate(raca = factor(raca,
+    labels = c(
+      "Branca", "Preta",
+      "Parda", "Amarela", "Indigena"
+    )
+  )) %>%
+  mutate(associacao = factor(associacao,
+    labels = c("Sem Associacao", "Com Associacao")
+  )) %>%
+  mutate(alien2 = factor(ifelse(alienacao >= 15, 1,
+    ifelse(alienacao < 15, 0, NA)
+  ))) %>%
+  filter(complete.cases(associacao) & complete.cases(alien2))
+```
+
+
+# Introdução
+
+
+## Boa Citação
+\large
+
+> "Simplicidade é a sofisticação suprema."
+>
+> --- Leonardo da Vinci
+
+## Introdução
+
+Cobriremos, mesmo que brevemente, técnicas de modelagem que são especialmente úteis para tornar relações complexas mais fáceis de interpretar. 
+
+Vamos focar em:
+
+1. modelagem de mediação e moderação,
+2. métodos relacionados à modelagem de equações estruturais (SEM), e 
+3. métodos aplicáveis ao nosso campo vindos do machine learning. 
+
+## Introdução
+
+### Um Aparte
+
+Embora machine learning possa parecer muito diferente de mediação e SEM, cada um tem vantagens que podem ajudar em diferentes situações. 
+
+- Por exemplo, SEM é útil quando sabemos que há um alto grau de erro de medida ou nossos dados têm múltiplos indicadores para cada construto. 
+- Por outro lado, regressão regularizada e random forests--duas formas populares de machine learning--são ótimas para explorar padrões e relações quando há centenas ou milhares de variáveis que podem prever um resultado. 
+
+
+# Modelagem de Mediação
+## Modelagem de Mediação
+
+A modelagem de mediação pode ser feita via vários pacotes. 
+
+Framework SEM: 
+   + `lavaan` (significa "latent variable analysis")[^lavaa]. Embora tecnicamente ainda seja uma versão "beta", funciona muito bem especialmente para modelos mais simples. 
+
+Outros bons: 
+   + `mediation` 
+   + `RMediation`
+
+## Modelagem de Mediação
+
+Modelamos o seguinte modelo de mediação:
+$$
+alienacao = \beta_0 + \beta_1 classe\_social + \epsilon_1
+$$
+
+$$
+participacao_{civica} = \lambda_0 + \lambda_1 classe\_social + \lambda_2 alienacao + \epsilon_2
+$$
+
+Em essência, acreditamos que a classe social aumenta a alienação que por sua vez diminui a participação cívica. 
+
+## Modelagem de Mediação
+\footnotesize
+```{r, message=FALSE, warning=FALSE,eval=FALSE}
+library(lavaan)
+df$partic_esc <- df$participacao / 10 ## reescalando
+
+## Nosso modelo
+model1 <- "
+  alienacao ~ associacao
+  partic_esc ~ alienacao + associacao
+"
+## função sem para rodar o modelo
+fit <- sem(model1, data = df)
+summary(fit)
+```
+
+## Modelagem de Mediação
+\tiny
+```{r, message=FALSE, warning=FALSE,echo=FALSE}
+library(lavaan)
+df$partic_esc <- df$participacao / 10 ## reescalando
+
+## Nosso modelo
+model1 <- "
+  alienacao ~ associacao
+  partic_esc ~ alienacao + associacao
+"
+## função sem para rodar o modelo
+fit <- sem(model1, data = df)
+summary(fit)
+```
+
+
+## Modelagem de Mediação
+
+Da saída vemos se associação prediz alienação e se alienação prediz participação. Também pode haver um efeito direto de associação na participação mesmo após controlar por alienação. Podemos especificar ainda mais o modelo para que ele nos dê o efeito indireto e direto testados.
+
+## Modelagem de Mediação
+\footnotesize
+```{r, message=FALSE, warning=FALSE,eval=FALSE}
+## Nosso modelo
+model2 <- "
+  alienacao ~ a*associacao
+  partic_esc ~ b*alienacao + c*associacao
+
+  indireto := a*b
+  total := c + a*b
+"
+## função sem para rodar o modelo
+fit2 <- sem(model2, data = df)
+summary(fit2)
+```
+
+## Modelagem de Mediação
+\tiny
+```{r, message=FALSE, warning=FALSE,echo=FALSE}
+## Nosso modelo
+model2 <- "
+  alienacao ~ a*associacao
+  partic_esc ~ b*alienacao + c*associacao
+
+  indireto := a*b
+  total := c + a*b
+"
+## função sem para rodar o modelo
+fit2 <- sem(model2, data = df)
+summary(fit2)
+```
+
+
+## Modelagem de Mediação
+
+Definimos algumas coisas no modelo. 
+
+1. Demos aos coeficientes rótulos de `a`, `b` e `c`. 
+2. Fazer isso nos permite definir os efeitos `indireto` e `total`. Aqui vemos o efeito indireto, embora pequeno, pode ser significativo ou não. O efeito total é maior (não surpreendente).
+
+Também note que podemos fazer as equações de regressão terem outras covariáveis também se precisarmos (ou seja, controlar por idade ou gênero) assim como fazemos em regressão regular. 
+
+## Modelagem de Mediação
+\footnotesize
+```{r, message=FALSE, warning=FALSE, eval=FALSE}
+## Nosso modelo
+model2.1 <- "
+  alienacao ~ associacao + idade
+  partic_esc ~ alienacao + associacao + idade
+"
+## função sem para rodar o modelo
+fit2.1 <- sem(model2.1, data = df)
+summary(fit2.1)
+```
+
+## Modelagem de Mediação
+\tiny
+```{r, message=FALSE, warning=FALSE, echo=FALSE}
+## Nosso modelo
+model2.1 <- "
+  alienacao ~ associacao + idade
+  partic_esc ~ alienacao + associacao + idade
+"
+## função sem para rodar o modelo
+fit2.1 <- sem(model2.1, data = df)
+summary(fit2.1)
+```
+
+## Modelagem de Mediação
+
+Embora não mostremos aqui, também podemos fazer moderação ("interações") como parte do modelo de mediação.
+
+Isso é melhor feito através de pacotes diferentes do `lavaan`.
+
+# Modelagem de Equações Estruturais
+## Modelagem de Equações Estruturais
+
+Ao invés de somar nossa variável de alienação, podemos usar SEM para rodar o modelo de mediação de cima, mas usar a variável latente de alienação.
+\footnotesize
+```{r, message=FALSE, warning=FALSE,eval=FALSE}
+## Criando itens de alienação simulados
+df$alien1 <- round(df$alienacao / 3 + rnorm(nrow(df), 0, 2))
+df$alien2 <- round(df$alienacao / 3 + rnorm(nrow(df), 0, 2))
+df$alien3 <- round(df$alienacao / 3 + rnorm(nrow(df), 0, 2))
+
+## Nosso modelo
+model3 <- "
+  aliena =~ alien1 + alien2 + alien3
+  aliena ~ a*associacao
+  partic_esc ~ b*aliena + c*associacao
+
+  indireto := a*b
+  total := c + a*b
+"
+## função sem para rodar o modelo
+fit3 <- sem(model3, data = df)
+summary(fit3)
+```
+
+## Modelagem de Equações Estruturais
+\tiny
+
+```{r, message=FALSE, warning=FALSE, echo=FALSE}
+## Criando itens de alienação simulados
+df$alien1 <- round(df$alienacao / 3 + rnorm(nrow(df), 0, 2))
+df$alien2 <- round(df$alienacao / 3 + rnorm(nrow(df), 0, 2))
+df$alien3 <- round(df$alienacao / 3 + rnorm(nrow(df), 0, 2))
+
+## Nosso modelo
+model3 <- "
+  aliena =~ alien1 + alien2 + alien3
+  aliena ~ a*associacao
+  partic_esc ~ b*aliena + c*associacao
+
+  indireto := a*b
+  total := c + a*b
+"
+## função sem para rodar o modelo
+fit3 <- sem(model3, data = df)
+summary(fit3)
+```
+
+## Modelagem de Equações Estruturais
+
+Definimos `aliena` como uma variável latente usando `=~`. 
+
+### Ajuste do Modelo
+Embora o modelo possa ou não ajustar bem os dados--cheque o "`P-value (Chi-square)`"--é informativo para demonstração. Provavelmente precisaríamos descobrir como o modelo de medida (`aliena =~ alien1 + alien2 + alien3`) realmente se ajusta antes de colocá-lo em um modelo de mediação. Podemos fazer isso via:
+
+## Modelagem de Equações Estruturais
+\scriptsize
+```{r,eval=FALSE}
+model4 <- "
+  aliena =~ alien1 + alien2 + alien3
+"
+fit4 <- cfa(model4, data = df)
+summary(fit4)
+```
+
+## Modelagem de Equações Estruturais
+\tiny
+```{r,echo=FALSE}
+model4 <- "
+  aliena =~ alien1 + alien2 + alien3
+"
+fit4 <- cfa(model4, data = df)
+summary(fit4)
+```
+
+## Modelagem de Equações Estruturais
+
+Pode haver falta de ajuste no modelo de medida. 
+
+- É possível que esses itens de alienação possam estar medindo mais de um fator. 
+- Poderíamos explorar isso usando análise fatorial exploratória. 
+- Não demonstramos isso aqui, mas saiba que é possível fazer em `R` com alguns outros pacotes.
+
+# Técnicas de Machine Learning
+## Técnicas de Machine Learning
+
+Vamos brevemente introduzir algumas técnicas de machine learning que podem ser de interesse para pesquisadores. Vamos rapidamente introduzir e demonstrar:
+
+1. Ridge, Lasso e Elastic Net
+2. Random Forests
+
+## Ridge, Lasso e Elastic Net
+
+Use o fantástico pacote `glmnet`. 
+
+- Usando a função `cv.glmnet()` podemos rodar o ridge ($alpha = 0$), lasso ($alpha = 1$ que é o padrão), e elastic net ($0 \leq alpha \leq 1$). 
+- Acontece que elastic net é a combinação dos métodos ridge e lasso e quanto mais próximo `alpha` estiver de 1, mais ele age como lasso e quanto mais próximo de 0, mais age como ridge.
+
+## Ridge, Lasso e Elastic Net
+### Lasso e Elastic Net
+
+- seleção de variáveis
+- grande número de preditores
+- boa predição
+
+### Ridge
+
+- lida com multicolinearidade
+- grande número de preditores
+- boa predição
+
+Para aprender mais veja "Introduction to Statistical Learning" de Daniela Witten, Gareth James, Robert Tibshirani, e Trevor Hastie. Um PDF gratuito está disponível no site deles.
+
+## glmnet
+
+Para usar o pacote, ele quer os dados em uma forma muito específica. 
+
+1. Precisamos remover qualquer ausência. Usamos `na.omit()` para isso. 
+2. Pegamos todos os preditores (sem o resultado) e colocamos em um objeto de matriz de dados. Incluímos apenas alguns para a demonstração, mas você pode incluir *muitos* preditores. Nomeamos o nosso `X`. 
+3. `Y` (um vetor) é nosso resultado.
+
+## Ridge, Lasso e Elastic Net
+
+### Preparar os Dados
+```{r, message=FALSE, warning=FALSE}
+df2 <- df %>%
+  dplyr::select(idade, escolaridade, raca, tamfam, alienacao, associacao, partic_esc) %>%
+  na.omit()
+X <- df2 %>%
+  dplyr::select(-partic_esc) %>%
+  data.matrix()
+Y <- df2$partic_esc
+```
+
+## Ridge, Lasso e Elastic Net
+
+Use a função `cv.glmnet()` para ajustar os diferentes modelos. 
+
+- O "cv" se refere a validação cruzada[^crossval], que não discutimos aqui, mas é um tópico importante para se familiarizar. Abaixo ajustamos um modelo ridge, um lasso e um elastic net. 
+- O modelo elastic net usa mais da penalidade lasso porque o `alpha` está mais próximo de 1 do que de 0.
+
+```{r, message=FALSE, warning=FALSE}
+library(glmnet)
+
+fit_ridge <- cv.glmnet(X, Y, alpha = 0)
+fit_lasso <- cv.glmnet(X, Y, alpha = 1)
+fit_enet <- cv.glmnet(X, Y, alpha = .8)
+```
+
+## Ridge, Lasso e Elastic Net
+
+Selecionar um parâmetro de ajuste apropriado é melhor feito com gráficos. 
+
+- Esses gráficos mostram onde valores apropriados de `lambda` estão baseados no erro quadrático médio da predição de validação cruzada. 
+- As linhas verticais pontilhadas mostram uma faixa razoável de valores de lambda que podem ser usados.
+
+## Ridge, Lasso e Elastic Net
+
+### Por exemplo
+```{r, eval=FALSE}
+plot(fit_enet)
+```
+
+## Ridge, Lasso e Elastic Net
+
+```{r, echo=FALSE}
+plot(fit_enet)
+```
+
+## Ridge, Lasso e Elastic Net
+
+Podemos obter os coeficientes em um `lambda` razoável. 
+
+- Especificamente, usamos a "regra 1-SE" (perto do lado direito das linhas verticais pontilhadas nos gráficos acima) por `s = "lambda.1se"`. 
+- Você pode dizer diretamente qual valor de `lambda` gostaria, mas esta é uma simples regra prática.
+
+```{r, eval=FALSE}
+coef(fit_ridge, s = "lambda.1se")
+coef(fit_lasso, s = "lambda.1se")
+coef(fit_enet, s = "lambda.1se")
+```
+
+## Ridge, Lasso e Elastic Net
+\tiny
+```{r, echo=FALSE}
+coef(fit_ridge, s = "lambda.1se")
+coef(fit_lasso, s = "lambda.1se")
+coef(fit_enet, s = "lambda.1se")
+```
+
+## Ridge, Lasso e Elastic Net
+
+Embora introduzamos brevemente esses métodos de regressão, eles são realmente muito importantes. Recomendamos fortemente aprender mais sobre eles.
+
+
+## Random Forests
+
+Random forests é outro método de machine learning que pode fazer predição fantástica. 
+
+É construído de uma maneira muito diferente dos métodos que discutimos até agora. Não é construído em um esquema de modelagem linear; ao invés disso, é construído em árvores de classificação e regressão (CART). 
+
+Novamente, "Introduction to Statistical Learning" é um ótimo recurso para aprender mais.
+
+## Random Forests
+
+Use o pacote `randomForest`. 
+
+- Especificamos o modelo pela fórmula `partic_esc ~ .` que significa que queremos `partic_esc` como resultado e todas as outras variáveis como preditores.
+
+```{r, eval=FALSE}
+library(randomForest)
+
+fit_rf <- randomForest(partic_esc ~ ., data = df2)
+fit_rf
+```
+
+## Random Forests
+\tiny
+```{r, echo=FALSE}
+library(randomForest)
+
+fit_rf <- randomForest(partic_esc ~ ., data = df2)
+fit_rf
+```
+
+
+
+## Random Forests
+
+Podemos descobrir quais variáveis foram importantes no modelo via:
+
+```{r,eval=FALSE}
+par(mfrow = c(1, 1)) ## volta para um gráfico por página
+varImpPlot(fit_rf)
+```
+
+## Random Forests
+
+```{r,echo=FALSE}
+par(mfrow = c(1, 1)) ## volta para um gráfico por página
+varImpPlot(fit_rf)
+```
+
+## Random Forests
+
+Podemos ver quais variáveis são as mais importantes no modelo random forests. A idade e alienação frequentemente aparecem como importantes preditores de participação cívica.
+
+# Conclusões
+## Conclusões
+
+Embora tenhamos discutido esses métodos apenas brevemente, isso não significa que são menos importantes. Pelo contrário, são métodos estatísticos essenciais de nível avançado. Esta breve introdução esperançosamente ajudou você a saber o que o `R` é capaz de fazer em uma ampla gama de métodos.
+
+
+[^lavaa]: O pacote `lavaan` tem algumas ótimas vinhetas em [http://lavaan.ugent.be/](http://lavaan.ugent.be/) para ajudar com os outros tipos de modelos que pode manejar.
+
+[^crossval]: Validação cruzada é uma maneira comum de reduzir overfitting e garantir que seu modelo seja generalizável. Geralmente, você divide seus dados em conjuntos de treino e teste. Recomendamos usá-la o mais frequentemente possível, especialmente com esses métodos, mas também para garantir que seus outros modelos sejam precisos em novos dados também.

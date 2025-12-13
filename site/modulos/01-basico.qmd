@@ -1,0 +1,6 @@
+---
+title: "O Básico do R"
+subtitle: "Tipos de dados, objetos, importação e exportação"
+---
+
+{{< include ../../_shared/capitulos/01-basico.qmd >}}

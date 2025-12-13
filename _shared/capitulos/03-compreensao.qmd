@@ -1,0 +1,308 @@
+::: {.callout-note}
+## Objetivos de Aprendizagem
+
+Ao final deste capítulo, você será capaz de:
+
+- Calcular estatísticas descritivas para variáveis numéricas e categóricas
+- Criar tabelas de resumo profissionais com `table1()`
+- Produzir visualizações básicas com ggplot2
+- Identificar padrões e outliers nos dados
+- Preparar tabelas para publicação
+:::
+
+## A Importância da Exploração de Dados
+
+Antes de qualquer análise inferencial, é crucial conhecer seus dados. A exploração inicial ajuda a:
+
+- Verificar a qualidade dos dados
+- Identificar valores ausentes e outliers
+- Entender distribuições
+- Formular hipóteses
+
+```{r}
+#| message: false
+library(tidyverse)
+library(furniture)
+
+# Dados de exemplo
+set.seed(123)
+n <- 200
+
+df <- data.frame(
+  id = 1:n,
+  idade = sample(18:80, n, replace = TRUE),
+  sexo = sample(c("Masculino", "Feminino"), n, replace = TRUE),
+  escolaridade = sample(0:16, n, replace = TRUE),
+  renda = round(rlnorm(n, 8, 0.8), 0),
+  satisfacao = sample(1:10, n, replace = TRUE),
+  regiao = sample(c("Norte", "Nordeste", "Sudeste", "Sul", "Centro-Oeste"), 
+                  n, replace = TRUE)
+) %>% 
+  mutate(
+    sexo = factor(sexo),
+    regiao = factor(regiao)
+  )
+```
+
+## Estatísticas Descritivas Básicas
+
+### Para variáveis numéricas
+
+```{r}
+# Resumo geral
+summary(df$renda)
+
+# Estatísticas específicas
+mean(df$renda)           # Média
+median(df$renda)         # Mediana
+sd(df$renda)             # Desvio padrão
+var(df$renda)            # Variância
+min(df$renda)            # Mínimo
+max(df$renda)            # Máximo
+range(df$renda)          # Amplitude
+quantile(df$renda, 0.25) # Primeiro quartil
+IQR(df$renda)            # Intervalo interquartil
+```
+
+### Para variáveis categóricas
+
+```{r}
+# Contagem
+table(df$sexo)
+
+# Proporções
+prop.table(table(df$sexo))
+
+# Tabulação cruzada
+table(df$sexo, df$regiao)
+```
+
+## Tabela 1: Estatísticas por Grupo
+
+A função `table1()` do pacote `furniture` produz tabelas descritivas no formato padrão de publicações científicas.
+
+```{r}
+table1(df, 
+       idade, escolaridade, renda, satisfacao,
+       splitby = ~sexo)
+```
+
+### Adicionando testes estatísticos
+
+```{r}
+table1(df, 
+       idade, escolaridade, renda, satisfacao,
+       splitby = ~sexo,
+       test = TRUE)
+```
+
+::: {.callout-tip}
+## Exportando para Word/Excel
+
+Você pode exportar a tabela diretamente:
+
+```{r}
+#| eval: false
+tab <- table1(df, idade, renda, splitby = ~sexo)
+# Copiar para clipboard
+write.csv(tab, "tabela1.csv")
+```
+:::
+
+## Visualizando Distribuições
+
+O `ggplot2` é o pacote padrão para visualização em R. Sua lógica é baseada na "gramática dos gráficos".
+
+### Histograma
+
+Para variáveis contínuas:
+
+```{r}
+ggplot(df, aes(x = renda)) +
+  geom_histogram(bins = 30, fill = "steelblue", color = "white") +
+  labs(
+    title = "Distribuição de Renda",
+    x = "Renda (R$)",
+    y = "Frequência"
+  ) +
+  theme_minimal()
+```
+
+### Gráfico de densidade
+
+```{r}
+ggplot(df, aes(x = renda, fill = sexo)) +
+  geom_density(alpha = 0.5) +
+  labs(
+    title = "Distribuição de Renda por Sexo",
+    x = "Renda (R$)",
+    y = "Densidade"
+  ) +
+  theme_minimal()
+```
+
+### Boxplot
+
+Ideal para comparar distribuições entre grupos:
+
+```{r}
+ggplot(df, aes(x = sexo, y = renda, fill = sexo)) +
+  geom_boxplot() +
+  labs(
+    title = "Renda por Sexo",
+    x = "Sexo",
+    y = "Renda (R$)"
+  ) +
+  theme_minimal()
+```
+
+### Gráfico de barras
+
+Para variáveis categóricas:
+
+```{r}
+ggplot(df, aes(x = regiao, fill = regiao)) +
+  geom_bar() +
+  labs(
+    title = "Distribuição por Região",
+    x = "Região",
+    y = "Contagem"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
+## Relações entre Variáveis
+
+### Gráfico de dispersão
+
+Para duas variáveis numéricas:
+
+```{r}
+ggplot(df, aes(x = escolaridade, y = renda)) +
+  geom_point(alpha = 0.5) +
+  geom_smooth(method = "lm", se = TRUE) +
+  labs(
+    title = "Relação entre Escolaridade e Renda",
+    x = "Anos de Escolaridade",
+    y = "Renda (R$)"
+  ) +
+  theme_minimal()
+```
+
+### Correlações
+
+```{r}
+# Correlação simples
+cor(df$escolaridade, df$renda)
+
+# Matriz de correlação
+df %>% 
+  select(idade, escolaridade, renda, satisfacao) %>% 
+  cor() %>% 
+  round(2)
+```
+
+## Aplicação: Desigualdade e Bem-Estar
+
+Vamos explorar dados sociais simulados para investigar padrões de desigualdade:
+
+```{r}
+# Criando dados mais realistas
+set.seed(456)
+dados_sociais <- data.frame(
+  id = 1:500,
+  cor_raca = sample(c("Branca", "Preta", "Parda"), 500, replace = TRUE,
+                    prob = c(0.43, 0.10, 0.47)),
+  regiao = sample(c("Sudeste", "Nordeste", "Sul", "Norte", "Centro-Oeste"), 
+                  500, replace = TRUE, prob = c(0.42, 0.27, 0.14, 0.09, 0.08)),
+  vitima_violencia = sample(c("Sim", "Não"), 500, replace = TRUE, 
+                            prob = c(0.15, 0.85))
+) %>% 
+  mutate(
+    # Renda com desigualdade por cor/raça
+    renda = case_when(
+      cor_raca == "Branca" ~ rlnorm(n(), 8.5, 0.7),
+      cor_raca == "Preta" ~ rlnorm(n(), 7.8, 0.6),
+      cor_raca == "Parda" ~ rlnorm(n(), 7.9, 0.65)
+    ) %>% round(0)
+  )
+```
+
+### Explorando desigualdade racial
+
+```{r}
+# Tabela descritiva
+table1(dados_sociais, renda,
+       splitby = ~cor_raca,
+       test = TRUE)
+```
+
+```{r}
+# Visualização
+ggplot(dados_sociais, aes(x = cor_raca, y = renda, fill = cor_raca)) +
+  geom_boxplot() +
+  labs(
+    title = "Distribuição de Renda por Cor/Raça",
+    x = "Cor/Raça",
+    y = "Renda (R$)"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
+### Vitimização por região
+
+```{r}
+table1(dados_sociais, vitima_violencia,
+       splitby = ~regiao)
+```
+
+## O que os Dados Nos Dizem?
+
+Ao explorar dados sociais, sempre pergunte:
+
+1. Quais **padrões** emergem nas distribuições?
+2. Há **diferenças** significativas entre grupos?
+3. Existem **outliers** ou valores inesperados?
+4. Os dados têm **qualidade** suficiente para análise?
+
+::: {.callout-important}
+## Próximo Passo
+
+No Capítulo 4, testaremos se as diferenças observadas são estatisticamente significativas usando testes de hipóteses!
+:::
+
+## Exercícios {.unnumbered}
+
+### Exercício 1
+
+Com o dataset `df`:
+
+a) Calcule a média e desvio padrão da idade por região
+b) Crie um boxplot comparando satisfação por sexo
+c) Produza uma tabela com `table1()` mostrando idade, renda e satisfação por região
+
+### Exercício 2
+
+Investigue se existe relação entre escolaridade e satisfação:
+
+a) Faça um gráfico de dispersão
+b) Calcule a correlação
+c) O que os dados sugerem?
+
+### Exercício 3
+
+Crie uma visualização que compare a renda entre homens e mulheres de cada região (use `facet_wrap()`).
+
+## Resumo do Capítulo {.unnumbered}
+
+Neste capítulo, aprendemos:
+
+- Estatísticas descritivas com `mean()`, `sd()`, `median()`, etc.
+- Tabelas profissionais com `table1()` do pacote `furniture`
+- Visualizações com `ggplot2`: histogramas, boxplots, barras, dispersão
+- Correlações entre variáveis numéricas
+- A importância de explorar dados antes de análises inferenciais
+
+No próximo capítulo, passaremos para **análises estatísticas básicas**: testes t, ANOVA e regressão linear.

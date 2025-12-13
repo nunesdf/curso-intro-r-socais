@@ -1,0 +1,539 @@
+---
+title: "Capítulo 2: Manipulando Seus Dados"
+author: "Daniel Nunes"
+date: "Dezembro 2025"
+institute: "Universidade de Brasília"
+output:
+  beamer_presentation:
+    theme: "metropolis"
+    latex_engine: xelatex
+    toc: true
+    fig_width: 7
+    fig_height: 6
+    fig_caption: true
+    df_print: default
+    keep_tex: true
+    incremental: false
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, comment = "")
+```
+
+# Introdução
+
+## O Mais Novo e Brilhante
+
+\centerline{\includegraphics[height=2in]{Figures/tidyr_logo.png} \text{  \LARGE    }
+\includegraphics[height=2in]{Figures/pipe_logo.png}}
+
+
+## O Mais Novo e Brilhante
+### Tidyverse
+* Para manipular seus dados da maneira mais limpa e atualizada, vamos usar o grupo de métodos "tidyverse". 
+* O tidyverse[^hadley] é um grupo de pacotes[^pack] que fornecem uma sintaxe simples para fazer muitas manipulações básicas (e complexas) de dados. 
+* O grupo de pacotes pode ser baixado via:
+```{r, eval=FALSE}
+install.packages("tidyverse")
+```
+
+Após baixá-lo, simplesmente use:
+```{r}
+library(tidyverse)
+```
+
+[^hadley]: Hadley Wickham (2016). tidyverse: Easily Install and Load 'Tidyverse' Packages. R package version 1.0.0. https://CRAN.R-project.org/package=tidyverse
+[^pack]: Lembre-se, um pacote é uma extensão do `R` que te dá mais funções que você pode facilmente carregar no `R`.
+
+## Tidyverse
+
+Note que quando carregamos o tidyverse ele carregou 6 pacotes e informou sobre "conflitos". Esses conflitos são onde dois ou mais pacotes carregados têm a mesma função. O último pacote carregado é o que o `R` usará por padrão. Por exemplo, se carregarmos dois pacotes--`incrivel` e `impressionante`--e ambos tiverem a função--`tornar_muito_bom` e carregarmos `incrivel` e depois `impressionante` assim:
+
+```{r, eval=FALSE}
+library(incrivel)
+library(impressionante)
+```
+
+O `R` usará automaticamente a função de `impressionante`. 
+
+## Conflitos
+
+Ainda podemos acessar a versão `incrivel` da função (porque mesmo que o nome seja o mesmo, elas não farão necessariamente as mesmas coisas para você). Podemos fazer isso por:
+
+```{r, eval=FALSE}
+incrivel::tornar_muito_bom(arg)
+```
+
+Isso foi um pouco à parte, mas saiba que você sempre pode acessar uma função mesmo se ela estiver "mascarada" da sua sessão atual.
+
+
+# Métodos Tidy
+## O Jeito Tidy de Dados
+
+Estou apresentando isso a você por algumas razões.
+
+1. Simplifica o código e torna o código mais legível. Como o Sr. Wickham diz, **sempre há pelo menos dois colaboradores em qualquer projeto: você e o você do futuro.**
+2. É a vanguarda. Os indivíduos mais influentes no mundo `R`, incluindo os criadores e mantenedores do `RStudio`, usam esses métodos e sintaxe.
+
+A maioria do que você precisará fazer com dados como pesquisador será coberta por essas funções. 
+
+## Métodos para Organizar
+Existem vários métodos que ajudam a organizar seus dados:
+
+1. Piping
+2. Selecionando e Filtrando
+3. Agrupando e Resumindo
+4. Remodelando
+5. Juntando (mesclando)
+
+Para ajudar a ilustrar cada aspecto, vamos usar dados simulados de uma pesquisa sociológica sobre estratificação social no Brasil. Esses dados contêm informações demográficas, de trabalho, bem-estar e participação social.
+
+# Um Passo a Passo
+## Exemplo: Pesquisa Sociológica
+
+### Importar
+Primeiro, vamos definir nosso diretório de trabalho com `setwd`. Isso diz ao `R` onde procurar arquivos, incluindo seus arquivos de dados.
+```{r, eval=FALSE}
+setwd("~/Documentos/Dados/")
+```
+
+```{r, echo=FALSE}
+## Executar mas não mostrar - criando dados simulados para sociologia
+set.seed(123)
+n <- 500
+
+# Dados demográficos
+demo_df <- data.frame(
+  ID = 1:n,
+  IDADE = sample(18:80, n, replace = TRUE),
+  SEXO = sample(c(1, 2), n, replace = TRUE),
+  RACA = sample(c(1, 2, 3, 4, 5), n, replace = TRUE, prob = c(0.45, 0.10, 0.35, 0.08, 0.02)),
+  ESCOLARIDADE = sample(c(1, 2, 3, 4, 5), n, replace = TRUE),
+  REGIAO = sample(c(1, 2, 3, 4, 5), n, replace = TRUE)
+)
+
+# Dados de trabalho
+trab_df <- data.frame(
+  ID = 1:n,
+  RENDA = round(runif(n, 500, 15000), 0),
+  OCUPACAO = sample(c(1, 2, 3, 4, 5), n, replace = TRUE),
+  FORMAL = sample(c(0, 1), n, replace = TRUE),
+  HORAS_TRAB = sample(20:60, n, replace = TRUE)
+)
+
+# Dados de bem-estar
+bem_df <- data.frame(
+  ID = 1:n,
+  SATISFACAO = sample(1:10, n, replace = TRUE),
+  ALIENACAO = sample(0:27, n, replace = TRUE),
+  CONFIANCA = sample(1:5, n, replace = TRUE)
+)
+
+# Dados de participação
+part_df <- data.frame(
+  ID = 1:n,
+  VOTOU = sample(c(0, 1), n, replace = TRUE),
+  ASSOCIACAO = sample(c(0, 1), n, replace = TRUE),
+  VOLUNTARIO = sample(c(0, 1), n, replace = TRUE),
+  PART_POL = sample(0:10, n, replace = TRUE)
+)
+```
+
+```{r, eval=FALSE}
+## Carregando dados de pesquisa sociológica
+demo_df <- read.csv("demografico.csv")
+trab_df <- read.csv("trabalho.csv")
+bem_df <- read.csv("bem_estar.csv")
+part_df <- read.csv("participacao.csv")
+```
+
+## Exemplo: Pesquisa Sociológica
+
+Agora temos quatro conjuntos de dados separados, mas relacionados, na memória:
+
+1. `demo_df` contendo informações demográficas
+2. `trab_df` contendo informações de trabalho e renda
+3. `bem_df` contendo informações de bem-estar subjetivo
+4. `part_df` contendo informações de participação social e política
+
+## Exemplo: Pesquisa Sociológica
+
+Como todos eles têm nomes de variáveis em maiúsculas, vamos rapidamente mudar isso com um pequeno truque:
+
+```{r}
+names(demo_df) <- tolower(names(demo_df))
+names(trab_df) <- tolower(names(trab_df))
+names(bem_df) <- tolower(names(bem_df))
+names(part_df) <- tolower(names(part_df))
+```
+Isso pega os nomes do data frame (no lado direito), muda para minúsculas e então reatribui aos nomes do data frame.[^names]
+
+[^names]: Note que esses nomes podem não ser particularmente úteis, mas são os nomes fornecidos na fonte de dados original.
+
+## Exemplo: Pesquisa Sociológica
+### Agora vamos passar por cada aspecto do jeito tidy de trabalhar com dados usando esses quatro conjuntos de dados.
+
+
+## Exemplo: Pesquisa Sociológica
+### Piping
+
+\centering 
+\includegraphics[height=2in]{Figures/pipe_logo.png}
+
+## Exemplo: Pesquisa Sociológica
+### Piping
+
+`%>%` é o "operador" pipe. Ele pega o que está do lado esquerdo e coloca na função do lado direito.
+
+```{r, eval=FALSE}
+demo_df %>% summary()
+```
+
+Então o código acima pega o data frame `demo_df` e o coloca na função `summary`. Isso faz a mesma coisa que `summary(demo_df)`. 
+
+Neste caso simples, não torna realmente o código mais legível, mas em situações mais complexas pode ajudar muito.
+
+## Exemplo: Pesquisa Sociológica
+### Selecionar e Filtrar
+
+\centering 
+\includegraphics[height=2in]{Figures/dplyr_logo.png}
+
+
+## Exemplo: Pesquisa Sociológica
+### Selecionar e Filtrar
+
+Em situações onde você quer ou precisa fazer um subconjunto dos seus dados, existem duas formas principais:
+
+1. Selecionando Variáveis
+2. Filtrando Linhas
+
+Os slides a seguir mostram o jeito base R e o jeito tidyverse de fazer subconjuntos.
+
+## Exemplo: Pesquisa Sociológica
+
+**Selecionando Variáveis**
+```{r, eval=FALSE}
+df[, c("var1", "var2", etc.)]
+df %>%
+  select(var1, var2, etc.)
+```
+
+Aqui ambos fazem a mesma coisa. O primeiro, usando `[`, é o jeito "base R" de selecionar variáveis. O segundo, usando o pipe, é o jeito tidyverse. Ambos funcionam muito bem, então a escolha é sua.
+
+## Exemplo: Pesquisa Sociológica
+
+**Filtrando Linhas**
+```{r, eval=FALSE}
+df[df$var1 == 1, ]
+df %>%
+  filter(var1 == 1)
+```
+
+Novamente, ambos fazem a mesma coisa. O primeiro, usando `[`, é o jeito "base R" de filtrar linhas para manter apenas aquelas onde "var1" em `df` é igual a `1`. Novamente, o segundo é o jeito tidyverse. Qualquer um que você goste, você deve usar.
+
+
+## Exemplo: Pesquisa Sociológica
+### Agrupando e Resumindo
+
+Um aspecto importante da análise é comparar grupos. Para nossa sorte, isso é muito simples em `R`. Eu chamo de resumo em três passos:
+
+1. Dados
+2. Agrupar por
+3. Resumir
+
+## Exemplo: Pesquisa Sociológica
+### Agrupando e Resumindo
+
+```{r}
+demo_df$regiao_f <- factor(demo_df$regiao,
+  labels = c(
+    "Norte", "Nordeste", "Sul",
+    "Sudeste", "Centro-Oeste"
+  )
+)
+demo_df %>% ## 1. Dados
+  group_by(regiao_f) %>% ## 2. Agrupar por
+  summarize(N = n()) ## 3. Resumir
+```
+
+## Exemplo: Pesquisa Sociológica
+### Agrupando e Resumindo
+
+No slide anterior: 
+
+* A primeira coluna é a variável de agrupamento e a segunda é o N (número de indivíduos) por grupo. 
+* Podemos ver rapidamente a distribuição por região geográfica.
+* Se houver valores ausentes ou códigos especiais, precisaríamos limpá-los primeiro.
+
+## Exemplo: Pesquisa Sociológica
+### Agrupando e Resumindo
+
+```{r, eval=FALSE}
+install.packages("furniture")
+```
+
+```{r, message=FALSE, warning=FALSE}
+library(furniture)
+## Se houver códigos de missing como 99, podemos limpar assim:
+## demo_df$regiao <- washer(demo_df$regiao, 99)
+```
+
+## Exemplo: Pesquisa Sociológica
+### Agrupando e Resumindo
+
+```{r}
+## Resumo de três passos:
+demo_df %>% ## 1. Dados
+  group_by(regiao_f) %>% ## 2. Agrupar por
+  summarize(N = n()) ## 3. Resumir
+```
+
+## Exemplo: Pesquisa Sociológica
+### Agrupando e Resumindo
+
+*Verificar múltiplas variáveis ao mesmo tempo:*
+
+```{r}
+## Resumo de três passos:
+demo_df %>% ## 1. Dados
+  group_by(regiao_f) %>% ## 2. Agrupar por
+  summarize(
+    N = n(), ## 3. Resumir
+    Idade = mean(idade, na.rm = TRUE)
+  )
+```
+
+## Exemplo: Pesquisa Sociológica
+### Agrupando e Resumindo
+
+No slide anterior:
+
+* A função `n()` nos dá contagens
+* A função `mean()` que, surpreendentemente, nos dá a média. 
+    * Note que se houver `NA`s na variável, a média (e a maioria das outras funções parecidas) dará o resultado `NA`. 
+    * Para que o `R` ignore esses, dizemos à função `mean` para remover os `NA`s quando calcular usando `na.rm=TRUE`.
+
+
+## Exemplo: Pesquisa Sociológica
+
+\centering
+\textbf{Os Passos de Agrupamento e Resumo}
+
+Esse padrão de agrupar e resumir é algo que nos acompanhará por todo o curso. 
+
+É uma ótima maneira de conhecer bem seus dados e tomar decisões sobre o que fazer em seguida com eles.
+
+
+## Exemplo: Pesquisa Sociológica
+### Remodelando
+
+Esta é uma grande parte do trabalho com dados. Infelizmente, também é um tópico difícil de entender sem muita prática. Em geral, existem dois formatos de dados:
+
+1. Formato largo (wide)
+2. Formato longo (long)
+
+Apenas quando os dados são transversais e cada indivíduo é uma linha essa distinção não importa muito. Caso contrário, se houver múltiplas medidas por indivíduo, ou houver múltiplos indivíduos por cluster, a distinção entre largo e longo é muito importante para modelagem e visualização.
+
+
+## Exemplo: Pesquisa Sociológica
+### Formato Largo
+
+O formato largo geralmente tem uma unidade (ou seja, indivíduo) por linha. Isso geralmente se parece com:
+
+```{r, echo=FALSE}
+data.frame("ID" = c(1:10), "Renda_Onda1" = round(runif(10, 1000, 5000)), "Renda_Onda2" = round(runif(10, 1000, 6000)))
+```
+
+Note que cada linha tem um ID único. 
+
+Este formato é comum na família de análises ANOVA. Pode ser usado quando há pontos de tempo definidos em que o indivíduo é medido e cada indivíduo tem o mesmo número de pontos de tempo. Isso nem sempre é razoável, mas quando é, o formato largo funciona bem. No entanto, quando essas condições não se aplicam, a modelagem de efeitos mistos (ou seja, modelagem multinível, modelagem linear hierárquica) é particularmente útil. Para fazer modelagem de efeitos mistos, o formato longo é necessário.
+
+## Exemplo: Pesquisa Sociológica
+### Formato Longo
+
+Em contraste, o formato longo tem a unidade mais baixa aninhada como uma única linha. Isso significa que um único ID pode abranger múltiplas linhas, geralmente com um ponto de tempo único para cada linha assim:
+
+```{r, echo=FALSE}
+data.frame(
+  "ID" = c(1, 1, 1, 1, 2, 2, 3, 3, 3),
+  "Onda" = c(1, 2, 3, 4, 1, 2, 1, 2, 3),
+  "Renda" = round(runif(9, 1000, 5000))
+)
+```
+
+Note que um único ID abrange múltiplas colunas e que cada linha tem apenas um ponto de tempo. Aqui, o tempo está aninhado dentro de indivíduos, tornando-o a unidade mais baixa. Portanto, cada linha corresponde a um único ponto de tempo. Geralmente, este é o formato que queremos para a maioria das técnicas de modelagem e visualizações.
+
+## Desvio Rápido: Remodelando
+### Largo para Longo
+
+Com um conjunto de dados fictício, vamos do largo para o longo...
+```{r}
+df_largo <- data.frame(
+  "ID" = c(1:10),
+  "Renda_Onda1" = round(runif(10, 1000, 5000)),
+  "Renda_Onda2" = round(runif(10, 1000, 6000))
+)
+df_longo <- gather(df_largo, "rotulo_var", "valor", 2:3)
+```
+Fornecemos os dados, alguns nomes de variáveis e dissemos quais colunas continham os valores.
+
+## Desvio Rápido: Remodelando
+### Longo para Largo
+
+Agora vamos do longo para o largo usando `spread()` do mesmo pacote.
+```{r}
+df_longo <- data.frame(
+  "ID" = c(1, 1, 1, 1, 2, 2, 3, 3, 3),
+  "Onda" = c(1, 2, 3, 4, 1, 2, 1, 2, 3),
+  "Renda" = round(runif(9, 1000, 5000))
+)
+df_largo <- spread(df_longo, Onda, Renda)
+```
+Aqui, fornecemos o nome da coluna (`Onda`) que tinha os rótulos de valores e (`Renda`) que continha os próprios valores. 
+
+Com um pouco de código podemos mover dados sem nenhum copiar-colar tão propenso a erros.
+
+
+## Exemplo: Pesquisa Sociológica
+### Juntando (mesclando)
+
+*O último tópico no capítulo é juntar conjuntos de dados.*
+
+Atualmente temos 4 conjuntos de dados que têm principalmente as mesmas pessoas neles, mas com variáveis diferentes. Um nos conta sobre a demografia; outro nos dá informações sobre trabalho. Podemos ter perguntas que perguntam se uma característica demográfica está relacionada a um fator de trabalho. Isso significa que precisamos mesclar, ou juntar, nossos conjuntos de dados.[^bind]
+
+[^bind]: Note que isso é diferente de adicionar novas linhas mas não novas variáveis. Mesclar requer que tenhamos pelo menos alguma sobreposição de indivíduos em ambos os conjuntos de dados.
+
+## Exemplo: Pesquisa Sociológica
+### Juntando (mesclando)
+
+Quando mesclamos um conjunto de dados, os combinamos com base em alguma(s) variável(is) de ID. Aqui, isso é simples já que cada indivíduo recebe um identificador único na variável `id`. Dentro do pacote `dplyr` existem quatro funções principais de junção: `inner_join`, `left_join`, `right_join` e `full_join`. Cada junção combina os dados de maneiras ligeiramente diferentes. 
+
+## Exemplo: Pesquisa Sociológica
+### Juntando (mesclando)
+
+Primeiro vamos carregar o `dplyr`:
+```{r}
+library(dplyr)
+```
+
+## Exemplo: Pesquisa Sociológica
+### Juntando (mesclando)
+#### Inner Join
+
+Aqui, apenas os indivíduos que estão em ambos os conjuntos de dados que você está combinando permanecerão. Então se a pessoa "A" está no conjunto de dados 1 e não no conjunto de dados 2, então ela não será incluída.
+
+```{r, eval=FALSE}
+inner_join(df1, df2, by = "VariavelID")
+```
+
+## Exemplo: Pesquisa Sociológica
+### Juntando (mesclando)
+#### Left ou Right Join
+
+Isso é semelhante ao inner join, mas agora se o indivíduo está no conjunto de dados 1, então `left_join` o manterá mesmo se ele não estiver no conjunto de dados 2. `right_join` significa que se eles estão no conjunto de dados 2, então serão mantidos estejam ou não no conjunto de dados 1.
+
+```{r, eval=FALSE}
+left_join(df1, df2, by = "VariavelID") ## mantém todos em df1
+right_join(df1, df2, by = "VariavelID") ## mantém todos em df2
+```
+
+## Exemplo: Pesquisa Sociológica
+### Juntando (mesclando)
+#### Full Join
+
+Este simplesmente mantém todos os indivíduos que estão no conjunto de dados 1 ou no conjunto de dados 2. 
+
+```{r, eval=FALSE}
+full_join(df1, df2, by = "VariavelID")
+```
+
+Cada um dos left, right e full joins terão valores ausentes colocados nas variáveis onde aquele indivíduo não foi encontrado. Por exemplo, se a pessoa "A" não estava em df2, então em um full join ela teria valores ausentes nas variáveis de df2.
+
+## Exemplo: Pesquisa Sociológica
+
+Para nosso exemplo de Pesquisa Sociológica, usaremos `full_join` para juntar todos os conjuntos de dados. Note que no código abaixo fazemos todas as junções no mesmo passo geral. 
+
+```{r}
+df <- demo_df %>%
+  full_join(trab_df, by = "id") %>%
+  full_join(bem_df, by = "id") %>%
+  full_join(part_df, by = "id")
+```
+
+Então agora `df` é o conjunto de dados juntado de todos os quatro. Começamos com `demo_df`, juntamos com `trab_df` por `id`, depois juntamos esse conjunto juntado com `bem_df` por `id`, e assim por diante.
+
+# Conclusões
+
+## Neste Capítulo:
+* Você aprendeu como manipular seus dados de várias maneiras:
+    * Resumindo
+    * Remodelando
+    * Juntando
+
+*Para análises nos capítulos posteriores, usaremos este novo objeto* `df` *que concluímos contendo dados de pesquisa sociológica.*
+
+Além disso, você verá que muitos desses métodos se aplicam a mais do que apenas manipulação de dados. Conforme você aprende um método, começará a ver como pode facilmente usá-lo em outras situações.
+
+# Exercício Prático: Dados de Violência
+
+## Aplicando o Tidyverse a Dados Reais
+
+Vamos aplicar o que aprendemos a um tema de interesse: **violência no Brasil**. Usaremos dados simulados baseados no formato do Atlas da Violência (IPEA).
+
+```{r, echo=FALSE}
+# Dados simulados no formato Atlas da Violência
+set.seed(42)
+atlas_violencia <- data.frame(
+  uf = rep(c("SP", "RJ", "MG", "BA", "RS", "CE", "PE", "PA", "PR", "GO"), 3),
+  ano = rep(c(2019, 2020, 2021), each = 10),
+  homicidios = c(
+    sample(3000:5000, 10), sample(2500:4500, 10), sample(2000:4000, 10)
+  ),
+  populacao = rep(sample(5000000:45000000, 10), 3)
+) %>%
+  mutate(taxa_homicidio = round((homicidios / populacao) * 100000, 1))
+```
+
+## Exercício: Taxas de Homicídio por Estado
+
+Passo 1: Visualizar os dados
+```{r}
+head(atlas_violencia, 10)
+```
+
+## Exercício: Filtrando Dados
+
+Passo 2: Filtrar apenas um ano
+```{r}
+atlas_violencia %>%
+  filter(ano == 2021) %>%
+  arrange(desc(taxa_homicidio))
+```
+
+## Exercício: Agrupando e Resumindo
+
+Passo 3: Calcular média por estado (todos os anos)
+```{r}
+atlas_violencia %>%
+  group_by(uf) %>%
+  summarize(
+    media_taxa = mean(taxa_homicidio),
+    total_homicidios = sum(homicidios)
+  ) %>%
+  arrange(desc(media_taxa))
+```
+
+## Exercício: Seu Desafio
+
+Tente fazer você mesmo:
+
+1. Filtrar apenas os estados com taxa > 20 em 2021
+2. Calcular a variação percentual entre 2019 e 2021 por estado
+3. Criar uma nova coluna classificando estados em "alta violência" ou "baixa violência"
+
+**Dica:** Use `filter()`, `mutate()` e `ifelse()`!
+
+-----
+
+\centerline{\includegraphics[height=4in]{Figures/delicate_arch.jpg}}

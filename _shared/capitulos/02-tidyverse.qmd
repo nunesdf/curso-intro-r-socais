@@ -1,0 +1,405 @@
+::: {.callout-note}
+## Objetivos de Aprendizagem
+
+Ao final deste capítulo, você será capaz de:
+
+- Entender a filosofia do tidyverse
+- Usar o operador pipe (`%>%`) para encadear operações
+- Selecionar e filtrar dados com `select()` e `filter()`
+- Agrupar e resumir dados com `group_by()` e `summarize()`
+- Remodelar dados entre formatos largo e longo
+- Juntar (mesclar) múltiplos conjuntos de dados
+:::
+
+## O Tidyverse
+
+O **tidyverse** é uma coleção de pacotes R projetados para ciência de dados. Eles compartilham uma filosofia de design comum e funcionam harmoniosamente juntos.
+
+```{r}
+#| message: false
+library(tidyverse)
+```
+
+Os pacotes principais incluem:
+
+| Pacote | Função Principal |
+|--------|------------------|
+| `dplyr` | Manipulação de dados |
+| `tidyr` | Organização de dados |
+| `ggplot2` | Visualização |
+| `readr` | Importação de dados |
+| `stringr` | Manipulação de texto |
+| `forcats` | Manipulação de fatores |
+
+### Por que usar o tidyverse?
+
+1. **Consistência**: Todas as funções seguem padrões similares
+2. **Legibilidade**: Código mais fácil de ler e entender
+3. **Eficiência**: Operações otimizadas para grandes datasets
+4. **Comunidade**: É a vanguarda do desenvolvimento em R
+
+## O Pipe: Encadeando Operações
+
+O **pipe** (`%>%`) é um operador que passa o resultado de uma operação para a próxima. Pense nele como "e então...".
+
+```{r}
+# Sem pipe (difícil de ler)
+round(mean(c(1, 2, 3, 4, 5)), 2)
+
+# Com pipe (mais legível)
+c(1, 2, 3, 4, 5) %>% 
+  mean() %>% 
+  round(2)
+```
+
+::: {.callout-tip}
+## Atalho de teclado
+
+No RStudio, use `Ctrl + Shift + M` (Windows/Linux) ou `Cmd + Shift + M` (Mac) para inserir o pipe.
+:::
+
+## Dados de Exemplo
+
+Vamos criar dados simulados de uma pesquisa sociológica para usar nos exemplos:
+
+```{r}
+set.seed(123)  # Para reprodutibilidade
+n <- 200
+
+# Dados demográficos
+demo_df <- data.frame(
+  id = 1:n,
+  idade = sample(18:80, n, replace = TRUE),
+  sexo = sample(c("Masculino", "Feminino"), n, replace = TRUE),
+  regiao = sample(c("Norte", "Nordeste", "Centro-Oeste", "Sudeste", "Sul"), 
+                  n, replace = TRUE),
+  cor_raca = sample(c("Branca", "Preta", "Parda", "Amarela", "Indigena"), 
+                    n, replace = TRUE, prob = c(0.43, 0.09, 0.47, 0.005, 0.005))
+)
+
+# Dados de trabalho
+trab_df <- data.frame(
+  id = 1:n,
+  renda = round(runif(n, 500, 15000), 0),
+  ocupacao = sample(c(1, 2, 3, 4, 5), n, replace = TRUE),
+  formal = sample(c(0, 1), n, replace = TRUE),
+  horas_trab = sample(20:60, n, replace = TRUE)
+)
+
+# Dados de bem-estar
+bem_df <- data.frame(
+  id = 1:n,
+  satisfacao = sample(1:10, n, replace = TRUE),
+  alienacao = sample(0:27, n, replace = TRUE),
+  confianca = sample(1:5, n, replace = TRUE)
+)
+
+# Dados de participação
+part_df <- data.frame(
+  id = 1:n,
+  votou = sample(c(0, 1), n, replace = TRUE),
+  associacao = sample(c(0, 1), n, replace = TRUE),
+  particip_comunitaria = sample(0:10, n, replace = TRUE)
+)
+```
+
+## Selecionando Variáveis com `select()`
+
+A função `select()` escolhe quais colunas manter:
+
+```{r}
+# Selecionar variáveis específicas
+demo_df %>% 
+  select(id, idade, sexo) %>% 
+  head()
+
+# Excluir variáveis (com -)
+demo_df %>% 
+  select(-regiao) %>% 
+  head()
+
+# Selecionar por padrão
+trab_df %>% 
+  select(starts_with("renda")) %>% 
+  head()
+```
+
+### Funções auxiliares de seleção
+
+| Função | Descrição |
+|--------|-----------|
+| `starts_with("x")` | Colunas que começam com "x" |
+| `ends_with("x")` | Colunas que terminam com "x" |
+| `contains("x")` | Colunas que contêm "x" |
+| `everything()` | Todas as colunas |
+| `where(is.numeric)` | Colunas numéricas |
+
+## Filtrando Linhas com `filter()`
+
+A função `filter()` seleciona linhas que atendem a condições:
+
+```{r}
+# Filtrar por uma condição
+demo_df %>% 
+  filter(idade > 50) %>% 
+  head()
+
+# Múltiplas condições (E)
+demo_df %>% 
+  filter(idade > 30, sexo == "Feminino") %>% 
+  head()
+
+# Condições OU
+demo_df %>% 
+  filter(regiao == "Sudeste" | regiao == "Sul") %>% 
+  head()
+
+# Usando %in%
+demo_df %>% 
+  filter(regiao %in% c("Sudeste", "Sul")) %>% 
+  head()
+```
+
+::: {.callout-warning}
+## Cuidado com `=` vs `==`
+
+- `=` é atribuição (usado em argumentos de função)
+- `==` é comparação de igualdade (usado em condições)
+:::
+
+## Criando e Modificando Variáveis com `mutate()`
+
+A função `mutate()` cria novas variáveis ou modifica existentes:
+
+```{r}
+# Criar nova variável
+trab_df %>% 
+  mutate(renda_anual = renda * 12) %>% 
+  select(id, renda, renda_anual) %>% 
+  head()
+
+# Variável condicional
+demo_df %>% 
+  mutate(
+    faixa_etaria = case_when(
+      idade < 30 ~ "Jovem",
+      idade < 60 ~ "Adulto",
+      TRUE ~ "Idoso"
+    )
+  ) %>% 
+  select(id, idade, faixa_etaria) %>% 
+  head()
+```
+
+## Agrupando e Resumindo
+
+A combinação de `group_by()` e `summarize()` é extremamente poderosa para análises descritivas.
+
+```{r}
+# Média de idade por região
+demo_df %>% 
+  group_by(regiao) %>% 
+  summarize(
+    n = n(),
+    media_idade = mean(idade),
+    dp_idade = sd(idade)
+  )
+```
+
+```{r}
+# Cruzamento de duas variáveis
+demo_df %>% 
+  group_by(regiao, sexo) %>% 
+  summarize(
+    n = n(),
+    .groups = "drop"
+  )
+```
+
+### Usando o pacote `furniture`
+
+O pacote `furniture` oferece a função `table1()` para tabelas descritivas elegantes:
+
+```{r}
+#| message: false
+library(furniture)
+
+# Primeiro, juntar os dados
+df <- demo_df %>% 
+  left_join(trab_df, by = "id") %>% 
+  left_join(bem_df, by = "id")
+
+# Tabela descritiva
+table1(df, idade, renda, satisfacao,
+       splitby = ~sexo)
+```
+
+## Remodelando Dados
+
+Dados podem estar em formato **largo** (wide) ou **longo** (long). Muitas análises requerem formato específico.
+
+### Formato Largo
+
+Cada linha é um indivíduo, cada coluna é uma observação diferente:
+
+```{r}
+df_largo <- data.frame(
+  id = 1:5,
+  renda_2020 = c(2500, 3000, 2800, 4500, 3200),
+  renda_2021 = c(2700, 3100, 2900, 4800, 3400),
+  renda_2022 = c(2900, 3300, 3100, 5100, 3600)
+)
+df_largo
+```
+
+### Formato Longo
+
+Cada linha é uma observação, com colunas para identificador, variável e valor:
+
+```{r}
+# Converter de largo para longo
+df_longo <- df_largo %>% 
+  pivot_longer(
+    cols = starts_with("renda"),
+    names_to = "ano",
+    values_to = "renda"
+  ) %>% 
+  mutate(ano = parse_number(ano))
+
+df_longo
+```
+
+### Converter de Longo para Largo
+
+```{r}
+# Voltar ao formato largo
+df_longo %>% 
+  pivot_wider(
+    names_from = ano,
+    values_from = renda,
+    names_prefix = "renda_"
+  )
+```
+
+::: {.callout-tip}
+## Quando usar cada formato?
+
+- **Largo**: Mais intuitivo para visualização humana
+- **Longo**: Requerido para muitas análises (ggplot2, modelos mistos)
+:::
+
+## Juntando Conjuntos de Dados
+
+Frequentemente precisamos combinar dados de diferentes fontes.
+
+### Tipos de Join
+
+```{r}
+#| echo: false
+#| out.width: "80%"
+library(knitr)
+tribble(
+  ~Função, ~Descrição,
+  "left_join()", "Mantém todas as linhas do primeiro dataset",
+  "right_join()", "Mantém todas as linhas do segundo dataset",
+  "inner_join()", "Mantém apenas linhas presentes em ambos",
+  "full_join()", "Mantém todas as linhas de ambos"
+) %>% kable()
+```
+
+### Exemplo Prático
+
+```{r}
+# Juntar todos os nossos datasets
+df_completo <- demo_df %>% 
+  left_join(trab_df, by = "id") %>% 
+  left_join(bem_df, by = "id") %>% 
+  left_join(part_df, by = "id")
+
+head(df_completo)
+dim(df_completo)
+```
+
+::: {.callout-note}
+## A variável-chave
+
+O argumento `by = "id"` especifica qual variável usar para fazer a correspondência. A variável deve existir em ambos os datasets.
+:::
+
+## Ordenando Dados
+
+Use `arrange()` para ordenar linhas:
+
+```{r}
+# Ordem crescente
+demo_df %>% 
+  arrange(idade) %>% 
+  head()
+
+# Ordem decrescente
+demo_df %>% 
+  arrange(desc(idade)) %>% 
+  head()
+
+# Múltiplas variáveis
+demo_df %>% 
+  arrange(regiao, desc(idade)) %>% 
+  head()
+```
+
+## Exercícios {.unnumbered}
+
+### Exercício 1: Análise da PNAD
+
+Imagine que você tem dados da PNAD com as variáveis: `uf`, `sexo`, `idade`, `renda`, `escolaridade`.
+
+Escreva o código para:
+
+a) Filtrar apenas pessoas da região Sudeste (UF = SP, RJ, MG, ES)
+b) Calcular a renda média por sexo
+c) Criar uma variável `salarios_minimos` dividindo renda por 1412
+
+### Exercício 2: Taxa de Homicídios
+
+Com os dados abaixo:
+
+```{r}
+atlas_violencia <- tibble(
+  estado = rep(c("SP", "RJ", "MG", "BA", "RS"), 3),
+  ano = rep(c(2019, 2020, 2021), each = 5),
+  homicidios = sample(1000:10000, 15),
+  populacao = rep(sample(5000000:45000000, 5), 3)
+) %>% 
+  mutate(taxa_homicidio = round((homicidios / populacao) * 100000, 1))
+```
+
+a) Filtre apenas o ano de 2021
+b) Ordene do estado mais violento para o menos violento
+c) Calcule a taxa média por estado (considerando todos os anos)
+
+### Exercício 3: Remodelagem
+
+Transforme este dataset de formato largo para longo:
+
+```{r}
+pesquisa_painel <- tibble(
+  id = 1:10,
+  satisfacao_onda1 = sample(1:10, 10),
+  satisfacao_onda2 = sample(1:10, 10),
+  satisfacao_onda3 = sample(1:10, 10)
+)
+```
+
+## Resumo do Capítulo {.unnumbered}
+
+Neste capítulo, aprendemos:
+
+- O **tidyverse** é um conjunto de pacotes para ciência de dados
+- O **pipe** (`%>%`) encadeia operações de forma legível
+- `select()` escolhe colunas, `filter()` escolhe linhas
+- `mutate()` cria ou modifica variáveis
+- `group_by()` + `summarize()` calcula estatísticas por grupo
+- `pivot_longer()` e `pivot_wider()` remodelam dados
+- Funções `*_join()` combinam múltiplos datasets
+
+No próximo capítulo, aprenderemos a compreender e descrever nossos dados usando estatísticas descritivas e visualizações.

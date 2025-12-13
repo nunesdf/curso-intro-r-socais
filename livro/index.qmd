@@ -1,0 +1,59 @@
+---
+title: "Introdução ao R para Ciências Sociais"
+subtitle: "Um Guia Prático para Sociólogos"
+---
+
+# Bem-vindo {.unnumbered}
+
+Este livro é um guia prático para aprender a linguagem de programação **R** voltado especificamente para **cientistas sociais**, com ênfase em aplicações para a sociologia.
+
+## Por que este livro?
+
+O R se tornou uma ferramenta essencial na pesquisa em ciências sociais. Este livro foi desenvolvido para:
+
+- **Iniciantes absolutos** em programação
+- **Sociólogos** que desejam analisar dados quantitativos
+- **Pesquisadores** que buscam reprodutibilidade em suas análises
+
+## O que você vai aprender
+
+::: {.callout-note appearance="simple"}
+## Conteúdo do Livro
+
+**Parte I: Fundamentos**
+: Aprenda o básico do R, manipulação de dados com tidyverse e visualização introdutória.
+
+**Parte II: Análises Estatísticas**  
+: Domine análises desde testes t até modelos multinível e equações estruturais.
+
+**Parte III: Tópicos Avançados**
+: Crie suas próprias funções, visualizações avançadas e análise de texto.
+:::
+
+## Como usar este livro
+
+Cada capítulo inclui:
+
+- 📎 **Objetivos de aprendizagem** claros
+- 💻 **Código executável** que você pode copiar
+- 📊 **Exemplos com dados sociológicos** brasileiros
+- ✏️ **Exercícios práticos** para fixação
+- 📝 **Resumo** dos pontos principais
+
+## Pré-requisitos
+
+Você precisará ter instalado:
+
+1. **R** (versão 4.0 ou superior) - [Download](https://cran.r-project.org/)
+2. **RStudio** (versão recente) - [Download](https://posit.co/download/rstudio-desktop/)
+
+Não é necessário conhecimento prévio de programação!
+
+## Licença
+
+Este material é disponibilizado sob licença [Creative Commons BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+---
+
+**Universidade de Brasília**  
+Dezembro de 2025

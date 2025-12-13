@@ -1,0 +1,434 @@
+---
+title: "Capítulo 5: Modelos Lineares Generalizados"
+author: "Daniel Nunes"
+date: "Dezembro 2025"
+institute: "Universidade de Brasília"
+fontsize: 10pt
+output:
+  beamer_presentation:
+    theme: "metropolis"
+    latex_engine: xelatex
+    toc: true
+    fig_width: 4.5
+    fig_height: 3.5
+    fig_caption: true
+    df_print: default
+    keep_tex: true
+    incremental: false
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r, echo=FALSE, warning=FALSE, message=FALSE}
+## Executar mas não mostrar
+## Preparando dados sociológicos simulados para os exemplos
+library(furniture)
+library(tidyverse)
+
+set.seed(123)
+n <- 500
+
+# Criando dados simulados para sociologia
+df <- data.frame(
+  id = 1:n,
+  idade = sample(18:80, n, replace = TRUE),
+  sexo = sample(c(0, 1), n, replace = TRUE),
+  raca = sample(c(1, 2, 3, 4, 5), n, replace = TRUE, prob = c(0.45, 0.10, 0.35, 0.08, 0.02)),
+  escolaridade = sample(c(1, 2, 3, 4, 5), n, replace = TRUE),
+  renda = round(runif(n, 500, 15000), 0),
+  classe = sample(c(1, 2), n, replace = TRUE),
+  alienacao = sample(0:27, n, replace = TRUE),
+  participacao = sample(0:100, n, replace = TRUE),
+  votou = sample(c(0, 1), n, replace = TRUE),
+  associacao = sample(c(0, 1), n, replace = TRUE),
+  tamfam = sample(1:8, n, replace = TRUE),
+  regiao = sample(1:5, n, replace = TRUE)
+)
+
+df <- df %>%
+  mutate(raca = factor(raca,
+    labels = c(
+      "Branca", "Preta",
+      "Parda", "Amarela", "Indigena"
+    )
+  )) %>%
+  mutate(classe = factor(classe,
+    labels = c("Sem Associacao", "Com Associacao")
+  )) %>%
+  mutate(alien2 = factor(ifelse(alienacao >= 15, 1,
+    ifelse(alienacao < 15, 0, NA)
+  ))) %>%
+  filter(complete.cases(classe) & complete.cases(alien2))
+```
+
+
+# Introdução
+
+## Boa Citação
+
+\Large
+
+> "Você deve se ater à sua convicção, mas estar pronto para abandonar seus pressupostos."
+>
+> --- Dennis Waitley
+
+## MLGs
+
+\large
+Modelos Lineares Generalizados (MLGs):
+
+1. São extensões da regressão linear para áreas onde pressupostos de normalidade e homocedasticidade não se aplicam
+2. Existem várias versões de MLGs, cada uma para diferentes tipos e distribuições de resultados. 
+
+Vamos passar por vários dos MLGs mais comuns. 
+
+## Tipos
+
+\large 
+
+Discutiremos:
+
+1. Regressão Logística
+2. Regressão Poisson
+3. MLG com distribuição Gamma
+4. Binomial Negativo
+5. Regressão Beta
+
+# Regressão Logística
+
+## Regressão Logística
+
+\large
+Para resultados binários (ex: sim ou não, correto ou incorreto, participou ou não participou)
+
+$$
+logit(Y) = \beta_0 + \beta_1 X_1 + ... + \epsilon
+$$
+
+onde $logit(Y) = ln\Big(\frac{Prob(Y = 1)}{1 - Prob(Y = 1)}\Big)$
+
+## Preparar Dados
+\small
+```{r}
+## Primeiro criando variável binária de alienação social
+## Usar mutate()
+df <- df %>%
+  mutate(alienacao_total = alienacao) %>%
+  mutate(alien2 = ifelse(alienacao >= 15, 1,
+    ifelse(alienacao < 15, 0, NA)
+  ))
+## Corrigir placeholders se houver
+df <- df %>%
+  mutate(
+    classe = washer(classe, 9),
+    participacao = washer(participacao, 999)
+  )
+```
+\large
+Nota:
+
+1. SE alienação $\geq 15$ então alien2 é 1, 
+2. SE alienação $< 15$, então alien2 é 0, 
+3. SENÃO alien2 é NA.
+
+
+## Executando Regressão Logística
+
+\Large
+
+- $\beta$s estão em "log-odds" 
+- $e^{\beta}$ é uma "razão de chances" (odds ratio)
+
+Em `R`, isso é simples.
+
+## Executando Regressão Logística
+
+\large
+
+```{r, message=FALSE, warning=FALSE,eval=FALSE}
+l_fit <- glm(alien2 ~ associacao + participacao + raca + tamfam,
+  data = df,
+  family = "binomial"
+)
+summary(l_fit)
+```
+
+## Executando Regressão Logística
+
+\small
+```{r, message=FALSE, warning=FALSE,echo=FALSE}
+l_fit <- glm(alien2 ~ associacao + participacao + raca + tamfam,
+  data = df,
+  family = "binomial"
+)
+summary(l_fit)
+```
+\Large
+
+## Saída da Regressão Logística
+
+\large
+
+Usamos `glm()` (significa modelo linear generalizado)
+
+- A chave para torná-lo logístico, já que você pode usar `glm()` para um modelo linear usando máxima verossimilhança em vez de `lm()` com mínimos quadrados, é `family = "binomial"`
+- O link padrão em "binomial" é `logit`.
+- Também pode fazer `probit` para usar regressão probit.
+
+# Regressão Poisson
+
+## Regressão Poisson
+
+\large
+
+Novamente, use a função `glm()`. 
+
+- A diferença aqui é que usaremos um resultado que é uma variável de contagem. 
+   - Por exemplo, a variável de participação (`participacao`) que temos em `df` é uma contagem de atividades cívicas.
+
+## Executando Regressão Poisson
+
+\large
+
+```{r, message=FALSE, warning=FALSE,eval=FALSE}
+p_fit <- glm(participacao ~ associacao + raca + tamfam,
+  data = df,
+  family = "poisson"
+)
+summary(p_fit)
+```
+
+
+## Executando Regressão Poisson
+\tiny
+```{r, message=FALSE, warning=FALSE,echo=FALSE}
+p_fit <- glm(participacao ~ associacao + raca + tamfam,
+  data = df,
+  family = "poisson"
+)
+summary(p_fit)
+```
+
+
+## Executando Regressão Poisson
+
+\small
+Participação pode ter sobre-dispersão:
+```{r, echo=FALSE, message=FALSE, warning=FALSE, fig.height = 3, fig.width=4}
+qplot(df$participacao, alpha = .75, binwidth = 10) +
+  theme_bw() +
+  labs(x = "Número de Atividades de Participação") +
+  scale_alpha(guide = FALSE)
+```
+
+## Executando Regressão Poisson
+\Large
+e então outros métodos relacionados ao poisson podem ser necessários. 
+
+- Veja gamma, modelos hurdle e modelos binomiais negativos a seguir
+
+
+## Gamma
+
+\Large
+
+* muito similar ao poisson, mas não requer inteiros e pode lidar com mais dispersão. 
+* o resultado deve ter valores $> 0$.
+
+## Gamma
+
+\small
+```{r, message=FALSE, warning=FALSE, eval=FALSE}
+## Ajustar participacao
+df$partic_gamma <- df$participacao + .01
+g_fit <- glm(partic_gamma ~ associacao + raca + tamfam,
+  data = df,
+  family = "Gamma"
+)
+summary(g_fit)
+```
+
+## Gamma
+
+\small
+```{r, message=FALSE, warning=FALSE, echo=FALSE}
+## Ajustar participacao
+df$partic_gamma <- df$participacao + .01
+g_fit <- glm(partic_gamma ~ associacao + raca + tamfam,
+  data = df,
+  family = "Gamma"
+)
+summary(g_fit)
+```
+\Large
+
+## Modelos de Duas Partes ou Hurdle
+
+\large
+
+- Use o pacote `pscl` para executar um modelo hurdle. 
+- Esses modelos são construídos para situações onde há uma variável de contagem com muitos zeros ("inflacionada de zeros"). 
+- O modelo hurdle faz pressupostos ligeiramente diferentes sobre os zeros do que o binomial negativo puro que apresentamos a seguir. 
+- O hurdle consiste em dois modelos: um para se a pessoa tinha zero ou mais (binomial) e se mais que zero, quantos (poisson).
+
+Para executar um modelo hurdle, vamos criar uma variável de participação com muito mais zeros para ilustrar e então executaremos um modelo hurdle.
+
+## Modelos de Duas Partes ou Hurdle
+
+\small
+```{r, message=FALSE, warning=FALSE, eval=FALSE}
+## Participação inflacionada de zeros (não se preocupe muito com os detalhes)
+df$partic_zero <- ifelse(sample(1:100,
+  size = length(df$participacao),
+  replace = TRUE
+) %in% c(5, 10, 11, 20:25), 0,
+df$participacao
+)
+## Modelo Hurdle
+library(pscl)
+h_fit <- hurdle(partic_zero ~ associacao + raca + tamfam,
+  data = df
+)
+summary(h_fit)
+```
+\normalsize
+
+## Modelos de Duas Partes ou Hurdle
+
+\tiny
+```{r, message=FALSE, warning=FALSE, echo=FALSE}
+## Participação inflacionada de zeros
+df$partic_zero <- ifelse(sample(1:100,
+  size = length(df$participacao),
+  replace = TRUE
+) %in% c(5, 10, 11, 20:25), 0,
+df$participacao
+)
+## Modelo Hurdle
+library(pscl)
+h_fit <- hurdle(partic_zero ~ associacao + raca + tamfam,
+  data = df
+)
+summary(h_fit)
+```
+\Large
+
+## Modelos Hurdle
+
+\large
+
+Note que a saída tem duas partes: 
+
+1. "Count model coefficients (truncated poisson with log link):" e 
+2. "Zero hurdle model coefficients (binomial with logit link):". 
+
+Juntos eles nos contam sobre a relação entre os preditores e uma variável de contagem com muitos zeros.
+
+
+## Binomial Negativo
+
+\large
+
+- binomial negativo também é para variáveis de contagem inflacionadas de zeros.
+- Faz pressupostos ligeiramente diferentes do hurdle e não usa uma abordagem de duas partes. 
+- Use o pacote `MASS` e a função `glm.nb()`.
+
+\small
+```{r, eval=FALSE, warning=FALSE, message=FALSE,eval=FALSE}
+library(MASS)
+fit_nb <- glm.nb(partic_zero ~ associacao + raca + tamfam,
+  data = df
+)
+summary(fit_nb)
+```
+
+
+## Binomial Negativo
+\small
+```{r, eval=FALSE, warning=FALSE, message=FALSE, echo=FALSE}
+library(MASS)
+fit_nb <- glm.nb(partic_zero ~ associacao + raca + tamfam,
+  data = df
+)
+summary(fit_nb)
+```
+\Large
+
+Note que este modelo não é realmente apropriado porque nossos dados são um pouco artificiais. 
+
+
+# Regressão Beta
+
+## Regressão Beta
+
+\large
+
+- Para resultados que são limitados entre um limite inferior e superior
+   - Por exemplo, se estamos olhando para proporções de renda gasta em necessidades básicas, limitadas entre 0 e 1. 
+- É um método muito flexível e permite alguma análise extra sobre a variação. 
+
+## Executando Regressão Beta
+
+- Use o pacote `betareg`.
+- Mas primeiro, vamos criar uma variável ficticiamente limitada no conjunto de dados.
+```{r, message=FALSE, warning=FALSE, eval=FALSE}
+## Variável limitada entre 0 e 1
+df$beta_var <- sample(seq(.05, .99, by = .01),
+  size = length(df$associacao),
+  replace = TRUE
+)
+library(betareg)
+fit_beta <- betareg(beta_var ~ associacao + raca + tamfam,
+  data = df
+)
+summary(fit_beta)
+```
+
+## Executando Regressão Beta
+
+\tiny
+```{r, message=FALSE, warning=FALSE, echo=FALSE}
+## Variável limitada entre 0 e 1
+df$beta_var <- sample(seq(.05, .99, by = .01),
+  size = length(df$associacao),
+  replace = TRUE
+)
+library(betareg)
+fit_beta <- betareg(beta_var ~ associacao + raca + tamfam,
+  data = df
+)
+summary(fit_beta)
+```
+\Large
+
+## Regressão Beta
+
+\large
+
+- A saída fornece coeficientes e os coeficientes "Phi".
+- Ambos são partes importantes do uso da regressão beta, mas não vamos discutir isso aqui. 
+
+# Conclusões
+## Conclusões
+
+\large
+
+Há muitos recursos disponíveis para aprender mais sobre cada um desses MLGs. 
+
+Por ora, vamos seguir em frente para modelagem mais complexa onde há agrupamento ou medidas repetidas nos dados. 
+
+## Conclusões
+
+\large
+
+Uma das grandes coisas sobre o `R` é que a maioria das modelagens é muito similar à função básica `lm()`. 
+
+- Em todos esses MLGs os argumentos são quase todos os mesmos: 
+    - uma fórmula, 
+    - os dados, e 
+    - família do modelo. 
+- Como você verá nos capítulos de Modelos Multinível e Outros Modelos, isso não muda muito. 
+- Ter um bom começo com modelos básicos e MLGs te prepara para quase todo outro tipo de modelagem em `R`.
+

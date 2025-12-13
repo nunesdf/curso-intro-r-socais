@@ -1,0 +1,329 @@
+---
+title: "O Poder do R"
+subtitle: "Por que aprender R vai transformar sua pesquisa"
+author: "Curso de R para Sociologia"
+institute: "Universidade de Brasília"
+date: "`r format(Sys.Date(), '%d de %B de %Y')`"
+output:
+  beamer_presentation:
+    theme: "metropolis"
+    colortheme: "default"
+    fonttheme: "professionalfonts"
+    latex_engine: xelatex
+    slide_level: 2
+header-includes:
+  - \definecolor{primary}{RGB}{44, 62, 80}
+  - \definecolor{accent}{RGB}{231, 76, 60}
+  - \setbeamercolor{frametitle}{bg=primary}
+  - \setbeamercolor{progress bar}{fg=accent}
+  - \metroset{progressbar=frametitle}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+```
+
+## Bem-vindos!
+
+\center
+\Huge
+\textbf{R}
+
+\normalsize
+\vspace{0.5cm}
+
+**Este curso vai mudar a forma como você faz pesquisa.**
+
+\vspace{0.5cm}
+
+Nas próximas semanas, você vai dominar uma das ferramentas mais poderosas do mundo para análise de dados.
+
+
+## O que é R?
+
+**R** é uma linguagem de programação e ambiente para:
+
+- **Análise estatística**
+- **Visualização de dados**  
+- **Machine Learning**
+- **Relatórios automáticos**
+- **Aplicações web interativas**
+
+\vspace{0.3cm}
+
+> *"R é o canivete suíço do cientista de dados"*
+
+
+## Por que R para Sociologia?
+
+### Vantagens específicas:
+
+1. [OK] **Gratuito e open-source** (ao contrário de SPSS, Stata)
+2. [OK] **Reprodutibilidade** - seus colegas podem replicar sua análise
+3. [OK] **Escalabilidade** - de 100 a 100 milhões de observações
+4. [OK] **Comunidade ativa** - pacotes para tudo que você imaginar
+5. [OK] **Visualizações publicáveis** - gráficos dignos de revistas
+6. [OK] **Integração com texto** - relatórios, artigos, apresentações
+
+
+## O que você será capaz de fazer?
+
+Ao final deste curso, você vai poder:
+
+- Importar e limpar qualquer base de dados
+- Explorar e descrever dados com facilidade  
+- Criar visualizações impressionantes
+- Rodar modelos estatísticos (regressão, multinível, etc.)
+- Gerar relatórios automáticos em PDF/Word/HTML
+- Criar dashboards interativos
+- Analisar textos (discursos, entrevistas, redes sociais)
+
+
+# Demonstrações {.section}
+
+
+## 1. Mapas Animados da Violência
+
+\center
+
+```{r, out.width="85%"}
+# Se o GIF existir, mostrar
+if (file.exists("mapa_violencia_animado.gif")) {
+    knitr::include_graphics("mapa_violencia_animado.gif")
+} else if (file.exists("mapa_violencia_2022.png")) {
+    knitr::include_graphics("mapa_violencia_2022.png")
+}
+```
+
+\small
+*Visualização geoespacial da evolução de homicídios por estado*
+
+
+## O que está por trás?
+
+```{r, echo=TRUE, eval=FALSE}
+# Com apenas 20 linhas de código, você pode criar
+# visualizações geoespaciais animadas!
+
+library(ggplot2)
+library(gganimate)
+library(geobr)
+
+estados <- read_state(year = 2020)
+
+ggplot(dados) +
+    geom_sf(aes(fill = taxa_homicidio)) +
+    scale_fill_viridis() +
+    transition_time(ano) +
+    labs(title = "Ano: {frame_time}")
+```
+
+
+## 2. Dashboards Interativos
+
+\center
+
+**Shiny** permite criar aplicações web completas:
+
+- Filtros e seletores interativos
+- Gráficos que respondem em tempo real
+- Tabelas com busca e ordenação
+- Pode ser publicado online gratuitamente
+
+\vspace{0.5cm}
+
+*Demonstração ao vivo...*
+
+
+## 3. Análise de Redes Políticas
+
+\center
+
+```{r, out.width="80%"}
+if (file.exists("rede_deputados.png")) {
+    knitr::include_graphics("rede_deputados.png")
+}
+```
+
+\small
+*Conexões entre deputados baseadas em votações similares*
+
+
+## 4. Text Mining de Discursos
+
+\center
+
+```{r, out.width="75%"}
+if (file.exists("wordcloud_2020.png")) {
+    knitr::include_graphics("wordcloud_2020.png")
+}
+```
+
+\small
+*Análise de frequência de palavras em discursos políticos*
+
+
+## 5. Simulação de Desigualdade
+
+\center
+
+```{r, out.width="85%"}
+if (file.exists("evolucao_gini.png")) {
+    knitr::include_graphics("evolucao_gini.png")
+}
+```
+
+\small
+*Efeito Matthew: Como pequenas diferenças geram grandes desigualdades*
+
+
+# E na sua pesquisa? {.section}
+
+
+## Possibilidades para sua pesquisa
+
+### Violência e Segurança Pública
+- Mapear homicídios por região/tempo
+- Correlacionar com indicadores socioeconômicos
+- Analisar discursos sobre segurança
+
+### Desigualdade Social
+- Visualizar distribuição de renda
+- Simular impactos de políticas
+- Comparar indicadores entre grupos
+
+### Análise de Discurso Político
+- Mineração de texto em documentos
+- Análise de sentimento
+- Redes de citação
+
+
+## Dados que você vai usar
+
+### Fontes de dados brasileiros:
+
+- **IBGE** - Censo, PNAD, pesquisas demográficas
+- **DATASUS** - Dados de saúde pública
+- **Atlas da Violência** - IPEA/FBSP
+- **INEP** - Dados educacionais (ENEM, Censo Escolar)
+- **IPEA** - Indicadores socioeconômicos
+- **Câmara/Senado** - Votações e discursos
+
+
+## A jornada do curso
+
+```{r, fig.align='center', fig.height=4}
+library(ggplot2)
+library(dplyr)
+
+modulos <- tibble(
+    modulo = c(
+        "1. Introducao", "2. Tidyverse", "3. Explorar Dados",
+        "4. Analises", "5. Modelos", "6. Visualizacao",
+        "7. Text Mining", "8. Avancado"
+    ),
+    semana = 1:8,
+    dificuldade = c(1, 2, 2, 3, 4, 3, 4, 5)
+)
+
+ggplot(modulos, aes(x = semana, y = dificuldade)) +
+    geom_area(fill = "#3498DB", alpha = 0.3) +
+    geom_line(color = "#2C3E50", linewidth = 2) +
+    geom_point(color = "#E74C3C", size = 4) +
+    geom_text(aes(label = modulo),
+        hjust = 0, nudge_x = 0.1,
+        nudge_y = 0.3, size = 3
+    ) +
+    scale_x_continuous(breaks = 1:8, labels = paste("Sem.", 1:8)) +
+    labs(
+        title = "Sua Jornada de Aprendizado",
+        x = "Semana",
+        y = "Complexidade"
+    ) +
+    theme_minimal() +
+    theme(
+        plot.title = element_text(face = "bold", size = 14),
+        panel.grid.minor = element_blank()
+    )
+```
+
+
+## Dicas para o sucesso
+
+### O que vai te ajudar:
+
+1. **Pratique todos os dias** - mesmo que só 15 minutos
+2. **Erre muito** - os erros são os melhores professores
+3. **Use projetos reais** - aplique em seus dados
+4. **Peça ajuda** - a comunidade R é muito acolhedora
+5. **Seja paciente** - a curva de aprendizado compensa
+
+### Lembre-se:
+
+> *"Todo expert em R já foi um iniciante que não desistiu."*
+
+
+## Recursos de apoio
+
+### Materiais gratuitos:
+
+- [R for Data Science](https://r4ds.had.co.nz/) - O melhor livro
+- [RStudio Cheatsheets](https://rstudio.com/resources/cheatsheets/) - Resumos
+- [Stack Overflow](https://stackoverflow.com/) - Tire dúvidas
+- [R-bloggers](https://www.r-bloggers.com/) - Tutoriais
+
+### Comunidade:
+
+- Grupo do curso no WhatsApp/Telegram
+- Fórum de discussão
+- Horário de atendimento
+
+
+## Próximos passos
+
+### Hoje:
+
+1. Instalar R e RStudio
+2. Executar seu primeiro código
+3. Conhecer a interface
+
+### Esta semana:
+
+1. Ler capítulo de introdução
+2. Completar exercícios práticos
+3. Trazer dúvidas para a próxima aula
+
+
+## Vamos começar!
+
+\center
+\Huge
+\textbf{R}
+
+\normalsize
+\vspace{0.5cm}
+
+**"A melhor hora para começar a aprender R era há 10 anos.**
+
+**A segunda melhor hora é agora."**
+
+\vspace{1cm}
+
+\large
+Abram o RStudio e vamos programar!
+
+
+## Contato
+
+\center
+
+**Email:** professor@unb.br
+
+**Grupo:** Link no SIGAA
+
+**Atendimento:** Quartas, 14h-16h
+
+\vspace{1cm}
+
+\large
+**Dúvidas?**

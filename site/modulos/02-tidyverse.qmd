@@ -1,0 +1,6 @@
+---
+title: "Tidyverse"
+subtitle: "Manipulação de dados com dplyr e pipes"
+---
+
+{{< include ../../_shared/capitulos/02-tidyverse.qmd >}}

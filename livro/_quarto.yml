@@ -1,0 +1,99 @@
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "Introdução ao R para Ciências Sociais"
+  subtitle: "Um Guia Prático para Sociólogos"
+  author: "Daniel Nunes"
+  date: "Dezembro 2025"
+  date-format: "MMMM YYYY"
+  description: |
+    Livro introdutório de R voltado para cientistas sociais, com exemplos 
+    práticos aplicados à sociologia brasileira.
+  
+  chapters:
+    - index.qmd
+    - prefacio.qmd
+    - sobre-autor.qmd
+    - introducao.qmd
+    
+    - part: "Parte I: Fundamentos"
+      chapters:
+        - 01-basico.qmd
+        - 02-tidyverse.qmd
+        - 03-compreensao.qmd
+    
+    - part: "Parte II: Análises Estatísticas"
+      chapters:
+        - 04-analises.qmd
+        - 05-glm.qmd
+        - 06-multinivel.qmd
+        - 07-outras-tecnicas.qmd
+    
+    - part: "Parte III: Tópicos Avançados"
+      chapters:
+        - 08-funcoes.qmd
+        - 09-visualizacao.qmd
+        - 10-textmining.qmd
+    
+    - part: "Apêndices"
+      chapters:
+        - apendice.qmd
+        - references.qmd
+
+  sidebar:
+    style: docked
+    background: light
+  
+  search: true
+  repo-url: https://github.com/leomartinsjf/intro-r-ciencias-sociais
+  sharing: [twitter, facebook, linkedin]
+
+bibliography: references.bib
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    code-fold: false
+    code-tools: true
+    code-copy: true
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    number-depth: 3
+    highlight-style: github
+    
+  pdf:
+    documentclass: book
+    papersize: a4
+    fontsize: 11pt
+    geometry:
+      - top=2.5cm
+      - bottom=2.5cm
+      - left=3cm
+      - right=2.5cm
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    colorlinks: true
+    link-citations: true
+    keep-tex: true
+
+execute:
+  echo: true
+  warning: false
+  message: false
+  cache: true
+
+knitr:
+  opts_chunk:
+    comment: "#>"
+    fig.align: center
+    fig.width: 7
+    fig.height: 5
+    out.width: "80%"
+
+lang: pt-BR

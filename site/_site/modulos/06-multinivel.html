@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Modelos Multinível – Introdução ao R para Ciências Sociais</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-597958c53c93a607afca12fd375c57ed.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-7ac2f9da8c2617a4fdd15004b4601015.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-597958c53c93a607afca12fd375c57ed.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-8a8400acbc7068754359c0e105cdc940.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-6974d0a72e8ef4a85e77919c342888e5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-8a8400acbc7068754359c0e105cdc940.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nenhum resultado",
+    "search-matching-documents-text": "documentos correspondentes",
+    "search-copy-link-title": "Copiar link para a busca",
+    "search-hide-matches-text": "Esconder correspondências adicionais",
+    "search-more-match-text": "mais correspondência neste documento",
+    "search-more-matches-text": "mais correspondências neste documento",
+    "search-clear-button-title": "Limpar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Procurar"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Introdução ao R para Ciências Sociais</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Procurar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Alternar de navegação" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Início</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-módulos" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Módulos</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-módulos">    
+        <li>
+    <a class="dropdown-item" href="../modulos/index.html">
+ <span class="dropdown-text">Visão Geral</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Parte I: Fundamentos</li>
+        <li>
+    <a class="dropdown-item" href="../modulos/01-basico.html">
+ <span class="dropdown-text">1. O Básico do R</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../modulos/02-tidyverse.html">
+ <span class="dropdown-text">2. Tidyverse</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../modulos/03-compreensao.html">
+ <span class="dropdown-text">3. Compreendendo Dados</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Parte II: Análises</li>
+        <li>
+    <a class="dropdown-item" href="../modulos/04-analises.html">
+ <span class="dropdown-text">4. Análises Básicas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../modulos/05-glm.html">
+ <span class="dropdown-text">5. Modelos Lineares Generalizados</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../modulos/06-multinivel.html">
+ <span class="dropdown-text">6. Modelos Multinível</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../modulos/07-outras-tecnicas.html">
+ <span class="dropdown-text">7. Outras Técnicas</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Parte III: Avançado</li>
+        <li>
+    <a class="dropdown-item" href="../modulos/08-funcoes.html">
+ <span class="dropdown-text">8. Funções</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../modulos/09-visualizacao.html">
+ <span class="dropdown-text">9. Visualização Avançada</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../modulos/10-textmining.html">
+ <span class="dropdown-text">10. Text Mining</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../demonstracoes/index.html"> 
+<span class="menu-text">Demonstrações</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-recursos" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Recursos</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-recursos">    
+        <li>
+    <a class="dropdown-item" href="../recursos/inicio-rapido.html">
+ <span class="dropdown-text">🚀 Início Rápido</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../recursos/setup-completo.html">
+ <span class="dropdown-text">🔧 Setup Completo</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../recursos/downloads.html">
+ <span class="dropdown-text">Downloads</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../recursos/exercicios.html">
+ <span class="dropdown-text">Exercícios</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../recursos/glossario.html">
+ <span class="dropdown-text">Glossário</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../recursos/faq.html">
+ <span class="dropdown-text">FAQ</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../recursos/links.html">
+ <span class="dropdown-text">Links Úteis</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../sobre.html"> 
+<span class="menu-text">Sobre</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/leomartinsjf/intro-r-ciencias-sociais"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Nesta página</h2>
+   
+  <ul>
+  <li><a href="#por-que-modelos-multinível" id="toc-por-que-modelos-multinível" class="nav-link active" data-scroll-target="#por-que-modelos-multinível">Por que Modelos Multinível?</a></li>
+  <li><a href="#duas-abordagens-principais" id="toc-duas-abordagens-principais" class="nav-link" data-scroll-target="#duas-abordagens-principais">Duas Abordagens Principais</a>
+  <ul class="collapse">
+  <li><a href="#gee-generalized-estimating-equations" id="toc-gee-generalized-estimating-equations" class="nav-link" data-scroll-target="#gee-generalized-estimating-equations">GEE (Generalized Estimating Equations)</a></li>
+  <li><a href="#modelos-de-efeitos-mistos-mixed-effects" id="toc-modelos-de-efeitos-mistos-mixed-effects" class="nav-link" data-scroll-target="#modelos-de-efeitos-mistos-mixed-effects">Modelos de Efeitos Mistos (Mixed Effects)</a></li>
+  </ul></li>
+  <li><a href="#gee-com-geepack" id="toc-gee-com-geepack" class="nav-link" data-scroll-target="#gee-com-geepack">GEE com <code>geepack</code></a>
+  <ul class="collapse">
+  <li><a href="#preparando-os-dados" id="toc-preparando-os-dados" class="nav-link" data-scroll-target="#preparando-os-dados">Preparando os dados</a></li>
+  <li><a href="#ajustando-o-modelo" id="toc-ajustando-o-modelo" class="nav-link" data-scroll-target="#ajustando-o-modelo">Ajustando o modelo</a></li>
+  <li><a href="#estruturas-de-correlação" id="toc-estruturas-de-correlação" class="nav-link" data-scroll-target="#estruturas-de-correlação">Estruturas de Correlação</a></li>
+  <li><a href="#interpretação" id="toc-interpretação" class="nav-link" data-scroll-target="#interpretação">Interpretação</a></li>
+  </ul></li>
+  <li><a href="#efeitos-mistos-com-lme4" id="toc-efeitos-mistos-com-lme4" class="nav-link" data-scroll-target="#efeitos-mistos-com-lme4">Efeitos Mistos com <code>lme4</code></a>
+  <ul class="collapse">
+  <li><a href="#modelo-básico" id="toc-modelo-básico" class="nav-link" data-scroll-target="#modelo-básico">Modelo básico</a></li>
+  <li><a href="#entendendo-a-saída" id="toc-entendendo-a-saída" class="nav-link" data-scroll-target="#entendendo-a-saída">Entendendo a saída</a></li>
+  <li><a href="#testando-significância" id="toc-testando-significância" class="nav-link" data-scroll-target="#testando-significância">Testando significância</a></li>
+  <li><a href="#intercepto-e-inclinação-aleatórios" id="toc-intercepto-e-inclinação-aleatórios" class="nav-link" data-scroll-target="#intercepto-e-inclinação-aleatórios">Intercepto e inclinação aleatórios</a></li>
+  </ul></li>
+  <li><a href="#efeitos-mistos-generalizados" id="toc-efeitos-mistos-generalizados" class="nav-link" data-scroll-target="#efeitos-mistos-generalizados">Efeitos Mistos Generalizados</a>
+  <ul class="collapse">
+  <li><a href="#convertendo-para-odds-ratios" id="toc-convertendo-para-odds-ratios" class="nav-link" data-scroll-target="#convertendo-para-odds-ratios">Convertendo para Odds Ratios</a></li>
+  </ul></li>
+  <li><a href="#gee-vs.-efeitos-mistos-quando-usar" id="toc-gee-vs.-efeitos-mistos-quando-usar" class="nav-link" data-scroll-target="#gee-vs.-efeitos-mistos-quando-usar">GEE vs.&nbsp;Efeitos Mistos: Quando usar?</a></li>
+  <li><a href="#exercícios" id="toc-exercícios" class="nav-link" data-scroll-target="#exercícios">Exercícios</a>
+  <ul class="collapse">
+  <li><a href="#exercício-1" id="toc-exercício-1" class="nav-link" data-scroll-target="#exercício-1">Exercício 1</a></li>
+  <li><a href="#exercício-2" id="toc-exercício-2" class="nav-link" data-scroll-target="#exercício-2">Exercício 2</a></li>
+  <li><a href="#exercício-3" id="toc-exercício-3" class="nav-link" data-scroll-target="#exercício-3">Exercício 3</a></li>
+  </ul></li>
+  <li><a href="#resumo-do-capítulo" id="toc-resumo-do-capítulo" class="nav-link" data-scroll-target="#resumo-do-capítulo">Resumo do Capítulo</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title">Modelos Multinível</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Código</button></div></div>
+<p class="subtitle lead">GEE e modelos de efeitos mistos</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Objetivos de Aprendizagem
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Ao final deste capítulo, você será capaz de:</p>
+<ul>
+<li>Identificar quando dados têm estrutura multinível/hierárquica</li>
+<li>Entender a diferença entre GEE e modelos de efeitos mistos</li>
+<li>Ajustar modelos GEE com <code>geepack</code></li>
+<li>Ajustar modelos de efeitos mistos com <code>lme4</code></li>
+<li>Interpretar efeitos fixos e aleatórios</li>
+<li>Escolher a estrutura de correlação apropriada</li>
+</ul>
+</div>
+</div>
+<section id="por-que-modelos-multinível" class="level2">
+<h2 class="anchored" data-anchor-id="por-que-modelos-multinível">Por que Modelos Multinível?</h2>
+<p>Dados sociais frequentemente têm <strong>estrutura hierárquica</strong>:</p>
+<ul>
+<li>Estudantes aninhados em escolas</li>
+<li>Moradores em bairros</li>
+<li>Trabalhadores em empresas</li>
+<li>Medidas repetidas no tempo</li>
+</ul>
+<p>A regressão tradicional assume independência entre observações. Quando há clusters, essa suposição é violada.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">300</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">id =</span> <span class="dv">1</span><span class="sc">:</span>n,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">raca =</span> <span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, n, <span class="at">replace =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">alienacao =</span> <span class="fu">sample</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">27</span>, n, <span class="at">replace =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">participacao =</span> <span class="fu">sample</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">100</span>, n, <span class="at">replace =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">associacao =</span> <span class="fu">sample</span>(<span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), n, <span class="at">replace =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">tamfam =</span> <span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">8</span>, n, <span class="at">replace =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">bairro =</span> <span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">30</span>, n, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span> </span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">raca =</span> <span class="fu">factor</span>(raca, <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Branca"</span>, <span class="st">"Preta"</span>, <span class="st">"Parda"</span>, <span class="st">"Amarela"</span>, <span class="st">"Indigena"</span>)),</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">associacao =</span> <span class="fu">factor</span>(associacao, <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Sem Associacao"</span>, <span class="st">"Com Associacao"</span>)),</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">alien2 =</span> <span class="fu">ifelse</span>(alienacao <span class="sc">&gt;=</span> <span class="dv">15</span>, <span class="dv">1</span>, <span class="dv">0</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="duas-abordagens-principais" class="level2">
+<h2 class="anchored" data-anchor-id="duas-abordagens-principais">Duas Abordagens Principais</h2>
+<section id="gee-generalized-estimating-equations" class="level3">
+<h3 class="anchored" data-anchor-id="gee-generalized-estimating-equations">GEE (Generalized Estimating Equations)</h3>
+<ul>
+<li>Foca em <strong>efeitos populacionais médios</strong></li>
+<li>Robusto a especificação incorreta da correlação</li>
+<li>Não modela variação entre clusters</li>
+<li>Interpretação: “Qual é o efeito médio na população?”</li>
+</ul>
+</section>
+<section id="modelos-de-efeitos-mistos-mixed-effects" class="level3">
+<h3 class="anchored" data-anchor-id="modelos-de-efeitos-mistos-mixed-effects">Modelos de Efeitos Mistos (Mixed Effects)</h3>
+<ul>
+<li>Modela <strong>variação entre e dentro de clusters</strong></li>
+<li>Inclui efeitos fixos E aleatórios</li>
+<li>Permite previsões cluster-específicas</li>
+<li>Interpretação: “Qual é o efeito para um indivíduo típico?”</li>
+</ul>
+</section>
+</section>
+<section id="gee-com-geepack" class="level2">
+<h2 class="anchored" data-anchor-id="gee-com-geepack">GEE com <code>geepack</code></h2>
+<section id="preparando-os-dados" class="level3">
+<h3 class="anchored" data-anchor-id="preparando-os-dados">Preparando os dados</h3>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(geepack)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Remover valores ausentes</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>df2 <span class="ot">&lt;-</span> df <span class="sc">%&gt;%</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">complete.cases</span>(alienacao, tamfam, participacao, raca, associacao))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="ajustando-o-modelo" class="level3">
+<h3 class="anchored" data-anchor-id="ajustando-o-modelo">Ajustando o modelo</h3>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>fit_gee <span class="ot">&lt;-</span> <span class="fu">geeglm</span>(alienacao <span class="sc">~</span> associacao <span class="sc">+</span> tamfam <span class="sc">+</span> participacao <span class="sc">+</span> raca,</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>                  <span class="at">data =</span> df2,</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>                  <span class="at">id =</span> bairro,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>                  <span class="at">corstr =</span> <span class="st">"exchangeable"</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fit_gee)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; 
+#&gt; Call:
+#&gt; geeglm(formula = alienacao ~ associacao + tamfam + participacao + 
+#&gt;     raca, data = df2, id = bairro, corstr = "exchangeable")
+#&gt; 
+#&gt;  Coefficients:
+#&gt;                          Estimate  Std.err   Wald Pr(&gt;|W|)    
+#&gt; (Intercept)              15.04755  1.62251 86.012   &lt;2e-16 ***
+#&gt; associacaoCom Associacao  0.29865  0.93332  0.102    0.749    
+#&gt; tamfam                   -0.18516  0.20179  0.842    0.359    
+#&gt; participacao             -0.01230  0.01546  0.633    0.426    
+#&gt; racaPreta                 0.55346  1.38022  0.161    0.688    
+#&gt; racaParda                 0.66455  1.45524  0.209    0.648    
+#&gt; racaAmarela               1.36782  1.42712  0.919    0.338    
+#&gt; racaIndigena             -1.82975  1.38256  1.752    0.186    
+#&gt; ---
+#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+#&gt; 
+#&gt; Correlation structure = exchangeable 
+#&gt; Estimated Scale Parameters:
+#&gt; 
+#&gt;             Estimate Std.err
+#&gt; (Intercept)     63.8    3.36
+#&gt;   Link = identity 
+#&gt; 
+#&gt; Estimated Correlation Parameters:
+#&gt;       Estimate Std.err
+#&gt; alpha   -0.296  0.1899
+#&gt; Number of clusters:   295  Maximum cluster size: 2</code></pre>
+</div>
+</div>
+</section>
+<section id="estruturas-de-correlação" class="level3">
+<h3 class="anchored" data-anchor-id="estruturas-de-correlação">Estruturas de Correlação</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Estrutura</th>
+<th>Descrição</th>
+<th>Quando usar</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>independence</code></td>
+<td>Sem correlação assumida</td>
+<td>Baseline/comparação</td>
+</tr>
+<tr class="even">
+<td><code>exchangeable</code></td>
+<td>Correlação igual entre pares</td>
+<td>Clusters homogêneos</td>
+</tr>
+<tr class="odd">
+<td><code>ar1</code></td>
+<td>Autorregressiva</td>
+<td>Dados longitudinais</td>
+</tr>
+<tr class="even">
+<td><code>unstructured</code></td>
+<td>Sem restrição</td>
+<td>Pequenos clusters</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Dica</span>Dica Prática
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Comece com <code>exchangeable</code> para clusters (como bairros) e <code>ar1</code> para dados longitudinais.</p>
+</div>
+</div>
+</section>
+<section id="interpretação" class="level3">
+<h3 class="anchored" data-anchor-id="interpretação">Interpretação</h3>
+<p>Os coeficientes são interpretados como em regressão linear padrão:</p>
+<ul>
+<li><code>associacaoCom Associacao</code>: Diferença na alienação entre quem tem e não tem associação</li>
+<li>Os erros padrão são corrigidos para a estrutura de cluster</li>
+</ul>
+</section>
+</section>
+<section id="efeitos-mistos-com-lme4" class="level2">
+<h2 class="anchored" data-anchor-id="efeitos-mistos-com-lme4">Efeitos Mistos com <code>lme4</code></h2>
+<section id="modelo-básico" class="level3">
+<h3 class="anchored" data-anchor-id="modelo-básico">Modelo básico</h3>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(lme4)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>fit_me <span class="ot">&lt;-</span> <span class="fu">lmer</span>(alienacao <span class="sc">~</span> associacao <span class="sc">+</span> tamfam <span class="sc">+</span> participacao <span class="sc">+</span> raca <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> bairro),</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>               <span class="at">data =</span> df2,</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>               <span class="at">REML =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fit_me)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; Linear mixed model fit by maximum likelihood  ['lmerMod']
+#&gt; Formula: alienacao ~ associacao + tamfam + participacao + raca + (1 |  
+#&gt;     bairro)
+#&gt;    Data: df2
+#&gt; 
+#&gt;       AIC       BIC    logLik -2*log(L)  df.resid 
+#&gt;      2118      2155     -1049      2098       290 
+#&gt; 
+#&gt; Scaled residuals: 
+#&gt;     Min      1Q  Median      3Q     Max 
+#&gt; -1.8743 -0.8597  0.0134  0.8272  1.9337 
+#&gt; 
+#&gt; Random effects:
+#&gt;  Groups   Name        Variance Std.Dev.
+#&gt;  bairro   (Intercept)  0.0     0.00    
+#&gt;  Residual             63.8     7.99    
+#&gt; Number of obs: 300, groups:  bairro, 30
+#&gt; 
+#&gt; Fixed effects:
+#&gt;                          Estimate Std. Error t value
+#&gt; (Intercept)               15.0868     1.5809    9.54
+#&gt; associacaoCom Associacao   0.2662     0.9345    0.28
+#&gt; tamfam                    -0.1779     0.2073   -0.86
+#&gt; participacao              -0.0114     0.0154   -0.74
+#&gt; racaPreta                  0.4440     1.4092    0.32
+#&gt; racaParda                  0.5929     1.4782    0.40
+#&gt; racaAmarela                1.2990     1.5147    0.86
+#&gt; racaIndigena              -1.9507     1.3784   -1.42
+#&gt; 
+#&gt; Correlation of Fixed Effects:
+#&gt;             (Intr) asscCA tamfam prtcpc racPrt racPrd rcAmrl
+#&gt; assccCmAssc -0.322                                          
+#&gt; tamfam      -0.550 -0.026                                   
+#&gt; participaca -0.491  0.099  0.017                            
+#&gt; racaPreta   -0.337  0.006 -0.073 -0.115                     
+#&gt; racaParda   -0.321 -0.042 -0.056 -0.096  0.471              
+#&gt; racaAmarela -0.412  0.073 -0.021  0.011  0.447  0.423       
+#&gt; racaIndigen -0.417  0.028  0.001 -0.062  0.498  0.472  0.458
+#&gt; optimizer (nloptwrap) convergence code: 0 (OK)
+#&gt; boundary (singular) fit: see help('isSingular')</code></pre>
+</div>
+</div>
+<p>A notação <code>(1 | bairro)</code> especifica um <strong>intercepto aleatório</strong> para cada bairro.</p>
+</section>
+<section id="entendendo-a-saída" class="level3">
+<h3 class="anchored" data-anchor-id="entendendo-a-saída">Entendendo a saída</h3>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Variância entre clusters (bairros)</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">VarCorr</span>(fit_me)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;  Groups   Name        Std.Dev.
+#&gt;  bairro   (Intercept) 0.00    
+#&gt;  Residual             7.99</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Efeitos fixos</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">fixef</span>(fit_me)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;              (Intercept) associacaoCom Associacao                   tamfam 
+#&gt;                  15.0868                   0.2662                  -0.1779 
+#&gt;             participacao                racaPreta                racaParda 
+#&gt;                  -0.0114                   0.4440                   0.5929 
+#&gt;              racaAmarela             racaIndigena 
+#&gt;                   1.2990                  -1.9507</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Efeitos aleatórios (por bairro)</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ranef</span>(fit_me)<span class="sc">$</span>bairro <span class="sc">%&gt;%</span> <span class="fu">head</span>()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;   (Intercept)
+#&gt; 1           0
+#&gt; 2           0
+#&gt; 3           0
+#&gt; 4           0
+#&gt; 5           0
+#&gt; 6           0</code></pre>
+</div>
+</div>
+</section>
+<section id="testando-significância" class="level3">
+<h3 class="anchored" data-anchor-id="testando-significância">Testando significância</h3>
+<p>O <code>lme4</code> não fornece valores-p diretamente. Podemos usar comparação de modelos:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Modelo sem associação</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>fit_me_sem <span class="ot">&lt;-</span> <span class="fu">lmer</span>(alienacao <span class="sc">~</span> tamfam <span class="sc">+</span> participacao <span class="sc">+</span> raca <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> bairro),</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>                   <span class="at">data =</span> df2,</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>                   <span class="at">REML =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Comparar modelos</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(fit_me_sem, fit_me)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; Data: df2
+#&gt; Models:
+#&gt; fit_me_sem: alienacao ~ tamfam + participacao + raca + (1 | bairro)
+#&gt; fit_me: alienacao ~ associacao + tamfam + participacao + raca + (1 | bairro)
+#&gt;            npar  AIC  BIC logLik -2*log(L) Chisq Df Pr(&gt;Chisq)
+#&gt; fit_me_sem    9 2116 2149  -1049      2098                    
+#&gt; fit_me       10 2118 2155  -1049      2098  0.08  1       0.78</code></pre>
+</div>
+</div>
+</section>
+<section id="intercepto-e-inclinação-aleatórios" class="level3">
+<h3 class="anchored" data-anchor-id="intercepto-e-inclinação-aleatórios">Intercepto e inclinação aleatórios</h3>
+<p>Para permitir que o efeito de uma variável varie por cluster:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Intercepto E inclinação aleatórios para participação</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>fit_me2 <span class="ot">&lt;-</span> <span class="fu">lmer</span>(alienacao <span class="sc">~</span> participacao <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">+</span> participacao <span class="sc">|</span> bairro),</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">data =</span> df2)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+</section>
+<section id="efeitos-mistos-generalizados" class="level2">
+<h2 class="anchored" data-anchor-id="efeitos-mistos-generalizados">Efeitos Mistos Generalizados</h2>
+<p>Para variáveis dependentes não-normais, use <code>glmer()</code>:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>fit_glmer <span class="ot">&lt;-</span> <span class="fu">glmer</span>(alien2 <span class="sc">~</span> associacao <span class="sc">+</span> tamfam <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> bairro),</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>                   <span class="at">data =</span> df2,</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>                   <span class="at">family =</span> <span class="st">"binomial"</span>)</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fit_glmer)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; Generalized linear mixed model fit by maximum likelihood (Laplace
+#&gt;   Approximation) [glmerMod]
+#&gt;  Family: binomial  ( logit )
+#&gt; Formula: alien2 ~ associacao + tamfam + (1 | bairro)
+#&gt;    Data: df2
+#&gt; 
+#&gt;       AIC       BIC    logLik -2*log(L)  df.resid 
+#&gt;     423.3     438.1    -207.6     415.3       296 
+#&gt; 
+#&gt; Scaled residuals: 
+#&gt;    Min     1Q Median     3Q    Max 
+#&gt; -1.027 -0.966 -0.911  1.023  1.098 
+#&gt; 
+#&gt; Random effects:
+#&gt;  Groups Name        Variance Std.Dev.
+#&gt;  bairro (Intercept) 0        0       
+#&gt; Number of obs: 300, groups:  bairro, 30
+#&gt; 
+#&gt; Fixed effects:
+#&gt;                          Estimate Std. Error z value Pr(&gt;|z|)
+#&gt; (Intercept)               0.00119    0.27368    0.00     1.00
+#&gt; associacaoCom Associacao  0.07481    0.23180    0.32     0.75
+#&gt; tamfam                   -0.02347    0.05176   -0.45     0.65
+#&gt; 
+#&gt; Correlation of Fixed Effects:
+#&gt;             (Intr) asscCA
+#&gt; assccCmAssc -0.369       
+#&gt; tamfam      -0.816 -0.032
+#&gt; optimizer (Nelder_Mead) convergence code: 0 (OK)
+#&gt; boundary (singular) fit: see help('isSingular')</code></pre>
+</div>
+</div>
+<section id="convertendo-para-odds-ratios" class="level3">
+<h3 class="anchored" data-anchor-id="convertendo-para-odds-ratios">Convertendo para Odds Ratios</h3>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(<span class="fu">fixef</span>(fit_glmer))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;              (Intercept) associacaoCom Associacao                   tamfam 
+#&gt;                   1.0012                   1.0777                   0.9768</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Aviso</span>Convergência
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Modelos multinível generalizados podem ter problemas de convergência. Se isso ocorrer:</p>
+<ol type="1">
+<li>Simplifique a estrutura aleatória</li>
+<li>Escale variáveis numéricas (use <code>scale()</code>)</li>
+<li>Aumente o número de iterações</li>
+</ol>
+</div>
+</div>
+</section>
+</section>
+<section id="gee-vs.-efeitos-mistos-quando-usar" class="level2">
+<h2 class="anchored" data-anchor-id="gee-vs.-efeitos-mistos-quando-usar">GEE vs.&nbsp;Efeitos Mistos: Quando usar?</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 32%">
+<col style="width: 16%">
+<col style="width: 51%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Critério</th>
+<th>GEE</th>
+<th>Efeitos Mistos</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Objetivo</strong></td>
+<td>Efeito médio populacional</td>
+<td>Efeito condicional ao cluster</td>
+</tr>
+<tr class="even">
+<td><strong>Previsão</strong></td>
+<td>Apenas média</td>
+<td>Para clusters específicos</td>
+</tr>
+<tr class="odd">
+<td><strong>Dados ausentes</strong></td>
+<td>Requer MCAR</td>
+<td>Tolera MAR</td>
+</tr>
+<tr class="even">
+<td><strong>Interpretação</strong></td>
+<td>Mais simples</td>
+<td>Mais complexa</td>
+</tr>
+<tr class="odd">
+<td><strong>Variância</strong></td>
+<td>Não modela</td>
+<td>Modela entre/dentro</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Dica</span>Regra geral
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>GEE</strong>: Quando o interesse é em efeitos populacionais médios</li>
+<li><strong>Efeitos Mistos</strong>: Quando a variação entre clusters é de interesse teórico</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="exercícios" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="exercícios">Exercícios</h2>
+<section id="exercício-1" class="level3">
+<h3 class="anchored" data-anchor-id="exercício-1">Exercício 1</h3>
+<p>Com dados de estudantes aninhados em escolas:</p>
+<ol type="a">
+<li>Ajuste um modelo de efeitos mistos para desempenho escolar</li>
+<li>Inclua intercepto aleatório por escola</li>
+<li>Interprete a variância entre escolas</li>
+</ol>
+</section>
+<section id="exercício-2" class="level3">
+<h3 class="anchored" data-anchor-id="exercício-2">Exercício 2</h3>
+<p>Usando os mesmos dados:</p>
+<ol type="a">
+<li>Ajuste um modelo GEE com estrutura exchangeable</li>
+<li>Compare os coeficientes com o modelo de efeitos mistos</li>
+<li>Qual abordagem é mais apropriada para sua pergunta de pesquisa?</li>
+</ol>
+</section>
+<section id="exercício-3" class="level3">
+<h3 class="anchored" data-anchor-id="exercício-3">Exercício 3</h3>
+<p>Para dados binários agrupados:</p>
+<ol type="a">
+<li>Use <code>glmer()</code> para modelar a probabilidade de participação</li>
+<li>Calcule os odds ratios</li>
+<li>Verifique se há problemas de convergência</li>
+</ol>
+</section>
+</section>
+<section id="resumo-do-capítulo" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="resumo-do-capítulo">Resumo do Capítulo</h2>
+<p>Neste capítulo, aprendemos:</p>
+<ul>
+<li>Dados hierárquicos violam a suposição de independência</li>
+<li><strong>GEE</strong> fornece estimativas populacionais robustas usando <code>geeglm()</code></li>
+<li><strong>Efeitos Mistos</strong> modelam variação entre/dentro de clusters usando <code>lmer()</code></li>
+<li>A escolha depende do objetivo de pesquisa</li>
+<li><code>glmer()</code> estende para variáveis dependentes não-normais</li>
+</ul>
+<p>No próximo capítulo, exploraremos <strong>Outras Técnicas de Modelagem</strong>: mediação, equações estruturais e machine learning.</p>
+
+
+<!-- -->
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiada");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiada");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
+        for (let i=0; i<detailsSrc.length; i++) {
+          const details = detailsSrc[i].parentElement;
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Código fonte</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Modelos Multinível"</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "GEE e modelos de efeitos mistos"</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../../_shared/capitulos/06-multinivel.qmd &gt;}}</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Universidade de Brasília | Dezembro 2025<br> Licença <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

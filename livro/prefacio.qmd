@@ -1,0 +1,67 @@
+# Prefácio {.unnumbered}
+
+Este livro nasceu da necessidade de oferecer um material didático de R que falasse diretamente com estudantes e pesquisadores das ciências sociais brasileiras.
+
+## Por que R para sociólogos?
+
+Durante muitos anos, a análise quantitativa nas ciências sociais foi dominada por softwares proprietários como SPSS e Stata. Embora essas ferramentas continuem úteis, o R oferece vantagens significativas:
+
+- **Gratuito e de código aberto**: Acessível a pesquisadores de qualquer instituição
+- **Reprodutibilidade**: Código documentado permite que outros repliquem suas análises
+- **Comunidade ativa**: Milhares de pacotes desenvolvidos para necessidades específicas
+- **Flexibilidade**: De análises simples a métodos de ponta
+
+## Como este livro está organizado
+
+O livro está dividido em três partes:
+
+**Parte I: Fundamentos** apresenta os conceitos básicos necessários para trabalhar com R, desde a instalação até a manipulação eficiente de dados com o tidyverse.
+
+**Parte II: Análises Estatísticas** cobre os métodos mais utilizados em pesquisa sociológica, desde testes de hipóteses básicos até modelos multinível e equações estruturais.
+
+**Parte III: Tópicos Avançados** explora habilidades que aumentarão sua produtividade: criação de funções, visualizações publicáveis e análise de texto.
+
+## Para quem é este livro
+
+Este material foi desenvolvido pensando em:
+
+- Estudantes de graduação e pós-graduação em ciências sociais
+- Pesquisadores que desejam migrar de outros softwares para R
+- Profissionais que trabalham com dados sociais
+
+Não assumimos conhecimento prévio de programação. Cada conceito é introduzido gradualmente, com exemplos práticos.
+
+## Convenções utilizadas
+
+Ao longo do livro, você encontrará os seguintes elementos:
+
+::: {.callout-note}
+## Nota
+Informações complementares ou esclarecimentos.
+:::
+
+::: {.callout-tip}
+## Dica
+Sugestões para melhorar sua prática.
+:::
+
+::: {.callout-warning}
+## Atenção
+Pontos que requerem cuidado especial.
+:::
+
+::: {.callout-caution}
+## Erro Comum
+Armadilhas frequentes que iniciantes devem evitar.
+:::
+
+## Agradecimentos
+
+Este material é uma adaptação e expansão do trabalho original de **Tyson S. Barrett** (Utah State University), que gentilmente disponibilizou os slides em inglês sob licença aberta.
+
+Agradeço também aos alunos da Universidade de Brasília que, com suas perguntas e dúvidas, ajudaram a moldar este material para as necessidades específicas de estudantes brasileiros de ciências sociais.
+
+---
+
+*Daniel Nunes*  
+*Brasília, Dezembro de 2025*

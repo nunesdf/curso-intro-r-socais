@@ -1,0 +1,6 @@
+---
+title: "Análises Básicas"
+subtitle: "Testes t, ANOVA, correlação e regressão linear"
+---
+
+{{< include ../../_shared/capitulos/04-analises.qmd >}}

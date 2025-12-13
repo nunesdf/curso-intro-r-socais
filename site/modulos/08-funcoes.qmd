@@ -1,0 +1,6 @@
+---
+title: "Funções"
+subtitle: "Criando suas próprias funções e automatizando tarefas"
+---
+
+{{< include ../../_shared/capitulos/08-funcoes.qmd >}}

@@ -1,0 +1,514 @@
+---
+title: "Capítulo 4: Análises Básicas"
+author: "Daniel Nunes"
+date: "Dezembro 2025"
+institute: "Universidade de Brasília"
+fontsize: 10pt
+output:
+  beamer_presentation:
+    theme: "metropolis"
+    latex_engine: xelatex
+    toc: true
+    fig_width: 4.5
+    fig_height: 3.5
+    fig_caption: true
+    df_print: default
+    keep_tex: true
+    incremental: false
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, comment = "")
+```
+
+# Introdução
+
+## Análises Básicas
+
+\center
+\textbf{Análises Básicas}: As análises ensinadas no primeiro curso de estatística
+\vspace{12pt}
+
+\begin{columns}
+\begin{column}{0.48\textwidth}
+   Estas incluem:
+   \begin{enumerate}
+   \item Testes t
+   \item ANOVA
+   \item Regressão Linear
+   \end{enumerate}
+   Estas nos permitem avaliar relações como a da figura.
+\end{column}
+\begin{column}{0.48\textwidth}
+    \begin{center}
+     \includegraphics[width=\textwidth]{Figures/FigureInteraction.jpg}
+     \end{center}
+\end{column}
+\end{columns}
+
+\vspace{12pt}
+Talvez surpreendente:\\ Todas estão essencialmente fazendo a mesma coisa!
+
+Primeiro, \textbf{TESTES T!}
+
+# Testes t
+
+## Três Tipos
+
+\Huge
+\begin{enumerate}
+\item Simples
+\item Amostras Independentes
+\item Amostras Pareadas
+\end{enumerate}
+
+## Três Tipos
+
+\Large
+Cada um será demonstrado usando:
+
+\normalsize
+```{r}
+df <- data.frame(
+  "A" = sample(c(0, 1), 100, replace = TRUE),
+  "B" = rnorm(100),
+  "C" = rnorm(100)
+)
+df
+```
+
+## Simples
+
+\center
+Comparando a média de uma variável com $\mu$.
+```{r}
+t.test(df$B, mu = 0)
+```
+
+## Amostras Independentes
+
+\center
+Comparando as médias de dois grupos (`df$A` é a variável de agrupamento).
+```{r}
+t.test(df$B ~ df$A)
+```
+
+
+## Amostras Pareadas
+
+\center
+Comparando medidas repetidas (ex: pré-teste vs. pós-teste).
+```{r}
+t.test(df$B, df$C, paired = TRUE)
+```
+
+## Testando Pressupostos dos Testes T
+
+Testes t requerem que os dados sejam normalmente distribuídos com aproximadamente a mesma variância. 
+```{r, fig.width=5, height=2}
+## Normalidade
+par(mfrow = c(1, 2))
+hist(df$B)
+qqnorm(df$B)
+abline(a = 0, b = 1)
+
+## Variância
+var(df$B)
+var(df$C)
+```
+
+# ANOVA
+
+## Análise de Variância
+
+A Análise de Variância (ANOVA) é altamente relacionada aos testes t, mas pode lidar com 2+ grupos.
+
+1. Fornece o mesmo valor-p que os testes t
+2. $t^2$ = $F$
+
+Por exemplo:
+```{r}
+fit_ano <- aov(df$B ~ df$A)
+summary(fit_ano)
+t.test(df$B ~ df$A)$p.value
+```
+
+## Análise de Variância
+
+```{r, eval=FALSE}
+fit_ano <- aov(df$B ~ df$A)
+summary(fit_ano)
+t.test(df$B ~ df$A)$p.value
+```
+
+Note no código:
+
+- Atribuímos ao `aov()` o nome `fit_ano` (que poderíamos ter chamado de qualquer coisa)
+- Usamos a função `summary()` para ver os valores F e p.
+- Puxamos o valor-p diretamente da função `t.test()`.
+
+
+## Tipos
+
+\huge
+\begin{enumerate}
+\item One-Way
+\item Two-Way (Fatorial)
+\item Medidas Repetidas
+\item Combinação de Fatorial e Medidas Repetidas
+\end{enumerate}
+
+## Tipos
+
+Usaremos o seguinte conjunto de dados para os exemplos:
+```{r, message=FALSE}
+library(tidyverse)
+df <- data.frame(
+  "A" = sample(c(0, 1), 100, replace = TRUE) %>% factor(),
+  "B" = rnorm(100),
+  "C" = rnorm(100),
+  "D" = sample(c(1:4), 100, replace = TRUE) %>% factor()
+)
+df
+```
+
+## One-Way
+
+Uma ANOVA One-Way pode ser executada usando `aov()`.
+```{r}
+fit1 <- aov(B ~ D, data = df)
+summary(fit1)
+```
+
+
+## Two-Way
+
+Uma ANOVA Two-Way usa essencialmente o mesmo código exato com uma pequena mudança---incluindo a outra variável em uma interação.
+
+```{r}
+fit2 <- aov(B ~ D * A, data = df)
+summary(fit2)
+```
+
+A linha `D:A` destaca o termo de interação, enquanto os outros mostram os efeitos principais.
+
+## Medidas Repetidas
+
+\center
+Para mostrar isso, vamos adicionar uma variável `ID` fictícia ao nosso já fictício conjunto de dados `df`.
+
+```{r}
+df$ID <- 1:100
+```
+
+E mudar nossos dados para longo (você lembra como fazer?)
+```{r, message=FALSE}
+library(tidyverse)
+df_longo <- gather(df, "var", "valor", 2:3)
+df_longo
+```
+
+
+## Medidas Repetidas
+
+\Large
+O medidas repetidas, além de usar uma forma longa dos dados, é muito similar em código. Além da nossa fórmula usual (ex: `algo ~ outra + coisa`), temos a função `Error()`. Esta função diz ao `R` como as medidas repetidas estão agrupadas. Em geral, você fornecerá o ID do sujeito.
+
+O próximo slide destaca isso.
+
+
+## Medidas Repetidas
+\small
+```{r}
+fit3 <- aov(valor ~ var + Error(ID), data = df_longo)
+summary(fit3)
+```
+
+\normalsize
+Aqui, `valor` era o valor das medidas repetidas onde `var` é o tempo. Isso significa que nosso resultado está testando se houve diferenças do pré-teste para o pós-teste em todos os grupos.
+
+
+## Combinação
+
+Para levar as medidas repetidas um passo adiante, podemos fazer uma ANOVA de Medidas Repetidas de Três Vias.
+
+```{r, eval=F}
+fit4 <- aov(valor ~ var * D * A + Error(ID), data = df_longo)
+summary(fit4)
+```
+
+\center
+\small
+A saída está no próximo slide...
+
+
+## Combinação
+\small
+```{r, echo=FALSE}
+fit4 <- aov(valor ~ var * D * A + Error(ID), data = df_longo)
+summary(fit4)
+```
+
+
+## Verificando Pressupostos
+
+\center
+Claro, como em qualquer análise estatística, há pressupostos. 
+
+Muitos deles podemos testar.
+
+Usando nossos objetos `fitX` das nossas ANOVAs acima, podemos olhar nossos pressupostos:
+
+```{r, eval=FALSE}
+par(mfrow = c(2, 2)) ## coloca os quatro gráficos em uma grade 2 x 2
+plot(fit2)
+```
+
+\center
+\small
+Novamente, a saída está no próximo slide...
+
+## Verificando Pressupostos
+
+```{r, echo=FALSE}
+par(mfrow = c(2, 2))
+plot(fit2)
+```
+
+## Verificando Pressupostos
+Eles não cabem bem nos slides, mas confie em mim que a normalidade parece boa. O pressuposto de homogeneidade de variância também parece bom.
+
+Mas, se você quisesse testar, poderia.
+
+```{r, message=FALSE}
+library(car)
+leveneTest(fit2)
+```
+
+Valor-p grande aqui é uma coisa boa: `emo::ji("smile")` \footnote{Isso mostra um smiley no `R`, só não nesses slides---do pacote `emo` no GitHub.}
+
+
+# Regressão Linear
+
+## Regressão Linear
+\large
+Mais uma vez, a regressão linear é essencialmente a gêmea mais flexível da ANOVA e dos testes t.\footnote{Difere principalmente da ANOVA na forma como usa codificação dummy em vez de codificação de efeito para variáveis categóricas.}
+
+Ela pode:
+
+1. Lidar com preditores contínuos e categóricos (ou seja, variáveis independentes)
+2. Pressuposto menos rigoroso de igualdade de variâncias
+3. É a base sobre a qual muitos outros métodos são construídos (Capítulos 5 e 6 falarão sobre alguns destes)
+
+
+
+## Regressão Linear
+
+Usaremos `lm()` (Modelo Linear) para ajustar esses modelos.
+
+\small
+```{r}
+fit5 <- lm(B ~ A, data = df)
+summary(fit5)
+```
+
+## Regressão Linear
+
+Podemos adicionar uma interação com `*`.
+\small
+```{r}
+fit6 <- lm(B ~ A * D, data = df)
+summary(fit6)
+```
+
+
+## Outras Especificações
+
+Também podemos fazer ajustes nas variáveis dentro do modelo. 
+
+Primeiro, podemos transformar as variáveis (ex: transformação log).
+```{r, message=FALSE, eval=FALSE}
+fit7 <- lm(log(B) ~ A * D, data = df)
+summary(fit7)
+```
+
+Também podemos mudar o nível de referência de uma variável.
+```{r, message=FALSE, eval=FALSE}
+fit8 <- lm(B ~ relevel(D, ref = "4"), data = df)
+summary(fit8)
+```
+
+
+## Verificando Pressupostos
+
+A verificação de pressupostos é similar à do modelo linear.
+```{r}
+par(mfrow = c(2, 2))
+plot(fit5)
+```
+
+
+# Reportando Resultados
+## Transformando Isso em uma Tabela
+
+\Large
+Frequentemente queremos apresentar essas informações em uma tabela. Isso pode ser feito de várias maneiras:
+
+1. Puxando informações dos objetos de modelo diretamente
+2. Usando um pacote como `stargazer` para fazer esse trabalho para você
+3. Manualmente à mão
+
+Certamente podemos fazer o número 3, mas por quê? Então vamos olhar tanto 1 quanto 2.
+
+## Puxar informações dos objetos de modelo
+
+Os objetos de modelo contêm muitas informações que podemos puxar:
+
+1. Coeficientes
+2. Erros Padrão e Valores-P
+3. Intervalos de Confiança
+4. Estatísticas de Ajuste
+5. Valores Preditos
+6. e mais! [^kidding]
+
+[^kidding]: Por um baixo custo de R$49,99! Brincadeira...
+
+
+## Puxar informações dos objetos de modelo
+
+Para ver o que o objeto de modelo contém:
+\small
+```{r}
+names(fit5)
+names(summary(fit5))
+```
+
+## Puxar informações dos objetos de modelo
+
+\center
+Usando essas informações podemos pegar:
+```{r}
+summary(fit5)$coefficients
+```
+ou
+```{r}
+summary(fit5)$fstatistic
+```
+
+## Puxar informações dos objetos de modelo
+
+Colocar em uma tabela:
+```{r}
+rbind(
+  data.frame(summary(fit5)$coefficients, "Tipo" = "Regressão Simples"),
+  data.frame(summary(fit6)$coefficients, "Tipo" = "Interação")
+)
+```
+
+## Puxar informações dos objetos de modelo
+
+\Large
+No slide anterior nós:
+
+1. Criamos dois `data.frame` com os coeficientes e uma variável chamada `"Tipo"`
+2. Colamos juntos por linha com `rbind()`
+
+Esta é uma maneira simples de montar uma tabela que você pode depois exportar.
+
+
+## Usar um pacote como `stargazer` para fazer esse trabalho para você
+
+Uma maneira mais simples, mas menos flexível, é usar um pacote como `stargazer`.
+\tiny
+```{r, message=FALSE}
+library(stargazer)
+stargazer(fit5, fit6, type = "text")
+```
+
+## Usar um pacote como `stargazer` para fazer esse trabalho para você
+
+Este pacote particular pode pegar vários objetos de modelo e produzir uma bela tabela. É difícil ver, mas inclui o número de observações, estatísticas de ajuste, os coeficientes e estatísticas-f.
+
+Outros pacotes existem que fazem coisas similares (ex: `texreg`).
+
+```{r, message=FALSE, eval=FALSE}
+library(texreg)
+screenreg(list(fit5, fit6))
+```
+
+
+# Conclusões
+## Conclusão
+
+\Large
+\begin{enumerate}
+\item Executar modelos lineares é direto no `R`
+\item Com algumas linhas de código, podemos ajustar um modelo e verificar pressupostos do modelo
+\item Podemos facilmente transformar nossas informações de modelo em uma tabela informativa
+\end{enumerate}
+
+
+
+-----
+
+\centerline{\includegraphics[height=7in]{Figures/grass_landscape_arch.jpg}}
+
+# Aplicação: Testando Desigualdades
+
+## Exercício Prático: Violência e Renda
+
+Vamos testar se existe diferença estatisticamente significativa na renda entre vítimas e não-vítimas de violência.
+
+```{r, echo=FALSE, message=FALSE}
+set.seed(456)
+dados_violencia <- data.frame(
+  vitima = factor(sample(c("Sim", "Não"), 200, replace = TRUE, prob = c(0.3, 0.7))),
+  renda = c(rnorm(200, mean = 2500, sd = 1500)),
+  regiao = sample(c("Norte", "Nordeste", "Sul", "Sudeste", "CO"), 200,
+    replace = TRUE, prob = c(0.15, 0.35, 0.10, 0.30, 0.10)
+  )
+)
+# Adicionar efeito: vítimas tendem a ter menor renda
+dados_violencia$renda[dados_violencia$vitima == "Sim"] <-
+  dados_violencia$renda[dados_violencia$vitima == "Sim"] - 500
+dados_violencia$renda <- abs(dados_violencia$renda)
+```
+
+## Teste t: Renda por Vitimização
+
+```{r}
+t.test(renda ~ vitima, data = dados_violencia)
+```
+
+## Interpretando o Resultado
+
+O teste t nos mostra:
+
+- **Médias dos grupos**: Vítimas vs. Não-vítimas
+- **Valor-p**: Se < 0.05, a diferença é estatisticamente significativa
+- **Intervalo de confiança**: A faixa provável da diferença real
+
+> **Pergunta sociológica:** Se a diferença é significativa, o que isso pode indicar sobre a relação entre violência e desigualdade?
+
+## ANOVA: Renda por Região
+
+Será que a renda varia significativamente entre as regiões do Brasil?
+
+```{r}
+fit_regiao <- aov(renda ~ regiao, data = dados_violencia)
+summary(fit_regiao)
+```
+
+## Seu Desafio
+
+Tente responder:
+
+1. A renda difere significativamente entre regiões?
+2. E se cruzarmos região COM vitimização (interação)?
+3. Como você interpretaria esses resultados para um artigo?
+
+```{r, eval=FALSE}
+# Dica: ANOVA com interação
+fit_interacao <- aov(renda ~ regiao * vitima, data = dados_violencia)
+summary(fit_interacao)
+```

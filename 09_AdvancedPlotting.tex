@@ -1,0 +1,878 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+  10pt,
+  ignorenonframetext,
+]{beamer}
+\newif\ifbibliography
+\usepackage{pgfpages}
+\setbeamertemplate{caption}[numbered]
+\setbeamertemplate{caption label separator}{: }
+\setbeamercolor{caption name}{fg=normal text.fg}
+\beamertemplatenavigationsymbolsempty
+% remove section numbering
+\setbeamertemplate{part page}{
+  \centering
+  \begin{beamercolorbox}[sep=16pt,center]{part title}
+    \usebeamerfont{part title}\insertpart\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{section page}{
+  \centering
+  \begin{beamercolorbox}[sep=12pt,center]{section title}
+    \usebeamerfont{section title}\insertsection\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{subsection page}{
+  \centering
+  \begin{beamercolorbox}[sep=8pt,center]{subsection title}
+    \usebeamerfont{subsection title}\insertsubsection\par
+  \end{beamercolorbox}
+}
+% Prevent slide breaks in the middle of a paragraph
+\widowpenalties 1 10000
+\raggedbottom
+\AtBeginPart{
+  \frame{\partpage}
+}
+\AtBeginSection{
+  \ifbibliography
+  \else
+    \frame{\sectionpage}
+  \fi
+}
+\AtBeginSubsection{
+  \frame{\subsectionpage}
+}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\usetheme[]{metropolis}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Capítulo 9: Visualização Avançada},
+  pdfauthor={Daniel Nunes},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Capítulo 9: Visualização Avançada}
+\author{Daniel Nunes}
+\date{Dezembro 2025}
+\institute{Universidade de Brasília}
+
+\begin{document}
+\frame{\titlepage}
+
+\begin{frame}[allowframebreaks]
+  \setcounter{tocdepth}{3}
+  \tableofcontents
+\end{frame}
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+\section{Introdução}\label{introduuxe7uxe3o}
+
+\begin{frame}{Boa Citação}
+\protect\phantomsection\label{boa-citauxe7uxe3o}
+\begin{quote}
+``O que há em comum entre ciência e arte é tentar ver profundamente -
+desenvolver estratégias de ver e mostrar.''
+
+--- Edward Tufte
+\end{quote}
+\end{frame}
+
+\begin{frame}[fragile]{Introdução}
+\protect\phantomsection\label{introduuxe7uxe3o-1}
+Mais uma vez, vamos recorrer ao nosso amigo \texttt{ggplot2} para
+plotar; mas agora, vamos levá-lo a outro nível. Usaremos muitas das
+opções que este poderoso pacote oferece e discutiremos brevemente alguns
+aspectos importantes de um bom gráfico.
+
+Passaremos por vários aspectos do código que torna a plotagem em
+\texttt{R} flexível e bonita.
+
+\begin{enumerate}
+\tightlist
+\item
+  Tipos de gráficos
+\item
+  Esquemas de cores
+\item
+  Temas
+\item
+  Rótulos e títulos
+\item
+  Facetamento
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[fragile]{Introdução}
+\protect\phantomsection\label{introduuxe7uxe3o-2}
+Para destacar essas características, usaremos nossos dados de pesquisa
+sociológica novamente; especificamente, participação cívica, alienação
+social, associação, tamanho da família e raça. Como esta é apenas uma
+introdução, consulte \url{http://docs.ggplot2.org/current/} para mais
+informações sobre \texttt{ggplot2}.
+\end{frame}
+
+\begin{frame}[fragile]{Introdução}
+\protect\phantomsection\label{introduuxe7uxe3o-3}
+Para começar, precisa ser entendido que a primeira linha onde realmente
+usamos a função \texttt{ggplot}, vai então se aplicar a todas as camadas
+subsequentes (ex: \texttt{geom\_point()}). Por exemplo,
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(df, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ alienacao, }\AttributeTok{y =}\NormalTok{ participacao, }\AttributeTok{group =}\NormalTok{ associacao))}
+\end{Highlighting}
+\end{Shaded}
+
+significa que para o resto das camadas, a menos que sobrescrevamos, cada
+uma usará \texttt{df} com \texttt{alienacao} como variável x,
+\texttt{participacao} como y, e um agrupamento em \texttt{associacao}.
+Então quando muitas camadas vão usar o mesmo comando, coloque-o aqui
+para não ter que escrever o mesmo argumento muitas vezes. Um comum aqui
+poderia ser:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(df, }\FunctionTok{aes}\NormalTok{(}
+  \AttributeTok{x =}\NormalTok{ alienacao, }\AttributeTok{y =}\NormalTok{ participacao,}
+  \AttributeTok{group =}\NormalTok{ associacao,}
+  \AttributeTok{color =}\NormalTok{ associacao}
+\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+já que frequentemente queremos colorir pela nossa variável de
+agrupamento.
+\end{frame}
+
+\begin{frame}[fragile]{Gráficos Incompletos}
+\protect\phantomsection\label{gruxe1ficos-incompletos}
+Antes de continuar, uma boa característica do \texttt{ggplot2} nos
+permite usar um gráfico ``incompleto'' para adicionar coisas. Por
+exemplo, se temos uma boa ideia da estrutura principal do gráfico, mas
+queremos explorar algumas mudanças, podemos fazer o seguinte:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{p1 }\OtherTok{\textless{}{-}} \FunctionTok{ggplot}\NormalTok{(df, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ alienacao, }\AttributeTok{y =}\NormalTok{ participacao, }\AttributeTok{group =}\NormalTok{ associacao)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{()}
+\NormalTok{p1}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}[fragile]{Gráficos Incompletos}
+\protect\phantomsection\label{gruxe1ficos-incompletos-1}
+\pandocbounded{\includegraphics[keepaspectratio]{09_AdvancedPlotting_files/figure-beamer/c1-1.pdf}}
+
+Então agora \texttt{p1} tem as informações para este gráfico básico, e
+honestamente bastante pouco informativo. Usaremos essa característica
+para construir sobre gráficos que gostamos.
+\end{frame}
+
+\begin{frame}[fragile]{Preparação dos Dados}
+\protect\phantomsection\label{preparauxe7uxe3o-dos-dados}
+Algumas de nossas figuras também precisarão de dados resumidos, então
+começaremos isso aqui também:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{dados\_resumo }\OtherTok{\textless{}{-}}\NormalTok{ df }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{group\_by}\NormalTok{(associacao, alien2) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{summarize}\NormalTok{(}
+    \AttributeTok{s\_ep =} \FunctionTok{sd}\NormalTok{(participacao, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{) }\SpecialCharTok{/} \FunctionTok{sqrt}\NormalTok{(}\FunctionTok{n}\NormalTok{()),}
+    \AttributeTok{participacao =} \FunctionTok{mean}\NormalTok{(participacao, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+    \AttributeTok{N =} \FunctionTok{n}\NormalTok{()}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## `summarise()` has grouped output by 'associacao'. You can override using the
+## `.groups` argument.
+\end{verbatim}
+
+Como você esperançosamente reconhece um pouco, estamos resumindo a
+participação cívica por ambas as variáveis de associação e alienação
+dicotomizada. Se não faz sentido de primeira, leia linha por linha para
+ver o que eu fiz. Isso será útil para vários tipos de gráficos.
+\end{frame}
+
+\section{Tipos de Gráficos}\label{tipos-de-gruxe1ficos}
+
+\begin{frame}[fragile]{Gráficos de Dispersão}
+\protect\phantomsection\label{gruxe1ficos-de-dispersuxe3o}
+Começaremos com um gráfico de dispersão--um dos gráficos mais simples,
+porém informativos.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(df, }\FunctionTok{aes}\NormalTok{(}
+  \AttributeTok{x =}\NormalTok{ alienacao, }\AttributeTok{y =}\NormalTok{ participacao,}
+  \AttributeTok{group =}\NormalTok{ associacao}
+\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{color =}\NormalTok{ associacao))}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}{Gráficos de Dispersão}
+\protect\phantomsection\label{gruxe1ficos-de-dispersuxe3o-1}
+\pandocbounded{\includegraphics[keepaspectratio]{09_AdvancedPlotting_files/figure-beamer/c2-1.pdf}}
+\end{frame}
+
+\begin{frame}[fragile]{Gráficos de Dispersão}
+\protect\phantomsection\label{gruxe1ficos-de-dispersuxe3o-2}
+Não é incrível. Parece haver muita sobreposição dos pontos. Além disso,
+seria bom saber as linhas de tendência gerais para cada grupo. Abaixo,
+\texttt{alpha} se refere a quão transparentes os pontos são,
+\texttt{method\ =\ "lm"} se refere a como a linha deve ser ajustada, e
+\texttt{se=FALSE} diz para não incluir faixas de erro.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(df, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ alienacao, }\AttributeTok{y =}\NormalTok{ participacao, }\AttributeTok{group =}\NormalTok{ associacao)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_jitter}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{color =}\NormalTok{ associacao), }\AttributeTok{alpha =}\NormalTok{ .}\DecValTok{5}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_smooth}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{color =}\NormalTok{ associacao),}
+    \AttributeTok{method =} \StringTok{"lm"}\NormalTok{, }\AttributeTok{se =} \ConstantTok{FALSE}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}{Gráficos de Dispersão}
+\protect\phantomsection\label{gruxe1ficos-de-dispersuxe3o-3}
+\pandocbounded{\includegraphics[keepaspectratio]{09_AdvancedPlotting_files/figure-beamer/c3-1.pdf}}
+\end{frame}
+
+\begin{frame}{Gráficos de Dispersão}
+\protect\phantomsection\label{gruxe1ficos-de-dispersuxe3o-4}
+Está ficando melhor, mas ainda poderíamos usar mais algumas
+características. Voltaremos a isso nas próximas seções.
+\end{frame}
+
+\begin{frame}[fragile]{Boxplots}
+\protect\phantomsection\label{boxplots}
+Box plots são ótimas maneiras de avaliar a variabilidade nos seus dados.
+Abaixo, criamos um boxplot mas mudamos a variável x de \texttt{p1} para
+que seja a versão fator de alienação.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(df, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =} \FunctionTok{factor}\NormalTok{(alien2), }\AttributeTok{y =}\NormalTok{ participacao)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_boxplot}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}{Boxplots}
+\protect\phantomsection\label{boxplots-1}
+\pandocbounded{\includegraphics[keepaspectratio]{09_AdvancedPlotting_files/figure-beamer/c4-1.pdf}}
+\end{frame}
+
+\begin{frame}[fragile]{Boxplots}
+\protect\phantomsection\label{boxplots-2}
+Este gráfico é, na melhor das hipóteses, medíocre. Mas há mais que
+podemos fazer.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(df, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =} \FunctionTok{factor}\NormalTok{(alien2), }\AttributeTok{y =} \FunctionTok{jitter}\NormalTok{(participacao, }\DecValTok{100}\NormalTok{))) }\SpecialCharTok{+}
+  \FunctionTok{geom\_jitter}\NormalTok{(}\AttributeTok{alpha =}\NormalTok{ .}\DecValTok{1}\NormalTok{, }\AttributeTok{color =} \StringTok{"chartreuse4"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_boxplot}\NormalTok{(}\AttributeTok{alpha =}\NormalTok{ .}\DecValTok{75}\NormalTok{, }\AttributeTok{color =} \StringTok{"dodgerblue4"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}{Boxplots}
+\protect\phantomsection\label{boxplots-3}
+\pandocbounded{\includegraphics[keepaspectratio]{09_AdvancedPlotting_files/figure-beamer/c5-1.pdf}}
+\end{frame}
+
+\begin{frame}{Boxplots}
+\protect\phantomsection\label{boxplots-4}
+Isso agora fornece os pontos de dados brutos (com jitter) também para
+destacar o ruído e o número de observações em cada grupo.
+\end{frame}
+
+\begin{frame}[fragile]{Gráficos de Barras}
+\protect\phantomsection\label{gruxe1ficos-de-barras}
+Gráficos de barras são ótimas maneiras de ver médias e desvios padrão
+para grupos.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(dados\_resumo, }\FunctionTok{aes}\NormalTok{(}
+  \AttributeTok{x =}\NormalTok{ alien2, }\AttributeTok{y =}\NormalTok{ participacao,}
+  \AttributeTok{group =}\NormalTok{ associacao}
+\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_bar}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{fill =}\NormalTok{ associacao),}
+    \AttributeTok{stat =} \StringTok{"identity"}\NormalTok{,}
+    \AttributeTok{position =} \StringTok{"dodge"}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}{Gráficos de Barras}
+\protect\phantomsection\label{gruxe1ficos-de-barras-1}
+\pandocbounded{\includegraphics[keepaspectratio]{09_AdvancedPlotting_files/figure-beamer/c6-1.pdf}}
+\end{frame}
+
+\begin{frame}[fragile]{Gráficos de Barras}
+\protect\phantomsection\label{gruxe1ficos-de-barras-2}
+Usamos \texttt{stat\ =\ "identity"} para basear na média (padrão é
+\texttt{count}), e \texttt{position\ =\ "dodge"} faz com que as barras
+fiquem lado a lado ao invés de empilhadas. Vamos também adicionar barras
+de erro.
+\end{frame}
+
+\begin{frame}[fragile]{Gráficos de Barras}
+\protect\phantomsection\label{gruxe1ficos-de-barras-3}
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{p }\OtherTok{\textless{}{-}} \FunctionTok{position\_dodge}\NormalTok{(}\AttributeTok{width =}\NormalTok{ .}\DecValTok{9}\NormalTok{)}
+\FunctionTok{ggplot}\NormalTok{(dados\_resumo, }\FunctionTok{aes}\NormalTok{(}
+  \AttributeTok{x =}\NormalTok{ alien2, }\AttributeTok{y =}\NormalTok{ participacao,}
+  \AttributeTok{group =}\NormalTok{ associacao}
+\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_bar}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{fill =}\NormalTok{ associacao),}
+    \AttributeTok{stat =} \StringTok{"identity"}\NormalTok{,}
+    \AttributeTok{position =}\NormalTok{ p,}
+    \AttributeTok{alpha =}\NormalTok{ .}\DecValTok{8}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{geom\_errorbar}\NormalTok{(}
+    \FunctionTok{aes}\NormalTok{(}
+      \AttributeTok{ymin =}\NormalTok{ participacao }\SpecialCharTok{{-}}\NormalTok{ s\_ep, }\AttributeTok{ymax =}\NormalTok{ participacao }\SpecialCharTok{+}\NormalTok{ s\_ep,}
+      \AttributeTok{color =}\NormalTok{ associacao}
+\NormalTok{    ),}
+    \AttributeTok{position =}\NormalTok{ p,}
+    \AttributeTok{width =}\NormalTok{ .}\DecValTok{3}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}{Gráficos de Barras}
+\protect\phantomsection\label{gruxe1ficos-de-barras-4}
+\pandocbounded{\includegraphics[keepaspectratio]{09_AdvancedPlotting_files/figure-beamer/c7-1.pdf}}
+\end{frame}
+
+\begin{frame}[fragile]{Gráficos de Barras}
+\protect\phantomsection\label{gruxe1ficos-de-barras-5}
+Há muito aí, mas muito é o que você já viu antes. Por exemplo, usamos
+\texttt{alpha} no \texttt{geom\_bar()} para dizer para ser levemente
+transparente para podermos ver melhor as barras de erro. Usamos a função
+\texttt{position\_dodge()} para especificar exatamente quanto dodge
+queríamos. Dessa forma, podemos alinhar as barras de erro e as barras.
+Se apenas usarmos \texttt{position\ =\ "dodge"} temos menos
+flexibilidade e controle.
+
+Muito mais pode ser feito para limpar isso, que mostraremos em seções
+posteriores.
+\end{frame}
+
+\begin{frame}[fragile]{Gráficos de Linha}
+\protect\phantomsection\label{gruxe1ficos-de-linha}
+Gráficos de linha são particularmente bons para mostrar tendências e
+relações. Abaixo usamos para destacar a relação entre alienação,
+participação e associação.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(dados\_resumo, }\FunctionTok{aes}\NormalTok{(}
+  \AttributeTok{x =}\NormalTok{ alien2, }\AttributeTok{y =}\NormalTok{ participacao,}
+  \AttributeTok{group =}\NormalTok{ associacao}
+\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_line}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{color =}\NormalTok{ associacao))}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}{Gráficos de Linha}
+\protect\phantomsection\label{gruxe1ficos-de-linha-1}
+\pandocbounded{\includegraphics[keepaspectratio]{09_AdvancedPlotting_files/figure-beamer/c8-1.pdf}}
+\end{frame}
+
+\begin{frame}[fragile]{Gráficos de Linha}
+\protect\phantomsection\label{gruxe1ficos-de-linha-2}
+Bom começo, mas vamos adicionar algumas características.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{pos }\OtherTok{\textless{}{-}} \FunctionTok{position\_dodge}\NormalTok{(}\AttributeTok{width =}\NormalTok{ .}\DecValTok{1}\NormalTok{)}
+\FunctionTok{ggplot}\NormalTok{(dados\_resumo, }\FunctionTok{aes}\NormalTok{(}
+  \AttributeTok{x =}\NormalTok{ alien2, }\AttributeTok{y =}\NormalTok{ participacao,}
+  \AttributeTok{group =}\NormalTok{ associacao,}
+  \AttributeTok{color =}\NormalTok{ associacao}
+\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_line}\NormalTok{(}\AttributeTok{position =}\NormalTok{ pos) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{(}\AttributeTok{position =}\NormalTok{ pos) }\SpecialCharTok{+}
+  \FunctionTok{geom\_errorbar}\NormalTok{(}
+    \FunctionTok{aes}\NormalTok{(}
+      \AttributeTok{ymin =}\NormalTok{ participacao }\SpecialCharTok{{-}}\NormalTok{ s\_ep,}
+      \AttributeTok{ymax =}\NormalTok{ participacao }\SpecialCharTok{+}\NormalTok{ s\_ep}
+\NormalTok{    ),}
+    \AttributeTok{width =}\NormalTok{ .}\DecValTok{1}\NormalTok{,}
+    \AttributeTok{position =}\NormalTok{ pos}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}{Gráficos de Linha}
+\protect\phantomsection\label{gruxe1ficos-de-linha-3}
+\pandocbounded{\includegraphics[keepaspectratio]{09_AdvancedPlotting_files/figure-beamer/c9-1.pdf}}
+
+Isso parece um pouco melhor. Daqui, vamos para esquemas de cores para
+deixar os gráficos um pouco melhores.
+\end{frame}
+
+\section{Esquemas de Cores}\label{esquemas-de-cores}
+
+\begin{frame}[fragile]{Esquemas de Cores}
+\protect\phantomsection\label{esquemas-de-cores-1}
+Começaremos usando o gráfico de dispersão que fizemos acima, mas
+mudaremos as cores um pouco usando \texttt{scale\_color\_manual()}.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(df, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ alienacao, }\AttributeTok{y =}\NormalTok{ participacao, }\AttributeTok{group =}\NormalTok{ associacao)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_jitter}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{color =}\NormalTok{ associacao), }\AttributeTok{alpha =}\NormalTok{ .}\DecValTok{5}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_smooth}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{color =}\NormalTok{ associacao),}
+    \AttributeTok{method =} \StringTok{"lm"}\NormalTok{, }\AttributeTok{se =} \ConstantTok{FALSE}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{scale\_color\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}
+    \StringTok{"dodgerblue4"}\NormalTok{,}
+    \StringTok{"chartreuse4"}
+\NormalTok{  ))}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}[fragile]{Esquemas de Cores}
+\protect\phantomsection\label{esquemas-de-cores-2}
+Começaremos usando o gráfico de dispersão que fizemos acima, mas
+mudaremos as cores um pouco usando \texttt{scale\_color\_manual()}.
+\pandocbounded{\includegraphics[keepaspectratio]{09_AdvancedPlotting_files/figure-beamer/cs2-1.pdf}}
+\end{frame}
+
+\begin{frame}{Esquemas de Cores}
+\protect\phantomsection\label{esquemas-de-cores-3}
+\begin{quote}
+Não se perca muito na seleção de cores, mas pode adicionar um toque
+legal a qualquer gráfico. As nuances do design de gráficos podem ser
+revigorantes, mas também consomem tempo, então seja inteligente sobre
+quanto tempo gasta usando isso.
+\end{quote}
+
+A seguir, vamos ajustar o gráfico de barras. Também adicionaremos
+algumas cores aqui, mas vamos diferenciar entre ``color'' e ``fill''.
+
+\begin{enumerate}
+\tightlist
+\item
+  Fill preenche o objeto com cor. Isso é útil para coisas que são mais
+  do que simplesmente uma linha ou um ponto.
+\item
+  Color colore o objeto. Isso delineia os itens que também podem ser
+  preenchidos e colore linhas e pontos.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[fragile]{Esquemas de Cores}
+\protect\phantomsection\label{esquemas-de-cores-4}
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{p }\OtherTok{\textless{}{-}} \FunctionTok{position\_dodge}\NormalTok{(}\AttributeTok{width =}\NormalTok{ .}\DecValTok{9}\NormalTok{)}
+\FunctionTok{ggplot}\NormalTok{(dados\_resumo, }\FunctionTok{aes}\NormalTok{(}
+  \AttributeTok{x =}\NormalTok{ alien2, }\AttributeTok{y =}\NormalTok{ participacao,}
+  \AttributeTok{group =}\NormalTok{ associacao}
+\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_bar}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{fill =}\NormalTok{ associacao, }\AttributeTok{color =}\NormalTok{ associacao),}
+    \AttributeTok{stat =} \StringTok{"identity"}\NormalTok{,}
+    \AttributeTok{position =}\NormalTok{ p,}
+    \AttributeTok{alpha =}\NormalTok{ .}\DecValTok{8}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{geom\_errorbar}\NormalTok{(}
+    \FunctionTok{aes}\NormalTok{(}
+      \AttributeTok{ymin =}\NormalTok{ participacao }\SpecialCharTok{{-}}\NormalTok{ s\_ep,}
+      \AttributeTok{ymax =}\NormalTok{ participacao }\SpecialCharTok{+}\NormalTok{ s\_ep,}
+      \AttributeTok{color =}\NormalTok{ associacao}
+\NormalTok{    ),}
+    \AttributeTok{position =}\NormalTok{ p,}
+    \AttributeTok{width =}\NormalTok{ .}\DecValTok{3}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{scale\_color\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}
+    \StringTok{"dodgerblue4"}\NormalTok{,}
+    \StringTok{"chartreuse4"}
+\NormalTok{  )) }\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"aliceblue"}\NormalTok{, }\StringTok{"beige"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}{Esquemas de Cores}
+\protect\phantomsection\label{esquemas-de-cores-5}
+\pandocbounded{\includegraphics[keepaspectratio]{09_AdvancedPlotting_files/figure-beamer/cs1-1.pdf}}
+\end{frame}
+
+\begin{frame}[fragile]{Esquemas de Cores}
+\protect\phantomsection\label{esquemas-de-cores-6}
+Apenas para você saber:
+
+\begin{itemize}
+\tightlist
+\item
+  aliceblue é um azul claro
+\item
+  beige é um verde claro
+\item
+  dodgerblue4 é um azul escuro
+\item
+  chartreuse4 é um verde escuro
+\end{itemize}
+
+Então as cores de \texttt{fill} são claras e as cores de \texttt{color}
+são escuras neste exemplo. Você, claro, pode fazer o que quiser em
+termos de cores. Sou fã deste estilo, então vamos mantê-lo por ora.
+
+Essas mesmas funções podem ser usadas nos outros gráficos também.
+Sinta-se livre para experimentar. Quanto ao livro, vamos passar para a
+próxima seção: Temas.
+\end{frame}
+
+\section{Temas}\label{temas}
+
+\begin{frame}[fragile]{Temas}
+\protect\phantomsection\label{temas-1}
+Usando o gráfico que acabamos de fazer--o gráfico de barras--vamos
+mostrar como as opções de tema funcionam. Existem vários temas embutidos
+que mudam muitos aspectos do gráfico (ex: \texttt{theme\_bw()},
+\texttt{theme\_classic()}, \texttt{theme\_minimal()}). Há muito mais se
+você baixar o pacote \texttt{ggthemes}. De forma bastante simples, você
+pode criar gráficos similares aos de jornais e revistas.
+\end{frame}
+
+\begin{frame}[fragile]{Temas}
+\protect\phantomsection\label{temas-2}
+Primeiro, vamos salvar o gráfico para simplesmente mostrar as diferentes
+opções de tema.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{p }\OtherTok{\textless{}{-}} \FunctionTok{position\_dodge}\NormalTok{(}\AttributeTok{width =}\NormalTok{ .}\DecValTok{9}\NormalTok{)}
+\NormalTok{p1 }\OtherTok{\textless{}{-}} \FunctionTok{ggplot}\NormalTok{(dados\_resumo, }\FunctionTok{aes}\NormalTok{(}
+  \AttributeTok{x =}\NormalTok{ alien2, }\AttributeTok{y =}\NormalTok{ participacao,}
+  \AttributeTok{group =}\NormalTok{ associacao}
+\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_bar}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{fill =}\NormalTok{ associacao, }\AttributeTok{color =}\NormalTok{ associacao),}
+    \AttributeTok{stat =} \StringTok{"identity"}\NormalTok{,}
+    \AttributeTok{position =}\NormalTok{ p,}
+    \AttributeTok{alpha =}\NormalTok{ .}\DecValTok{8}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{geom\_errorbar}\NormalTok{(}
+    \FunctionTok{aes}\NormalTok{(}
+      \AttributeTok{ymin =}\NormalTok{ participacao }\SpecialCharTok{{-}}\NormalTok{ s\_ep, }\AttributeTok{ymax =}\NormalTok{ participacao }\SpecialCharTok{+}\NormalTok{ s\_ep,}
+      \AttributeTok{color =}\NormalTok{ associacao}
+\NormalTok{    ),}
+    \AttributeTok{position =}\NormalTok{ p,}
+    \AttributeTok{width =}\NormalTok{ .}\DecValTok{3}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{scale\_color\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}
+    \StringTok{"dodgerblue4"}\NormalTok{,}
+    \StringTok{"chartreuse4"}
+\NormalTok{  )) }\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"aliceblue"}\NormalTok{, }\StringTok{"beige"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}[fragile]{Tema Preto e Branco}
+\protect\phantomsection\label{tema-preto-e-branco}
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{p1 }\SpecialCharTok{+}
+  \FunctionTok{theme\_bw}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{09_AdvancedPlotting_files/figure-beamer/unnamed-chunk-6-1.pdf}}
+\end{frame}
+
+\begin{frame}[fragile]{Tema Clássico}
+\protect\phantomsection\label{tema-cluxe1ssico}
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{p1 }\SpecialCharTok{+}
+  \FunctionTok{theme\_classic}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{09_AdvancedPlotting_files/figure-beamer/unnamed-chunk-7-1.pdf}}
+\end{frame}
+
+\begin{frame}[fragile]{Tema Minimalista}
+\protect\phantomsection\label{tema-minimalista}
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{p1 }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{09_AdvancedPlotting_files/figure-beamer/unnamed-chunk-8-1.pdf}}
+\end{frame}
+
+\begin{frame}[fragile]{Tema Economist (de \texttt{ggthemes})}
+\protect\phantomsection\label{tema-economist-de-ggthemes}
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(ggthemes)}
+\NormalTok{p1 }\SpecialCharTok{+}
+  \FunctionTok{theme\_economist}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{09_AdvancedPlotting_files/figure-beamer/unnamed-chunk-9-1.pdf}}
+\end{frame}
+
+\begin{frame}[fragile]{Tema FiveThirtyEight (de \texttt{ggthemes})}
+\protect\phantomsection\label{tema-fivethirtyeight-de-ggthemes}
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{p1 }\SpecialCharTok{+}
+  \FunctionTok{theme\_fivethirtyeight}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{09_AdvancedPlotting_files/figure-beamer/unnamed-chunk-10-1.pdf}}
+\end{frame}
+
+\begin{frame}[fragile]{Tema Tufte (de \texttt{ggthemes})}
+\protect\phantomsection\label{tema-tufte-de-ggthemes}
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{p1 }\SpecialCharTok{+}
+  \FunctionTok{theme\_tufte}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{09_AdvancedPlotting_files/figure-beamer/unnamed-chunk-11-1.pdf}}
+\end{frame}
+
+\begin{frame}[fragile]{Seu Próprio Tema}
+\protect\phantomsection\label{seu-pruxf3prio-tema}
+Há muito mais, mas você entendeu a ideia. Além dos temas embutidos, você
+pode usar a função \texttt{theme()} e fazer seus próprios ajustes. Há
+\emph{muitas} opções, então vamos apenas introduzir a ideia.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{p1 }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}
+    \AttributeTok{legend.position =} \StringTok{"bottom"}\NormalTok{,}
+    \AttributeTok{legend.background =} \FunctionTok{element\_rect}\NormalTok{(}\AttributeTok{color =} \StringTok{"lightgrey"}\NormalTok{),}
+    \AttributeTok{panel.background =} \FunctionTok{element\_rect}\NormalTok{(}
+      \AttributeTok{fill =} \StringTok{"grey99"}\NormalTok{,}
+      \AttributeTok{color =} \StringTok{"grey70"}
+\NormalTok{    ),}
+    \AttributeTok{text =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{family =} \StringTok{"Times"}\NormalTok{)}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}{Seu Próprio Tema}
+\protect\phantomsection\label{seu-pruxf3prio-tema-1}
+\pandocbounded{\includegraphics[keepaspectratio]{09_AdvancedPlotting_files/figure-beamer/t1-1.pdf}}
+
+Há muito mais opções, mas essencialmente se há algo que você quer mudar,
+provavelmente pode.
+\end{frame}
+
+\section{Rótulos e Títulos}\label{ruxf3tulos-e-tuxedtulos}
+
+\begin{frame}[fragile]{Rótulos e Títulos}
+\protect\phantomsection\label{ruxf3tulos-e-tuxedtulos-1}
+Usando nosso último gráfico, também vamos querer adicionar bons rótulos
+e/ou títulos.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{p1 }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}
+    \AttributeTok{legend.position =} \StringTok{"bottom"}\NormalTok{,}
+    \AttributeTok{legend.background =} \FunctionTok{element\_rect}\NormalTok{(}\AttributeTok{color =} \StringTok{"lightgrey"}\NormalTok{),}
+    \AttributeTok{panel.background =} \FunctionTok{element\_rect}\NormalTok{(}
+      \AttributeTok{fill =} \StringTok{"grey99"}\NormalTok{,}
+      \AttributeTok{color =} \StringTok{"grey70"}
+\NormalTok{    ),}
+    \AttributeTok{text =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{family =} \StringTok{"Times"}\NormalTok{)}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{y =} \StringTok{"Participação Cívica (índice)"}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"Alienação Social (Alta = Alta Alienação)"}\NormalTok{,}
+    \AttributeTok{title =} \StringTok{"Comparação da Participação Cívica"}\NormalTok{,}
+    \AttributeTok{subtitle =} \StringTok{"por Alienação e Associação Comunitária"}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}{Rótulos e Títulos}
+\protect\phantomsection\label{ruxf3tulos-e-tuxedtulos-2}
+\pandocbounded{\includegraphics[keepaspectratio]{09_AdvancedPlotting_files/figure-beamer/l1-1.pdf}}
+\end{frame}
+
+\section{Facetamento}\label{facetamento}
+
+\begin{frame}[fragile]{Facetamento}
+\protect\phantomsection\label{facetamento-1}
+Facetamento é muito útil quando tentamos comparar mais de três variáveis
+por vez ou você não pode usar cor ou sombreamento. É frequentemente útil
+e bonito. Facetamento divide os dados baseado em alguma variável de
+agrupamento (ex: associacao) para destacar diferenças na relação.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{p1 }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}
+    \AttributeTok{legend.position =} \StringTok{"bottom"}\NormalTok{,}
+    \AttributeTok{legend.background =} \FunctionTok{element\_rect}\NormalTok{(}\AttributeTok{color =} \StringTok{"lightgrey"}\NormalTok{),}
+    \AttributeTok{panel.background =} \FunctionTok{element\_rect}\NormalTok{(}
+      \AttributeTok{fill =} \StringTok{"grey99"}\NormalTok{,}
+      \AttributeTok{color =} \StringTok{"grey70"}
+\NormalTok{    ),}
+    \AttributeTok{text =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{family =} \StringTok{"Times"}\NormalTok{)}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{y =} \StringTok{"Participação Cívica (índice)"}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"Alienação Social (Alta = Alta Alienação)"}\NormalTok{,}
+    \AttributeTok{title =} \StringTok{"Comparação da Participação Cívica"}\NormalTok{,}
+    \AttributeTok{subtitle =} \StringTok{"por Alienação e Associação Comunitária"}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{facet\_grid}\NormalTok{(}\SpecialCharTok{\textasciitilde{}}\NormalTok{associacao)}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}{Facetamento}
+\protect\phantomsection\label{facetamento-2}
+\pandocbounded{\includegraphics[keepaspectratio]{09_AdvancedPlotting_files/figure-beamer/f1-1.pdf}}
+
+Você pode facetar por mais de uma variável e criará painéis separados
+para cada combinação das variáveis de facetamento.
+\end{frame}
+
+\section{Conclusões}\label{conclusuxf5es}
+
+\begin{frame}[fragile]{Conclusões}
+\protect\phantomsection\label{conclusuxf5es-1}
+Esta foi uma demonstração rápida, mas mais profunda, de plotagem com
+\texttt{ggplot2}. Há muito mais que você pode fazer.
+
+No entanto, no final, explorar e comunicar os dados através de gráficos
+é simplesmente algo que você precisa praticar. Com o tempo, você pode
+\emph{a priori} visualizar os tipos de gráficos que destacarão coisas
+nos seus dados, as maneiras que pode ajustá-los, e como precisa
+manipular seus dados para deixá-los prontos para plotagem.
+
+Seja paciente e se divirta tentando coisas. Na minha experiência, quase
+sempre que penso, ``O R pode fazer isso?'', ele pode, então tente fazer
+coisas legais e provavelmente descobrirá que pode.
+\end{frame}
+
+\end{document}

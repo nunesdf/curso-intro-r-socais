@@ -1,0 +1,36 @@
+# Sobre o Autor {.unnumbered}
+
+## Daniel Nunes
+
+Daniel Nunes é pesquisador e professor vinculado à **Universidade de Brasília (UnB)**. Sua pesquisa concentra-se em métodos quantitativos aplicados às ciências sociais, com interesse particular em desigualdade social, estratificação e análise de dados sociológicos.
+
+### Formação
+
+- Doutorado em Sociologia
+- Mestrado em Ciências Sociais
+- Especialização em Métodos Quantitativos
+
+### Áreas de Interesse
+
+- Análise de dados em ciências sociais
+- Métodos quantitativos e estatísticos
+- Desigualdade e estratificação social
+- Reprodutibilidade em pesquisa
+
+### Contato
+
+📧 Email: [exemplo@unb.br](mailto:exemplo@unb.br)  
+🏛️ Instituição: Universidade de Brasília  
+📍 Brasília, DF - Brasil
+
+---
+
+## Créditos
+
+### Autor Original
+
+Este material é baseado nos slides originais desenvolvidos por **Tyson S. Barrett** da Utah State University, disponibilizados sob licença aberta.
+
+### Tradução e Adaptação
+
+A versão em português foi traduzida, adaptada e expandida para o contexto da sociologia brasileira, incluindo exemplos com dados sociais relevantes para a realidade do país.

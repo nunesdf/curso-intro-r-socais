@@ -1,0 +1,138 @@
+---
+title: "Prática"
+author: "Daniel Nunes"
+date: "Dezembro 2025"
+output: word_document
+---
+
+```{r jimmy, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+# Este é Nosso Documento de Prática
+
+## Seção 1
+O que você acha que cada um desses faz?
+
+```{r, message=FALSE, warning=FALSE, comment=":)"}
+## 1.
+library(tidyverse)
+
+## 2. Definindo o diretório de trabalho
+setwd("~/Documentos/Dados/")
+
+## 3. Lendo dados de pesquisa sociológica
+d <- data.frame(
+  Nome = paste0("Pessoa_", 1:100),
+  Sexo = sample(c(0, 1), 100, replace = TRUE),
+  Renda = round(runif(100, 1000, 10000)),
+  Alienacao1 = sample(0:27, 100, replace = TRUE),
+  Alienacao2 = sample(0:27, 100, replace = TRUE),
+  Partic1 = sample(0:100, 100, replace = TRUE),
+  Partic2 = sample(0:100, 100, replace = TRUE),
+  Escolaridade = sample(1:5, 100, replace = TRUE)
+) %>%
+  mutate(Sexo = factor(Sexo, labels = c("Masculino", "Feminino")))
+
+## 4.
+summary(d)
+
+## 5.
+d %>%
+  group_by(Sexo) %>%
+  summarize(
+    Alien = mean(Alienacao1, na.rm = TRUE),
+    AlienDP = sd(Alienacao1, na.rm = TRUE)
+  )
+
+## 6.
+d2 <- d %>%
+  select(Nome, Sexo, Renda, Alienacao1, Alienacao2, Partic1, Partic2) %>%
+  as.data.frame() %>%
+  reshape(
+    varying = list(c("Alienacao1", "Alienacao2"), c("Partic1", "Partic2")),
+    direction = "long",
+    v.names = c("Alienacao", "Partic"),
+    timevar = "Onda",
+    idvar = "Nome"
+  ) %>%
+  arrange(Nome, Onda)
+
+## 7.
+d2$Nome
+
+## 8.
+as.numeric(d2$Sexo) * 3
+
+## 9.
+## Você só quer aqueles que tiveram altos scores de Alienação em ambas as ondas.
+## Como você faria subset dos seus dados para analisar apenas esses indivíduos?
+
+d %>%
+  filter(Alienacao1 > 15 | Alienacao2 > 15)
+
+## 10.
+d <- d %>%
+  mutate(em_risco = ifelse(Alienacao1 > 15 & Renda < 2000, "em risco",
+    ifelse(Alienacao1 <= 15 | Renda >= 2000, "não em risco", NA)
+  ))
+
+furniture::table1(d, Partic1,
+  splitby = ~Sexo,
+  type = "condense",
+  output = "markdown"
+)
+
+d_filtrado <- d %>%
+  filter(Alienacao1 > 15)
+```
+
+A média de participação na onda I foi `r round(mean(d_filtrado$Partic1),1)`.
+
+
+## Seção 2
+
+Você também pode incorporar gráficos, por exemplo:
+
+```{r, eval=FALSE}
+###############
+## Funções ##
+###############
+
+## Quais são os elementos para escrever uma função nomeada?
+
+## O que o código a seguir faz?
+coisa <- list()
+for (i in 1:10) {
+  coisa[[i]] <- mean(dados[, i])
+}
+
+## E esta linha de código?
+coisa <- lapply(dados, mean)
+
+
+#############
+## ggplot2 ##
+#############
+
+## Vamos praticar com ggplot2 :)
+## Dê uma olhada no conjunto de dados de pesquisa sociológica (longo ou largo) e pense em como você
+## poderia apresentar os dados de forma informativa. Então responda estas perguntas:
+## 1. Que tipo de gráfico você quer fazer?
+## 2. Como os dados precisam estar para preparar para este gráfico
+##    (i.e., em qual formato precisam estar)?
+## 3. Qual código R você usaria para fazê-lo?
+
+## Como você esperaria que este gráfico parecesse?
+ggplot(dados_resumo, aes(
+  x = onda, y = media,
+  group = sexo,
+  fill = sexo,
+  color = sexo
+)) +
+  geom_bar(stat = "identity") +
+  geom_errorbar(aes(ymin = media - ep, ymax = media + ep))
+```
+
+Note que o parâmetro `echo = FALSE` foi adicionado ao chunk de código para evitar a impressão do código R que gerou o gráfico.

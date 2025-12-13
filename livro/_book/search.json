@@ -1,0 +1,1540 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Introdução ao R para Ciências Sociais",
+    "section": "",
+    "text": "Bem-vindo\nEste livro é um guia prático para aprender a linguagem de programação R voltado especificamente para cientistas sociais, com ênfase em aplicações para a sociologia.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introdução ao R para Ciências Sociais</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#por-que-este-livro",
+    "href": "index.html#por-que-este-livro",
+    "title": "Introdução ao R para Ciências Sociais",
+    "section": "0.1 Por que este livro?",
+    "text": "0.1 Por que este livro?\nO R se tornou uma ferramenta essencial na pesquisa em ciências sociais. Este livro foi desenvolvido para:\n\nIniciantes absolutos em programação\nSociólogos que desejam analisar dados quantitativos\nPesquisadores que buscam reprodutibilidade em suas análises",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introdução ao R para Ciências Sociais</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#o-que-você-vai-aprender",
+    "href": "index.html#o-que-você-vai-aprender",
+    "title": "Introdução ao R para Ciências Sociais",
+    "section": "0.2 O que você vai aprender",
+    "text": "0.2 O que você vai aprender\n\n\n\n\n\n\nNotaConteúdo do Livro\n\n\n\n\nParte I: Fundamentos\n\nAprenda o básico do R, manipulação de dados com tidyverse e visualização introdutória.\n\nParte II: Análises Estatísticas\n\nDomine análises desde testes t até modelos multinível e equações estruturais.\n\nParte III: Tópicos Avançados\n\nCrie suas próprias funções, visualizações avançadas e análise de texto.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introdução ao R para Ciências Sociais</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#como-usar-este-livro",
+    "href": "index.html#como-usar-este-livro",
+    "title": "Introdução ao R para Ciências Sociais",
+    "section": "0.3 Como usar este livro",
+    "text": "0.3 Como usar este livro\nCada capítulo inclui:\n\n📎 Objetivos de aprendizagem claros\n💻 Código executável que você pode copiar\n📊 Exemplos com dados sociológicos brasileiros\n✏️ Exercícios práticos para fixação\n📝 Resumo dos pontos principais",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introdução ao R para Ciências Sociais</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#pré-requisitos",
+    "href": "index.html#pré-requisitos",
+    "title": "Introdução ao R para Ciências Sociais",
+    "section": "0.4 Pré-requisitos",
+    "text": "0.4 Pré-requisitos\nVocê precisará ter instalado:\n\nR (versão 4.0 ou superior) - Download\nRStudio (versão recente) - Download\n\nNão é necessário conhecimento prévio de programação!",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introdução ao R para Ciências Sociais</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#licença",
+    "href": "index.html#licença",
+    "title": "Introdução ao R para Ciências Sociais",
+    "section": "0.5 Licença",
+    "text": "0.5 Licença\nEste material é disponibilizado sob licença Creative Commons BY-NC-SA 4.0.\n\nUniversidade de Brasília\nDezembro de 2025",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introdução ao R para Ciências Sociais</span>"
+    ]
+  },
+  {
+    "objectID": "prefacio.html",
+    "href": "prefacio.html",
+    "title": "Prefácio",
+    "section": "",
+    "text": "Por que R para sociólogos?\nEste livro nasceu da necessidade de oferecer um material didático de R que falasse diretamente com estudantes e pesquisadores das ciências sociais brasileiras.\nDurante muitos anos, a análise quantitativa nas ciências sociais foi dominada por softwares proprietários como SPSS e Stata. Embora essas ferramentas continuem úteis, o R oferece vantagens significativas:",
+    "crumbs": [
+      "Prefácio"
+    ]
+  },
+  {
+    "objectID": "prefacio.html#por-que-r-para-sociólogos",
+    "href": "prefacio.html#por-que-r-para-sociólogos",
+    "title": "Prefácio",
+    "section": "",
+    "text": "Gratuito e de código aberto: Acessível a pesquisadores de qualquer instituição\nReprodutibilidade: Código documentado permite que outros repliquem suas análises\nComunidade ativa: Milhares de pacotes desenvolvidos para necessidades específicas\nFlexibilidade: De análises simples a métodos de ponta",
+    "crumbs": [
+      "Prefácio"
+    ]
+  },
+  {
+    "objectID": "prefacio.html#como-este-livro-está-organizado",
+    "href": "prefacio.html#como-este-livro-está-organizado",
+    "title": "Prefácio",
+    "section": "Como este livro está organizado",
+    "text": "Como este livro está organizado\nO livro está dividido em três partes:\nParte I: Fundamentos apresenta os conceitos básicos necessários para trabalhar com R, desde a instalação até a manipulação eficiente de dados com o tidyverse.\nParte II: Análises Estatísticas cobre os métodos mais utilizados em pesquisa sociológica, desde testes de hipóteses básicos até modelos multinível e equações estruturais.\nParte III: Tópicos Avançados explora habilidades que aumentarão sua produtividade: criação de funções, visualizações publicáveis e análise de texto.",
+    "crumbs": [
+      "Prefácio"
+    ]
+  },
+  {
+    "objectID": "prefacio.html#para-quem-é-este-livro",
+    "href": "prefacio.html#para-quem-é-este-livro",
+    "title": "Prefácio",
+    "section": "Para quem é este livro",
+    "text": "Para quem é este livro\nEste material foi desenvolvido pensando em:\n\nEstudantes de graduação e pós-graduação em ciências sociais\nPesquisadores que desejam migrar de outros softwares para R\nProfissionais que trabalham com dados sociais\n\nNão assumimos conhecimento prévio de programação. Cada conceito é introduzido gradualmente, com exemplos práticos.",
+    "crumbs": [
+      "Prefácio"
+    ]
+  },
+  {
+    "objectID": "prefacio.html#convenções-utilizadas",
+    "href": "prefacio.html#convenções-utilizadas",
+    "title": "Prefácio",
+    "section": "Convenções utilizadas",
+    "text": "Convenções utilizadas\nAo longo do livro, você encontrará os seguintes elementos:\n\n\n\n\n\n\nNotaNota\n\n\n\nInformações complementares ou esclarecimentos.\n\n\n\n\n\n\n\n\nDicaDica\n\n\n\nSugestões para melhorar sua prática.\n\n\n\n\n\n\n\n\nAvisoAtenção\n\n\n\nPontos que requerem cuidado especial.\n\n\n\n\n\n\n\n\nCuidadoErro Comum\n\n\n\nArmadilhas frequentes que iniciantes devem evitar.",
+    "crumbs": [
+      "Prefácio"
+    ]
+  },
+  {
+    "objectID": "prefacio.html#agradecimentos",
+    "href": "prefacio.html#agradecimentos",
+    "title": "Prefácio",
+    "section": "Agradecimentos",
+    "text": "Agradecimentos\nEste material é uma adaptação e expansão do trabalho original de Tyson S. Barrett (Utah State University), que gentilmente disponibilizou os slides em inglês sob licença aberta.\nAgradeço também aos alunos da Universidade de Brasília que, com suas perguntas e dúvidas, ajudaram a moldar este material para as necessidades específicas de estudantes brasileiros de ciências sociais.\n\nDaniel Nunes\nBrasília, Dezembro de 2025",
+    "crumbs": [
+      "Prefácio"
+    ]
+  },
+  {
+    "objectID": "sobre-autor.html",
+    "href": "sobre-autor.html",
+    "title": "Sobre o Autor",
+    "section": "",
+    "text": "Daniel Nunes\nDaniel Nunes é pesquisador e professor vinculado à Universidade de Brasília (UnB). Sua pesquisa concentra-se em métodos quantitativos aplicados às ciências sociais, com interesse particular em desigualdade social, estratificação e análise de dados sociológicos.",
+    "crumbs": [
+      "Sobre o Autor"
+    ]
+  },
+  {
+    "objectID": "sobre-autor.html#daniel-nunes",
+    "href": "sobre-autor.html#daniel-nunes",
+    "title": "Sobre o Autor",
+    "section": "",
+    "text": "Formação\n\nDoutorado em Sociologia\nMestrado em Ciências Sociais\nEspecialização em Métodos Quantitativos\n\n\n\nÁreas de Interesse\n\nAnálise de dados em ciências sociais\nMétodos quantitativos e estatísticos\nDesigualdade e estratificação social\nReprodutibilidade em pesquisa\n\n\n\nContato\n📧 Email: exemplo@unb.br\n🏛️ Instituição: Universidade de Brasília\n📍 Brasília, DF - Brasil",
+    "crumbs": [
+      "Sobre o Autor"
+    ]
+  },
+  {
+    "objectID": "sobre-autor.html#créditos",
+    "href": "sobre-autor.html#créditos",
+    "title": "Sobre o Autor",
+    "section": "Créditos",
+    "text": "Créditos\n\nAutor Original\nEste material é baseado nos slides originais desenvolvidos por Tyson S. Barrett da Utah State University, disponibilizados sob licença aberta.\n\n\nTradução e Adaptação\nA versão em português foi traduzida, adaptada e expandida para o contexto da sociologia brasileira, incluindo exemplos com dados sociais relevantes para a realidade do país.",
+    "crumbs": [
+      "Sobre o Autor"
+    ]
+  },
+  {
+    "objectID": "introducao.html",
+    "href": "introducao.html",
+    "title": "Introdução",
+    "section": "",
+    "text": "O que é R?\nR é uma linguagem de programação e ambiente computacional desenvolvido especificamente para análise estatística e visualização de dados. Criado por Ross Ihaka e Robert Gentleman na Universidade de Auckland nos anos 1990, o R tornou-se uma das ferramentas mais populares para análise de dados no mundo acadêmico e profissional.",
+    "crumbs": [
+      "Introdução"
+    ]
+  },
+  {
+    "objectID": "introducao.html#o-que-é-r",
+    "href": "introducao.html#o-que-é-r",
+    "title": "Introdução",
+    "section": "",
+    "text": "Características principais\n\nGratuito e código aberto: Qualquer pessoa pode usar, modificar e distribuir\nMultiplataforma: Funciona em Windows, Mac e Linux\nExtensível: Mais de 19.000 pacotes disponíveis no CRAN\nComunidade ativa: Milhões de usuários contribuindo globalmente",
+    "crumbs": [
+      "Introdução"
+    ]
+  },
+  {
+    "objectID": "introducao.html#por-que-aprender-r",
+    "href": "introducao.html#por-que-aprender-r",
+    "title": "Introdução",
+    "section": "Por que aprender R?",
+    "text": "Por que aprender R?\n\nPara pesquisadores em ciências sociais\nO R oferece vantagens específicas para sociólogos e cientistas sociais:\n\nReprodutibilidade: Seus scripts documentam exatamente o que foi feito, permitindo que outros (e você mesmo no futuro) repliquem a análise.\nTransparência metodológica: Ao compartilhar seu código, você expõe suas decisões analíticas para escrutínio dos pares.\nFlexibilidade: Desde tabelas descritivas simples até modelagem de equações estruturais complexas.\nVisualização: O pacote ggplot2 permite criar gráficos de qualidade para publicação.\nAnálise de texto: Pacotes como tidytext e quanteda permitem análise textual de documentos, entrevistas e redes sociais.\n\n\n\nComparação com outras ferramentas\n\n\n\nCaracterística\nR\nSPSS\nStata\n\n\n\n\nCusto\nGratuito\nPago\nPago\n\n\nCódigo aberto\n✓\n✗\n✗\n\n\nExtensibilidade\nAlta\nBaixa\nMédia\n\n\nCurva de aprendizado\nModerada\nBaixa\nModerada\n\n\nGráficos\nExcelente\nBásico\nBom\n\n\nMétodos avançados\nExcelente\nLimitado\nBom",
+    "crumbs": [
+      "Introdução"
+    ]
+  },
+  {
+    "objectID": "introducao.html#rstudio-seu-ambiente-de-trabalho",
+    "href": "introducao.html#rstudio-seu-ambiente-de-trabalho",
+    "title": "Introdução",
+    "section": "RStudio: Seu ambiente de trabalho",
+    "text": "RStudio: Seu ambiente de trabalho\nEmbora o R possa ser usado diretamente, recomendamos fortemente o uso do RStudio, um ambiente de desenvolvimento integrado (IDE) que torna o trabalho com R muito mais produtivo.\n\nPainéis do RStudio\nAo abrir o RStudio, você verá quatro painéis principais:\n\nEditor de Scripts (superior esquerdo): Onde você escreve e salva seu código\nConsole (inferior esquerdo): Onde o R executa comandos e mostra resultados\nAmbiente/Histórico (superior direito): Mostra objetos criados e comandos anteriores\nArquivos/Gráficos/Ajuda (inferior direito): Navegação, visualizações e documentação",
+    "crumbs": [
+      "Introdução"
+    ]
+  },
+  {
+    "objectID": "introducao.html#instalação",
+    "href": "introducao.html#instalação",
+    "title": "Introdução",
+    "section": "Instalação",
+    "text": "Instalação\n\nPasso 1: Instalar o R\n\nAcesse https://cran.r-project.org/\nClique no link correspondente ao seu sistema operacional\nBaixe e instale a versão mais recente\n\n\n\nPasso 2: Instalar o RStudio\n\nAcesse https://posit.co/download/rstudio-desktop/\nBaixe a versão gratuita (RStudio Desktop)\nInstale seguindo as instruções\n\n\n\n\n\n\n\nDicaDica\n\n\n\nSempre instale o R primeiro, depois o RStudio. O RStudio precisa encontrar uma instalação do R para funcionar.",
+    "crumbs": [
+      "Introdução"
+    ]
+  },
+  {
+    "objectID": "introducao.html#primeiros-passos",
+    "href": "introducao.html#primeiros-passos",
+    "title": "Introdução",
+    "section": "Primeiros passos",
+    "text": "Primeiros passos\nApós instalar, abra o RStudio e experimente digitar no Console:\n\n# Seu primeiro comando em R!\nprint(\"Olá, Sociologia!\")\n\n#&gt; [1] \"Olá, Sociologia!\"\n\n\nParabéns! Você acabou de executar seu primeiro código em R.\n\n# Operações matemáticas básicas\n2 + 2\n\n#&gt; [1] 4\n\n10 / 3\n\n#&gt; [1] 3.333333\n\n5^2\n\n#&gt; [1] 25",
+    "crumbs": [
+      "Introdução"
+    ]
+  },
+  {
+    "objectID": "introducao.html#estrutura-deste-livro",
+    "href": "introducao.html#estrutura-deste-livro",
+    "title": "Introdução",
+    "section": "Estrutura deste livro",
+    "text": "Estrutura deste livro\n\nParte I: Fundamentos (Capítulos 1-3)\nVocê aprenderá:\n\nComo o R organiza dados em objetos\nComo importar seus próprios dados\nComo manipular dados com o tidyverse\nComo explorar e descrever seus dados\n\n\n\nParte II: Análises Estatísticas (Capítulos 4-7)\nVocê aprenderá:\n\nTestes de hipóteses (t, ANOVA)\nRegressão linear e logística\nModelos lineares generalizados\nModelos multinível\nMediação e equações estruturais\n\n\n\nParte III: Tópicos Avançados (Capítulos 8-10)\nVocê aprenderá:\n\nCriar suas próprias funções\nVisualizações avançadas com ggplot2\nAnálise de texto (text mining)",
+    "crumbs": [
+      "Introdução"
+    ]
+  },
+  {
+    "objectID": "introducao.html#convenções-de-código",
+    "href": "introducao.html#convenções-de-código",
+    "title": "Introdução",
+    "section": "Convenções de código",
+    "text": "Convenções de código\nAo longo do livro, o código R aparece em blocos formatados:\n\n# Isso é um comentário - o R ignora tudo após #\nx &lt;- 5        # Atribuição de valor\nmean(x)       # Chamada de função\n\nO símbolo &lt;- é o operador de atribuição em R (lê-se “recebe”). Você também pode usar =, mas &lt;- é a convenção preferida.",
+    "crumbs": [
+      "Introdução"
+    ]
+  },
+  {
+    "objectID": "introducao.html#obtendo-ajuda",
+    "href": "introducao.html#obtendo-ajuda",
+    "title": "Introdução",
+    "section": "Obtendo ajuda",
+    "text": "Obtendo ajuda\nQuando tiver dúvidas sobre uma função, use:\n\n?mean          # Abre a documentação da função mean\nhelp(mean)     # Equivalente\n\nPara buscas mais amplas:\n\n??regression   # Busca por \"regression\" em toda a documentação\n\n\n\n\n\n\n\nNotaRecursos online\n\n\n\n\nStack Overflow - Perguntas e respostas\nR-bloggers - Tutoriais e dicas\nTidyverse - Documentação oficial\nR for Data Science - Livro online gratuito\n\n\n\n\nAgora que você tem uma visão geral, vamos começar! No próximo capítulo, aprenderemos sobre os tipos de dados e objetos fundamentais do R.",
+    "crumbs": [
+      "Introdução"
+    ]
+  },
+  {
+    "objectID": "01-basico.html",
+    "href": "01-basico.html",
+    "title": "2  O Básico",
+    "section": "",
+    "text": "2.1 Objetos em R: A Metáfora da Mesa\nPara entender como o R funciona, imagine objetos do mundo real. Uma mesa, por exemplo, é ótima para comer, escrever e razoável para sentar. Mas é péssima para te levar de São Paulo a Salvador.\nDa mesma forma, objetos em R são úteis para algumas coisas e não para outras. Objetos são como interagimos com os dados, os analisamos e geramos saídas.\nVamos discutir os objetos mais importantes para trabalhar com dados:",
+    "crumbs": [
+      "Parte I: Fundamentos",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>O Básico</span>"
+    ]
+  },
+  {
+    "objectID": "01-basico.html#objetos-em-r-a-metáfora-da-mesa",
+    "href": "01-basico.html#objetos-em-r-a-metáfora-da-mesa",
+    "title": "2  O Básico",
+    "section": "",
+    "text": "Vetores: Sequências de valores do mesmo tipo\nFatores: Variáveis categóricas\nData Frames: Tabelas de dados (como planilhas)\nListas: Coleções de objetos diversos",
+    "crumbs": [
+      "Parte I: Fundamentos",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>O Básico</span>"
+    ]
+  },
+  {
+    "objectID": "01-basico.html#vetores",
+    "href": "01-basico.html#vetores",
+    "title": "2  O Básico",
+    "section": "2.2 Vetores",
+    "text": "2.2 Vetores\nUm vetor é a estrutura mais básica do R. É uma sequência de elementos do mesmo tipo.\n\n2.2.1 Criando vetores\nUse a função c() (de “concatenar”) para criar vetores:\n\n# Vetor numérico\nidades &lt;- c(25, 32, 45, 28, 51)\nidades\n\n#&gt; [1] 25 32 45 28 51\n\n# Vetor de caracteres\nnomes &lt;- c(\"Maria\", \"João\", \"Ana\", \"Pedro\")\nnomes\n\n#&gt; [1] \"Maria\" \"João\"  \"Ana\"   \"Pedro\"\n\n# Vetor lógico\nempregado &lt;- c(TRUE, FALSE, TRUE, TRUE)\nempregado\n\n#&gt; [1]  TRUE FALSE  TRUE  TRUE\n\n\n\n\n2.2.2 Operações com vetores\nO R realiza operações elemento por elemento:\n\n# Matemática vetorizada\nidades + 10        # Adiciona 10 a cada idade\n\n#&gt; [1] 35 42 55 38 61\n\nidades * 2         # Multiplica cada idade por 2\n\n#&gt; [1]  50  64  90  56 102\n\n# Estatísticas básicas\nmean(idades)       # Média\n\n#&gt; [1] 36.2\n\nsd(idades)         # Desvio padrão\n\n#&gt; [1] 11.25611\n\nsum(idades)        # Soma\n\n#&gt; [1] 181\n\nlength(idades)     # Número de elementos\n\n#&gt; [1] 5\n\n\n\n\n2.2.3 Acessando elementos\nUse colchetes [] para acessar elementos específicos:\n\nidades[1]          # Primeiro elemento\n\n#&gt; [1] 25\n\nidades[2:4]        # Elementos 2 a 4\n\n#&gt; [1] 32 45 28\n\nidades[c(1, 3, 5)] # Elementos 1, 3 e 5\n\n#&gt; [1] 25 45 51\n\nidades[-2]         # Todos exceto o segundo\n\n#&gt; [1] 25 45 28 51",
+    "crumbs": [
+      "Parte I: Fundamentos",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>O Básico</span>"
+    ]
+  },
+  {
+    "objectID": "01-basico.html#fatores",
+    "href": "01-basico.html#fatores",
+    "title": "2  O Básico",
+    "section": "2.3 Fatores",
+    "text": "2.3 Fatores\nFatores são usados para representar variáveis categóricas. Eles são essenciais para análises estatísticas em R.\n\n# Criando um fator a partir de números\nclasse &lt;- c(1, 3, 2, 1, 1, 2, 1, 3, 4, 2)\nclasse &lt;- factor(classe,\n  labels = c(\"baixa\", \"media_baixa\", \"media_alta\", \"alta\")\n)\nclasse\n\n#&gt;  [1] baixa       media_alta  media_baixa baixa       baixa       media_baixa\n#&gt;  [7] baixa       media_alta  alta        media_baixa\n#&gt; Levels: baixa media_baixa media_alta alta\n\n\n\n\n\n\n\n\nDicaPor que usar fatores?\n\n\n\nFatores permitem que o R:\n\nReconheça a variável como categórica em análises\nOrdene corretamente em gráficos e tabelas\nUse automaticamente dummies em regressões\n\n\n\n\n2.3.1 Fatores ordenados\nPara variáveis ordinais (com ordem significativa):\n\nescolaridade &lt;- factor(\n  c(\"fundamental\", \"medio\", \"superior\", \"medio\", \"fundamental\"),\n  levels = c(\"fundamental\", \"medio\", \"superior\"),\n  ordered = TRUE\n)\nescolaridade\n\n#&gt; [1] fundamental medio       superior    medio       fundamental\n#&gt; Levels: fundamental &lt; medio &lt; superior\n\n# Agora podemos comparar\nescolaridade[1] &lt; escolaridade[3]\n\n#&gt; [1] TRUE",
+    "crumbs": [
+      "Parte I: Fundamentos",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>O Básico</span>"
+    ]
+  },
+  {
+    "objectID": "01-basico.html#data-frames",
+    "href": "01-basico.html#data-frames",
+    "title": "2  O Básico",
+    "section": "2.4 Data Frames",
+    "text": "2.4 Data Frames\nData frames são tabelas de dados, a estrutura mais utilizada para análise. Cada coluna é uma variável e cada linha é uma observação.\n\n2.4.1 Criando data frames\n\n# Criando dados simulados de uma pesquisa sociológica\ndf &lt;- data.frame(\n  id = 1:5,\n  idade = c(25, 32, 45, 28, 51),\n  sexo = c(\"F\", \"M\", \"F\", \"M\", \"F\"),\n  renda = c(2500, 4800, 3200, 5500, 2800),\n  escolaridade = c(12, 16, 14, 18, 11)\n)\ndf\n\n#&gt;   id idade sexo renda escolaridade\n#&gt; 1  1    25    F  2500           12\n#&gt; 2  2    32    M  4800           16\n#&gt; 3  3    45    F  3200           14\n#&gt; 4  4    28    M  5500           18\n#&gt; 5  5    51    F  2800           11\n\n\n\n\n2.4.2 Explorando data frames\n\n# Estrutura do data frame\nstr(df)\n\n#&gt; 'data.frame':    5 obs. of  5 variables:\n#&gt;  $ id          : int  1 2 3 4 5\n#&gt;  $ idade       : num  25 32 45 28 51\n#&gt;  $ sexo        : chr  \"F\" \"M\" \"F\" \"M\" ...\n#&gt;  $ renda       : num  2500 4800 3200 5500 2800\n#&gt;  $ escolaridade: num  12 16 14 18 11\n\n# Primeiras linhas\nhead(df)\n\n#&gt;   id idade sexo renda escolaridade\n#&gt; 1  1    25    F  2500           12\n#&gt; 2  2    32    M  4800           16\n#&gt; 3  3    45    F  3200           14\n#&gt; 4  4    28    M  5500           18\n#&gt; 5  5    51    F  2800           11\n\n# Resumo estatístico\nsummary(df)\n\n#&gt;        id        idade          sexo               renda       escolaridade \n#&gt;  Min.   :1   Min.   :25.0   Length:5           Min.   :2500   Min.   :11.0  \n#&gt;  1st Qu.:2   1st Qu.:28.0   Class :character   1st Qu.:2800   1st Qu.:12.0  \n#&gt;  Median :3   Median :32.0   Mode  :character   Median :3200   Median :14.0  \n#&gt;  Mean   :3   Mean   :36.2                      Mean   :3760   Mean   :14.2  \n#&gt;  3rd Qu.:4   3rd Qu.:45.0                      3rd Qu.:4800   3rd Qu.:16.0  \n#&gt;  Max.   :5   Max.   :51.0                      Max.   :5500   Max.   :18.0\n\n# Dimensões (linhas x colunas)\ndim(df)\n\n#&gt; [1] 5 5\n\nnrow(df)\n\n#&gt; [1] 5\n\nncol(df)\n\n#&gt; [1] 5\n\n# Nomes das variáveis\nnames(df)\n\n#&gt; [1] \"id\"           \"idade\"        \"sexo\"         \"renda\"        \"escolaridade\"\n\n\n\n\n2.4.3 Acessando variáveis\nExistem três formas principais:\n\n# Usando $\ndf$idade\n\n#&gt; [1] 25 32 45 28 51\n\n# Usando [[ ]]\ndf[[\"idade\"]]\n\n#&gt; [1] 25 32 45 28 51\n\n# Usando [ , ]\ndf[, \"idade\"]\n\n#&gt; [1] 25 32 45 28 51\n\ndf[, 2]  # pela posição\n\n#&gt; [1] 25 32 45 28 51\n\n\n\n\n2.4.4 Filtrando linhas\n\n# Pessoas com mais de 30 anos\ndf[df$idade &gt; 30, ]\n\n#&gt;   id idade sexo renda escolaridade\n#&gt; 2  2    32    M  4800           16\n#&gt; 3  3    45    F  3200           14\n#&gt; 5  5    51    F  2800           11\n\n# Mulheres\ndf[df$sexo == \"F\", ]\n\n#&gt;   id idade sexo renda escolaridade\n#&gt; 1  1    25    F  2500           12\n#&gt; 3  3    45    F  3200           14\n#&gt; 5  5    51    F  2800           11\n\n# Renda acima de 3000\ndf[df$renda &gt; 3000, ]\n\n#&gt;   id idade sexo renda escolaridade\n#&gt; 2  2    32    M  4800           16\n#&gt; 3  3    45    F  3200           14\n#&gt; 4  4    28    M  5500           18\n\n\n\n\n2.4.5 Criando novas variáveis\n\n# Renda per capita (assumindo 3 pessoas por domicílio)\ndf$renda_percapita &lt;- df$renda / 3\ndf\n\n#&gt;   id idade sexo renda escolaridade renda_percapita\n#&gt; 1  1    25    F  2500           12        833.3333\n#&gt; 2  2    32    M  4800           16       1600.0000\n#&gt; 3  3    45    F  3200           14       1066.6667\n#&gt; 4  4    28    M  5500           18       1833.3333\n#&gt; 5  5    51    F  2800           11        933.3333\n\n# Faixa etária\ndf$faixa_etaria &lt;- ifelse(df$idade &lt; 30, \"Jovem\",\n  ifelse(df$idade &lt; 50, \"Adulto\", \"Maduro\"))\ndf\n\n#&gt;   id idade sexo renda escolaridade renda_percapita faixa_etaria\n#&gt; 1  1    25    F  2500           12        833.3333        Jovem\n#&gt; 2  2    32    M  4800           16       1600.0000       Adulto\n#&gt; 3  3    45    F  3200           14       1066.6667       Adulto\n#&gt; 4  4    28    M  5500           18       1833.3333        Jovem\n#&gt; 5  5    51    F  2800           11        933.3333       Maduro",
+    "crumbs": [
+      "Parte I: Fundamentos",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>O Básico</span>"
+    ]
+  },
+  {
+    "objectID": "01-basico.html#listas",
+    "href": "01-basico.html#listas",
+    "title": "2  O Básico",
+    "section": "2.5 Listas",
+    "text": "2.5 Listas\nListas podem conter objetos de diferentes tipos e tamanhos. São úteis para armazenar resultados de análises.\n\n# Criando uma lista\nminha_lista &lt;- list(\n  numeros = c(1, 2, 3),\n  texto = \"Hello\",\n  dataframe = df[1:2, ],\n  logico = TRUE\n)\nminha_lista\n\n#&gt; $numeros\n#&gt; [1] 1 2 3\n#&gt; \n#&gt; $texto\n#&gt; [1] \"Hello\"\n#&gt; \n#&gt; $dataframe\n#&gt;   id idade sexo renda escolaridade renda_percapita faixa_etaria\n#&gt; 1  1    25    F  2500           12        833.3333        Jovem\n#&gt; 2  2    32    M  4800           16       1600.0000       Adulto\n#&gt; \n#&gt; $logico\n#&gt; [1] TRUE\n\n# Acessando elementos\nminha_lista$numeros\n\n#&gt; [1] 1 2 3\n\nminha_lista[[1]]\n\n#&gt; [1] 1 2 3\n\nminha_lista[[\"texto\"]]\n\n#&gt; [1] \"Hello\"",
+    "crumbs": [
+      "Parte I: Fundamentos",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>O Básico</span>"
+    ]
+  },
+  {
+    "objectID": "01-basico.html#importando-dados",
+    "href": "01-basico.html#importando-dados",
+    "title": "2  O Básico",
+    "section": "2.6 Importando Dados",
+    "text": "2.6 Importando Dados\nNa prática, você raramente digitará dados manualmente. Vamos aprender a importar de diferentes fontes.\n\n2.6.1 Arquivos CSV\nO formato mais comum e universal:\n\n# Usando base R\ndados &lt;- read.csv(\"meu_arquivo.csv\")\n\n# Usando readr (mais rápido e robusto)\nlibrary(readr)\ndados &lt;- read_csv(\"meu_arquivo.csv\")\n\n\n\n\n\n\n\nAvisoAtenção ao separador decimal\n\n\n\nNo Brasil, usamos vírgula como separador decimal. Se seu CSV usa vírgula:\n\n# Para CSVs brasileiros\ndados &lt;- read.csv2(\"arquivo.csv\")  # Usa ; como separador de campo\n\n\n\n\n\n2.6.2 Arquivos do Excel\n\nlibrary(readxl)\ndados &lt;- read_excel(\"arquivo.xlsx\", sheet = 1)\n\n\n\n2.6.3 Arquivos do SPSS\n\nlibrary(haven)\ndados &lt;- read_sav(\"arquivo.sav\")\n\n\n\n2.6.4 Arquivos do Stata\n\nlibrary(haven)\ndados &lt;- read_dta(\"arquivo.dta\")\n\n\n\n2.6.5 Arquivos RData\nO formato nativo do R:\n\n# Carregar\nload(\"dados.RData\")\n\n# Salvar\nsave(df, file = \"meus_dados.RData\")",
+    "crumbs": [
+      "Parte I: Fundamentos",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>O Básico</span>"
+    ]
+  },
+  {
+    "objectID": "01-basico.html#exportando-dados",
+    "href": "01-basico.html#exportando-dados",
+    "title": "2  O Básico",
+    "section": "2.7 Exportando Dados",
+    "text": "2.7 Exportando Dados\nApós suas análises, você pode querer exportar os resultados:\n\n# Para CSV\nwrite.csv(df, \"resultados.csv\", row.names = FALSE)\n\n# Para Excel\nlibrary(writexl)\nwrite_xlsx(df, \"resultados.xlsx\")\n\n# Para Stata\nlibrary(haven)\nwrite_dta(df, \"resultados.dta\")",
+    "crumbs": [
+      "Parte I: Fundamentos",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>O Básico</span>"
+    ]
+  },
+  {
+    "objectID": "01-basico.html#obtendo-ajuda",
+    "href": "01-basico.html#obtendo-ajuda",
+    "title": "2  O Básico",
+    "section": "2.8 Obtendo Ajuda",
+    "text": "2.8 Obtendo Ajuda\nQuando tiver dúvidas sobre uma função:\n\n?mean              # Documentação da função mean\nhelp(mean)         # Equivalente\n??regression       # Busca por \"regression\"",
+    "crumbs": [
+      "Parte I: Fundamentos",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>O Básico</span>"
+    ]
+  },
+  {
+    "objectID": "01-basico.html#erros-comuns",
+    "href": "01-basico.html#erros-comuns",
+    "title": "2  O Básico",
+    "section": "2.9 Erros Comuns",
+    "text": "2.9 Erros Comuns\n\n2.9.1 Erro 1: Objeto não encontrado\n\n# ERRADO - objeto y não existe\nprint(y)\n\n#&gt; Error: object 'y' not found\n\n\nSolução: Verifique se você executou a linha que cria o objeto antes de usá-lo.\n\n\n2.9.2 Erro 2: Parênteses desbalanceados\n\n# ERRADO - falta fechar parênteses\nc(1, 2, 3\n\n# CERTO  \nc(1, 2, 3)\n\nDica: O RStudio destaca parênteses correspondentes. Se um parêntese ficar vermelho, está faltando o par!\n\n\n2.9.3 Erro 3: Pacote não carregado\n\n# Isso dá erro se o pacote não foi carregado\nread_csv(\"arquivo.csv\")\n\nSolução: Sempre carregue os pacotes no início do script:\n\nlibrary(readr)\nread_csv(\"arquivo.csv\")\n\n\n\n2.9.4 Erro 4: Aspas não fechadas\n\n# ERRADO\nnome &lt;- \"Maria\n\n# CERTO\nnome &lt;- \"Maria\"",
+    "crumbs": [
+      "Parte I: Fundamentos",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>O Básico</span>"
+    ]
+  },
+  {
+    "objectID": "01-basico.html#exercícios",
+    "href": "01-basico.html#exercícios",
+    "title": "2  O Básico",
+    "section": "Exercícios",
+    "text": "Exercícios\n\n2.9.5 Exercício 1\nCrie um vetor chamado notas com as seguintes notas de uma turma: 7.5, 8.0, 6.5, 9.0, 5.5, 7.0. Depois:\n\nCalcule a média da turma\nEncontre a nota máxima e mínima\nQuantos alunos tiraram acima de 7?\n\n\n\n2.9.6 Exercício 2\nCrie um data frame chamado alunos com 5 estudantes fictícios contendo:\n\nNome\nIdade\nCurso (use fator: “Sociologia”, “Ciência Política”, “Antropologia”)\nNota final\n\nDepois, filtre apenas os alunos de Sociologia.\n\n\n2.9.7 Exercício 3\nSe você tem um arquivo de dados de pesquisa (CSV, Excel, ou SPSS), tente importá-lo para o R e explore usando str(), head() e summary().",
+    "crumbs": [
+      "Parte I: Fundamentos",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>O Básico</span>"
+    ]
+  },
+  {
+    "objectID": "01-basico.html#resumo-do-capítulo",
+    "href": "01-basico.html#resumo-do-capítulo",
+    "title": "2  O Básico",
+    "section": "Resumo do Capítulo",
+    "text": "Resumo do Capítulo\nNeste capítulo, aprendemos:\n\nVetores são sequências de valores do mesmo tipo\nFatores representam variáveis categóricas\nData frames são tabelas de dados (estrutura principal para análise)\nListas armazenam objetos diversos\nR pode importar dados de CSV, Excel, SPSS, Stata e outros formatos\nUse ?funcao para obter ajuda\nErros comuns incluem objetos não definidos, parênteses desbalanceados e pacotes não carregados\n\nNo próximo capítulo, aprenderemos a manipular dados de forma eficiente usando o tidyverse.",
+    "crumbs": [
+      "Parte I: Fundamentos",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>O Básico</span>"
+    ]
+  },
+  {
+    "objectID": "02-tidyverse.html",
+    "href": "02-tidyverse.html",
+    "title": "3  Tidyverse",
+    "section": "",
+    "text": "3.1 O Tidyverse\nO tidyverse é uma coleção de pacotes R projetados para ciência de dados. Eles compartilham uma filosofia de design comum e funcionam harmoniosamente juntos.\nlibrary(tidyverse)\nOs pacotes principais incluem:",
+    "crumbs": [
+      "Parte I: Fundamentos",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Tidyverse</span>"
+    ]
+  },
+  {
+    "objectID": "02-tidyverse.html#o-tidyverse",
+    "href": "02-tidyverse.html#o-tidyverse",
+    "title": "3  Tidyverse",
+    "section": "",
+    "text": "Pacote\nFunção Principal\n\n\n\n\ndplyr\nManipulação de dados\n\n\ntidyr\nOrganização de dados\n\n\nggplot2\nVisualização\n\n\nreadr\nImportação de dados\n\n\nstringr\nManipulação de texto\n\n\nforcats\nManipulação de fatores\n\n\n\n\n3.1.1 Por que usar o tidyverse?\n\nConsistência: Todas as funções seguem padrões similares\nLegibilidade: Código mais fácil de ler e entender\nEficiência: Operações otimizadas para grandes datasets\nComunidade: É a vanguarda do desenvolvimento em R",
+    "crumbs": [
+      "Parte I: Fundamentos",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Tidyverse</span>"
+    ]
+  },
+  {
+    "objectID": "02-tidyverse.html#o-pipe-encadeando-operações",
+    "href": "02-tidyverse.html#o-pipe-encadeando-operações",
+    "title": "3  Tidyverse",
+    "section": "3.2 O Pipe: Encadeando Operações",
+    "text": "3.2 O Pipe: Encadeando Operações\nO pipe (%&gt;%) é um operador que passa o resultado de uma operação para a próxima. Pense nele como “e então…”.\n\n# Sem pipe (difícil de ler)\nround(mean(c(1, 2, 3, 4, 5)), 2)\n\n#&gt; [1] 3\n\n# Com pipe (mais legível)\nc(1, 2, 3, 4, 5) %&gt;% \n  mean() %&gt;% \n  round(2)\n\n#&gt; [1] 3\n\n\n\n\n\n\n\n\nDicaAtalho de teclado\n\n\n\nNo RStudio, use Ctrl + Shift + M (Windows/Linux) ou Cmd + Shift + M (Mac) para inserir o pipe.",
+    "crumbs": [
+      "Parte I: Fundamentos",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Tidyverse</span>"
+    ]
+  },
+  {
+    "objectID": "02-tidyverse.html#dados-de-exemplo",
+    "href": "02-tidyverse.html#dados-de-exemplo",
+    "title": "3  Tidyverse",
+    "section": "3.3 Dados de Exemplo",
+    "text": "3.3 Dados de Exemplo\nVamos criar dados simulados de uma pesquisa sociológica para usar nos exemplos:\n\nset.seed(123)  # Para reprodutibilidade\nn &lt;- 200\n\n# Dados demográficos\ndemo_df &lt;- data.frame(\n  id = 1:n,\n  idade = sample(18:80, n, replace = TRUE),\n  sexo = sample(c(\"Masculino\", \"Feminino\"), n, replace = TRUE),\n  regiao = sample(c(\"Norte\", \"Nordeste\", \"Centro-Oeste\", \"Sudeste\", \"Sul\"), \n                  n, replace = TRUE),\n  cor_raca = sample(c(\"Branca\", \"Preta\", \"Parda\", \"Amarela\", \"Indigena\"), \n                    n, replace = TRUE, prob = c(0.43, 0.09, 0.47, 0.005, 0.005))\n)\n\n# Dados de trabalho\ntrab_df &lt;- data.frame(\n  id = 1:n,\n  renda = round(runif(n, 500, 15000), 0),\n  ocupacao = sample(c(1, 2, 3, 4, 5), n, replace = TRUE),\n  formal = sample(c(0, 1), n, replace = TRUE),\n  horas_trab = sample(20:60, n, replace = TRUE)\n)\n\n# Dados de bem-estar\nbem_df &lt;- data.frame(\n  id = 1:n,\n  satisfacao = sample(1:10, n, replace = TRUE),\n  alienacao = sample(0:27, n, replace = TRUE),\n  confianca = sample(1:5, n, replace = TRUE)\n)\n\n# Dados de participação\npart_df &lt;- data.frame(\n  id = 1:n,\n  votou = sample(c(0, 1), n, replace = TRUE),\n  associacao = sample(c(0, 1), n, replace = TRUE),\n  particip_comunitaria = sample(0:10, n, replace = TRUE)\n)",
+    "crumbs": [
+      "Parte I: Fundamentos",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Tidyverse</span>"
+    ]
+  },
+  {
+    "objectID": "02-tidyverse.html#selecionando-variáveis-com-select",
+    "href": "02-tidyverse.html#selecionando-variáveis-com-select",
+    "title": "3  Tidyverse",
+    "section": "3.4 Selecionando Variáveis com select()",
+    "text": "3.4 Selecionando Variáveis com select()\nA função select() escolhe quais colunas manter:\n\n# Selecionar variáveis específicas\ndemo_df %&gt;% \n  select(id, idade, sexo) %&gt;% \n  head()\n\n#&gt;   id idade      sexo\n#&gt; 1  1    48  Feminino\n#&gt; 2  2    32 Masculino\n#&gt; 3  3    68  Feminino\n#&gt; 4  4    31  Feminino\n#&gt; 5  5    20  Feminino\n#&gt; 6  6    59 Masculino\n\n# Excluir variáveis (com -)\ndemo_df %&gt;% \n  select(-regiao) %&gt;% \n  head()\n\n#&gt;   id idade      sexo cor_raca\n#&gt; 1  1    48  Feminino    Parda\n#&gt; 2  2    32 Masculino    Parda\n#&gt; 3  3    68  Feminino   Branca\n#&gt; 4  4    31  Feminino    Preta\n#&gt; 5  5    20  Feminino    Parda\n#&gt; 6  6    59 Masculino    Parda\n\n# Selecionar por padrão\ntrab_df %&gt;% \n  select(starts_with(\"renda\")) %&gt;% \n  head()\n\n#&gt;   renda\n#&gt; 1 14386\n#&gt; 2  2801\n#&gt; 3  8127\n#&gt; 4 13161\n#&gt; 5 13111\n#&gt; 6   843\n\n\n\n3.4.1 Funções auxiliares de seleção\n\n\n\nFunção\nDescrição\n\n\n\n\nstarts_with(\"x\")\nColunas que começam com “x”\n\n\nends_with(\"x\")\nColunas que terminam com “x”\n\n\ncontains(\"x\")\nColunas que contêm “x”\n\n\neverything()\nTodas as colunas\n\n\nwhere(is.numeric)\nColunas numéricas",
+    "crumbs": [
+      "Parte I: Fundamentos",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Tidyverse</span>"
+    ]
+  },
+  {
+    "objectID": "02-tidyverse.html#filtrando-linhas-com-filter",
+    "href": "02-tidyverse.html#filtrando-linhas-com-filter",
+    "title": "3  Tidyverse",
+    "section": "3.5 Filtrando Linhas com filter()",
+    "text": "3.5 Filtrando Linhas com filter()\nA função filter() seleciona linhas que atendem a condições:\n\n# Filtrar por uma condição\ndemo_df %&gt;% \n  filter(idade &gt; 50) %&gt;% \n  head()\n\n#&gt;   id idade      sexo   regiao cor_raca\n#&gt; 1  3    68  Feminino      Sul   Branca\n#&gt; 2  6    59 Masculino Nordeste    Parda\n#&gt; 3  7    67  Feminino Nordeste Indigena\n#&gt; 4  8    71  Feminino  Sudeste    Parda\n#&gt; 5  9    60  Feminino    Norte    Parda\n#&gt; 6 10    54 Masculino  Sudeste   Branca\n\n# Múltiplas condições (E)\ndemo_df %&gt;% \n  filter(idade &gt; 30, sexo == \"Feminino\") %&gt;% \n  head()\n\n#&gt;   id idade     sexo       regiao cor_raca\n#&gt; 1  1    48 Feminino Centro-Oeste    Parda\n#&gt; 2  3    68 Feminino          Sul   Branca\n#&gt; 3  4    31 Feminino        Norte    Preta\n#&gt; 4  7    67 Feminino     Nordeste Indigena\n#&gt; 5  8    71 Feminino      Sudeste    Parda\n#&gt; 6  9    60 Feminino        Norte    Parda\n\n# Condições OU\ndemo_df %&gt;% \n  filter(regiao == \"Sudeste\" | regiao == \"Sul\") %&gt;% \n  head()\n\n#&gt;   id idade      sexo  regiao cor_raca\n#&gt; 1  3    68  Feminino     Sul   Branca\n#&gt; 2  5    20  Feminino Sudeste    Parda\n#&gt; 3  8    71  Feminino Sudeste    Parda\n#&gt; 4 10    54 Masculino Sudeste   Branca\n#&gt; 5 11    69 Masculino     Sul    Parda\n#&gt; 6 12    31  Feminino     Sul   Branca\n\n# Usando %in%\ndemo_df %&gt;% \n  filter(regiao %in% c(\"Sudeste\", \"Sul\")) %&gt;% \n  head()\n\n#&gt;   id idade      sexo  regiao cor_raca\n#&gt; 1  3    68  Feminino     Sul   Branca\n#&gt; 2  5    20  Feminino Sudeste    Parda\n#&gt; 3  8    71  Feminino Sudeste    Parda\n#&gt; 4 10    54 Masculino Sudeste   Branca\n#&gt; 5 11    69 Masculino     Sul    Parda\n#&gt; 6 12    31  Feminino     Sul   Branca\n\n\n\n\n\n\n\n\nAvisoCuidado com = vs ==\n\n\n\n\n= é atribuição (usado em argumentos de função)\n== é comparação de igualdade (usado em condições)",
+    "crumbs": [
+      "Parte I: Fundamentos",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Tidyverse</span>"
+    ]
+  },
+  {
+    "objectID": "02-tidyverse.html#criando-e-modificando-variáveis-com-mutate",
+    "href": "02-tidyverse.html#criando-e-modificando-variáveis-com-mutate",
+    "title": "3  Tidyverse",
+    "section": "3.6 Criando e Modificando Variáveis com mutate()",
+    "text": "3.6 Criando e Modificando Variáveis com mutate()\nA função mutate() cria novas variáveis ou modifica existentes:\n\n# Criar nova variável\ntrab_df %&gt;% \n  mutate(renda_anual = renda * 12) %&gt;% \n  select(id, renda, renda_anual) %&gt;% \n  head()\n\n#&gt;   id renda renda_anual\n#&gt; 1  1 14386      172632\n#&gt; 2  2  2801       33612\n#&gt; 3  3  8127       97524\n#&gt; 4  4 13161      157932\n#&gt; 5  5 13111      157332\n#&gt; 6  6   843       10116\n\n# Variável condicional\ndemo_df %&gt;% \n  mutate(\n    faixa_etaria = case_when(\n      idade &lt; 30 ~ \"Jovem\",\n      idade &lt; 60 ~ \"Adulto\",\n      TRUE ~ \"Idoso\"\n    )\n  ) %&gt;% \n  select(id, idade, faixa_etaria) %&gt;% \n  head()\n\n#&gt;   id idade faixa_etaria\n#&gt; 1  1    48       Adulto\n#&gt; 2  2    32       Adulto\n#&gt; 3  3    68        Idoso\n#&gt; 4  4    31       Adulto\n#&gt; 5  5    20        Jovem\n#&gt; 6  6    59       Adulto",
+    "crumbs": [
+      "Parte I: Fundamentos",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Tidyverse</span>"
+    ]
+  },
+  {
+    "objectID": "02-tidyverse.html#agrupando-e-resumindo",
+    "href": "02-tidyverse.html#agrupando-e-resumindo",
+    "title": "3  Tidyverse",
+    "section": "3.7 Agrupando e Resumindo",
+    "text": "3.7 Agrupando e Resumindo\nA combinação de group_by() e summarize() é extremamente poderosa para análises descritivas.\n\n# Média de idade por região\ndemo_df %&gt;% \n  group_by(regiao) %&gt;% \n  summarize(\n    n = n(),\n    media_idade = mean(idade),\n    dp_idade = sd(idade)\n  )\n\n#&gt; # A tibble: 5 × 4\n#&gt;   regiao           n media_idade dp_idade\n#&gt;   &lt;chr&gt;        &lt;int&gt;       &lt;dbl&gt;    &lt;dbl&gt;\n#&gt; 1 Centro-Oeste    47        48.8     16.5\n#&gt; 2 Nordeste        42        44.5     17.7\n#&gt; 3 Norte           36        49.6     16.6\n#&gt; 4 Sudeste         42        49.4     17.1\n#&gt; 5 Sul             33        50.8     16.4\n\n\n\n# Cruzamento de duas variáveis\ndemo_df %&gt;% \n  group_by(regiao, sexo) %&gt;% \n  summarize(\n    n = n(),\n    .groups = \"drop\"\n  )\n\n#&gt; # A tibble: 10 × 3\n#&gt;    regiao       sexo          n\n#&gt;    &lt;chr&gt;        &lt;chr&gt;     &lt;int&gt;\n#&gt;  1 Centro-Oeste Feminino     22\n#&gt;  2 Centro-Oeste Masculino    25\n#&gt;  3 Nordeste     Feminino     17\n#&gt;  4 Nordeste     Masculino    25\n#&gt;  5 Norte        Feminino     19\n#&gt;  6 Norte        Masculino    17\n#&gt;  7 Sudeste      Feminino     20\n#&gt;  8 Sudeste      Masculino    22\n#&gt;  9 Sul          Feminino     12\n#&gt; 10 Sul          Masculino    21\n\n\n\n3.7.1 Usando o pacote furniture\nO pacote furniture oferece a função table1() para tabelas descritivas elegantes:\n\nlibrary(furniture)\n\n# Primeiro, juntar os dados\ndf &lt;- demo_df %&gt;% \n  left_join(trab_df, by = \"id\") %&gt;% \n  left_join(bem_df, by = \"id\")\n\n# Tabela descritiva\ntable1(df, idade, renda, satisfacao,\n       splitby = ~sexo)\n\n#&gt; \n#&gt; ────────────────────────────────────────────\n#&gt;                         sexo \n#&gt;             Feminino        Masculino      \n#&gt;             n = 90          n = 110        \n#&gt;  idade                                     \n#&gt;             47.5 (17.1)     49.3 (16.6)    \n#&gt;  renda                                     \n#&gt;             8041.9 (3859.5) 7165.7 (4004.4)\n#&gt;  satisfacao                                \n#&gt;             5.9 (2.9)       5.1 (2.9)      \n#&gt; ────────────────────────────────────────────",
+    "crumbs": [
+      "Parte I: Fundamentos",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Tidyverse</span>"
+    ]
+  },
+  {
+    "objectID": "02-tidyverse.html#remodelando-dados",
+    "href": "02-tidyverse.html#remodelando-dados",
+    "title": "3  Tidyverse",
+    "section": "3.8 Remodelando Dados",
+    "text": "3.8 Remodelando Dados\nDados podem estar em formato largo (wide) ou longo (long). Muitas análises requerem formato específico.\n\n3.8.1 Formato Largo\nCada linha é um indivíduo, cada coluna é uma observação diferente:\n\ndf_largo &lt;- data.frame(\n  id = 1:5,\n  renda_2020 = c(2500, 3000, 2800, 4500, 3200),\n  renda_2021 = c(2700, 3100, 2900, 4800, 3400),\n  renda_2022 = c(2900, 3300, 3100, 5100, 3600)\n)\ndf_largo\n\n#&gt;   id renda_2020 renda_2021 renda_2022\n#&gt; 1  1       2500       2700       2900\n#&gt; 2  2       3000       3100       3300\n#&gt; 3  3       2800       2900       3100\n#&gt; 4  4       4500       4800       5100\n#&gt; 5  5       3200       3400       3600\n\n\n\n\n3.8.2 Formato Longo\nCada linha é uma observação, com colunas para identificador, variável e valor:\n\n# Converter de largo para longo\ndf_longo &lt;- df_largo %&gt;% \n  pivot_longer(\n    cols = starts_with(\"renda\"),\n    names_to = \"ano\",\n    values_to = \"renda\"\n  ) %&gt;% \n  mutate(ano = parse_number(ano))\n\ndf_longo\n\n#&gt; # A tibble: 15 × 3\n#&gt;       id   ano renda\n#&gt;    &lt;int&gt; &lt;dbl&gt; &lt;dbl&gt;\n#&gt;  1     1  2020  2500\n#&gt;  2     1  2021  2700\n#&gt;  3     1  2022  2900\n#&gt;  4     2  2020  3000\n#&gt;  5     2  2021  3100\n#&gt;  6     2  2022  3300\n#&gt;  7     3  2020  2800\n#&gt;  8     3  2021  2900\n#&gt;  9     3  2022  3100\n#&gt; 10     4  2020  4500\n#&gt; 11     4  2021  4800\n#&gt; 12     4  2022  5100\n#&gt; 13     5  2020  3200\n#&gt; 14     5  2021  3400\n#&gt; 15     5  2022  3600\n\n\n\n\n3.8.3 Converter de Longo para Largo\n\n# Voltar ao formato largo\ndf_longo %&gt;% \n  pivot_wider(\n    names_from = ano,\n    values_from = renda,\n    names_prefix = \"renda_\"\n  )\n\n#&gt; # A tibble: 5 × 4\n#&gt;      id renda_2020 renda_2021 renda_2022\n#&gt;   &lt;int&gt;      &lt;dbl&gt;      &lt;dbl&gt;      &lt;dbl&gt;\n#&gt; 1     1       2500       2700       2900\n#&gt; 2     2       3000       3100       3300\n#&gt; 3     3       2800       2900       3100\n#&gt; 4     4       4500       4800       5100\n#&gt; 5     5       3200       3400       3600\n\n\n\n\n\n\n\n\nDicaQuando usar cada formato?\n\n\n\n\nLargo: Mais intuitivo para visualização humana\nLongo: Requerido para muitas análises (ggplot2, modelos mistos)",
+    "crumbs": [
+      "Parte I: Fundamentos",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Tidyverse</span>"
+    ]
+  },
+  {
+    "objectID": "02-tidyverse.html#juntando-conjuntos-de-dados",
+    "href": "02-tidyverse.html#juntando-conjuntos-de-dados",
+    "title": "3  Tidyverse",
+    "section": "3.9 Juntando Conjuntos de Dados",
+    "text": "3.9 Juntando Conjuntos de Dados\nFrequentemente precisamos combinar dados de diferentes fontes.\n\n3.9.1 Tipos de Join\n\n\n\n\n\nFunção\nDescrição\n\n\n\n\nleft_join()\nMantém todas as linhas do primeiro dataset\n\n\nright_join()\nMantém todas as linhas do segundo dataset\n\n\ninner_join()\nMantém apenas linhas presentes em ambos\n\n\nfull_join()\nMantém todas as linhas de ambos\n\n\n\n\n\n\n\n3.9.2 Exemplo Prático\n\n# Juntar todos os nossos datasets\ndf_completo &lt;- demo_df %&gt;% \n  left_join(trab_df, by = \"id\") %&gt;% \n  left_join(bem_df, by = \"id\") %&gt;% \n  left_join(part_df, by = \"id\")\n\nhead(df_completo)\n\n#&gt;   id idade      sexo       regiao cor_raca renda ocupacao formal horas_trab\n#&gt; 1  1    48  Feminino Centro-Oeste    Parda 14386        1      1         43\n#&gt; 2  2    32 Masculino        Norte    Parda  2801        5      0         38\n#&gt; 3  3    68  Feminino          Sul   Branca  8127        4      0         30\n#&gt; 4  4    31  Feminino        Norte    Preta 13161        5      1         52\n#&gt; 5  5    20  Feminino      Sudeste    Parda 13111        1      1         28\n#&gt; 6  6    59 Masculino     Nordeste    Parda   843        1      0         60\n#&gt;   satisfacao alienacao confianca votou associacao particip_comunitaria\n#&gt; 1          3         6         5     0          0                    1\n#&gt; 2          1        18         2     0          0                    7\n#&gt; 3          8        23         3     1          1                    6\n#&gt; 4          8         9         5     1          1                    4\n#&gt; 5          7        17         3     0          0                    4\n#&gt; 6          9        23         3     0          0                    3\n\ndim(df_completo)\n\n#&gt; [1] 200  15\n\n\n\n\n\n\n\n\nNotaA variável-chave\n\n\n\nO argumento by = \"id\" especifica qual variável usar para fazer a correspondência. A variável deve existir em ambos os datasets.",
+    "crumbs": [
+      "Parte I: Fundamentos",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Tidyverse</span>"
+    ]
+  },
+  {
+    "objectID": "02-tidyverse.html#ordenando-dados",
+    "href": "02-tidyverse.html#ordenando-dados",
+    "title": "3  Tidyverse",
+    "section": "3.10 Ordenando Dados",
+    "text": "3.10 Ordenando Dados\nUse arrange() para ordenar linhas:\n\n# Ordem crescente\ndemo_df %&gt;% \n  arrange(idade) %&gt;% \n  head()\n\n#&gt;    id idade      sexo       regiao cor_raca\n#&gt; 1 197    18  Feminino Centro-Oeste   Branca\n#&gt; 2   5    20  Feminino      Sudeste    Parda\n#&gt; 3 122    20 Masculino     Nordeste    Parda\n#&gt; 4  94    21  Feminino     Nordeste    Parda\n#&gt; 5 196    21 Masculino     Nordeste   Branca\n#&gt; 6  17    22  Feminino        Norte    Parda\n\n# Ordem decrescente\ndemo_df %&gt;% \n  arrange(desc(idade)) %&gt;% \n  head()\n\n#&gt;    id idade      sexo       regiao cor_raca\n#&gt; 1  63    80  Feminino      Sudeste    Parda\n#&gt; 2  98    80 Masculino      Sudeste   Branca\n#&gt; 3 138    80 Masculino Centro-Oeste    Parda\n#&gt; 4 163    80  Feminino      Sudeste    Parda\n#&gt; 5  31    79  Feminino        Norte   Branca\n#&gt; 6 143    79  Feminino     Nordeste    Parda\n\n# Múltiplas variáveis\ndemo_df %&gt;% \n  arrange(regiao, desc(idade)) %&gt;% \n  head()\n\n#&gt;    id idade      sexo       regiao cor_raca\n#&gt; 1 138    80 Masculino Centro-Oeste    Parda\n#&gt; 2  50    77  Feminino Centro-Oeste   Branca\n#&gt; 3  67    74 Masculino Centro-Oeste   Branca\n#&gt; 4 174    72 Masculino Centro-Oeste    Preta\n#&gt; 5  13    71  Feminino Centro-Oeste   Branca\n#&gt; 6  97    71 Masculino Centro-Oeste    Parda",
+    "crumbs": [
+      "Parte I: Fundamentos",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Tidyverse</span>"
+    ]
+  },
+  {
+    "objectID": "02-tidyverse.html#exercícios",
+    "href": "02-tidyverse.html#exercícios",
+    "title": "3  Tidyverse",
+    "section": "Exercícios",
+    "text": "Exercícios\n\n3.10.1 Exercício 1: Análise da PNAD\nImagine que você tem dados da PNAD com as variáveis: uf, sexo, idade, renda, escolaridade.\nEscreva o código para:\n\nFiltrar apenas pessoas da região Sudeste (UF = SP, RJ, MG, ES)\nCalcular a renda média por sexo\nCriar uma variável salarios_minimos dividindo renda por 1412\n\n\n\n3.10.2 Exercício 2: Taxa de Homicídios\nCom os dados abaixo:\n\natlas_violencia &lt;- tibble(\n  estado = rep(c(\"SP\", \"RJ\", \"MG\", \"BA\", \"RS\"), 3),\n  ano = rep(c(2019, 2020, 2021), each = 5),\n  homicidios = sample(1000:10000, 15),\n  populacao = rep(sample(5000000:45000000, 5), 3)\n) %&gt;% \n  mutate(taxa_homicidio = round((homicidios / populacao) * 100000, 1))\n\n\nFiltre apenas o ano de 2021\nOrdene do estado mais violento para o menos violento\nCalcule a taxa média por estado (considerando todos os anos)\n\n\n\n3.10.3 Exercício 3: Remodelagem\nTransforme este dataset de formato largo para longo:\n\npesquisa_painel &lt;- tibble(\n  id = 1:10,\n  satisfacao_onda1 = sample(1:10, 10),\n  satisfacao_onda2 = sample(1:10, 10),\n  satisfacao_onda3 = sample(1:10, 10)\n)",
+    "crumbs": [
+      "Parte I: Fundamentos",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Tidyverse</span>"
+    ]
+  },
+  {
+    "objectID": "02-tidyverse.html#resumo-do-capítulo",
+    "href": "02-tidyverse.html#resumo-do-capítulo",
+    "title": "3  Tidyverse",
+    "section": "Resumo do Capítulo",
+    "text": "Resumo do Capítulo\nNeste capítulo, aprendemos:\n\nO tidyverse é um conjunto de pacotes para ciência de dados\nO pipe (%&gt;%) encadeia operações de forma legível\nselect() escolhe colunas, filter() escolhe linhas\nmutate() cria ou modifica variáveis\ngroup_by() + summarize() calcula estatísticas por grupo\npivot_longer() e pivot_wider() remodelam dados\nFunções *_join() combinam múltiplos datasets\n\nNo próximo capítulo, aprenderemos a compreender e descrever nossos dados usando estatísticas descritivas e visualizações.",
+    "crumbs": [
+      "Parte I: Fundamentos",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Tidyverse</span>"
+    ]
+  },
+  {
+    "objectID": "03-compreensao.html",
+    "href": "03-compreensao.html",
+    "title": "4  Compreendendo Dados",
+    "section": "",
+    "text": "4.1 A Importância da Exploração de Dados\nAntes de qualquer análise inferencial, é crucial conhecer seus dados. A exploração inicial ajuda a:\nlibrary(tidyverse)\nlibrary(furniture)\n\n# Dados de exemplo\nset.seed(123)\nn &lt;- 200\n\ndf &lt;- data.frame(\n  id = 1:n,\n  idade = sample(18:80, n, replace = TRUE),\n  sexo = sample(c(\"Masculino\", \"Feminino\"), n, replace = TRUE),\n  escolaridade = sample(0:16, n, replace = TRUE),\n  renda = round(rlnorm(n, 8, 0.8), 0),\n  satisfacao = sample(1:10, n, replace = TRUE),\n  regiao = sample(c(\"Norte\", \"Nordeste\", \"Sudeste\", \"Sul\", \"Centro-Oeste\"), \n                  n, replace = TRUE)\n) %&gt;% \n  mutate(\n    sexo = factor(sexo),\n    regiao = factor(regiao)\n  )",
+    "crumbs": [
+      "Parte I: Fundamentos",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Compreendendo Dados</span>"
+    ]
+  },
+  {
+    "objectID": "03-compreensao.html#a-importância-da-exploração-de-dados",
+    "href": "03-compreensao.html#a-importância-da-exploração-de-dados",
+    "title": "4  Compreendendo Dados",
+    "section": "",
+    "text": "Verificar a qualidade dos dados\nIdentificar valores ausentes e outliers\nEntender distribuições\nFormular hipóteses",
+    "crumbs": [
+      "Parte I: Fundamentos",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Compreendendo Dados</span>"
+    ]
+  },
+  {
+    "objectID": "03-compreensao.html#estatísticas-descritivas-básicas",
+    "href": "03-compreensao.html#estatísticas-descritivas-básicas",
+    "title": "4  Compreendendo Dados",
+    "section": "4.2 Estatísticas Descritivas Básicas",
+    "text": "4.2 Estatísticas Descritivas Básicas\n\n4.2.1 Para variáveis numéricas\n\n# Resumo geral\nsummary(df$renda)\n\n#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. \n#&gt;     417    1682    2852    3597    4470   20961\n\n# Estatísticas específicas\nmean(df$renda)           # Média\n\n#&gt; [1] 3597.325\n\nmedian(df$renda)         # Mediana\n\n#&gt; [1] 2851.5\n\nsd(df$renda)             # Desvio padrão\n\n#&gt; [1] 3062.096\n\nvar(df$renda)            # Variância\n\n#&gt; [1] 9376430\n\nmin(df$renda)            # Mínimo\n\n#&gt; [1] 417\n\nmax(df$renda)            # Máximo\n\n#&gt; [1] 20961\n\nrange(df$renda)          # Amplitude\n\n#&gt; [1]   417 20961\n\nquantile(df$renda, 0.25) # Primeiro quartil\n\n#&gt;     25% \n#&gt; 1681.75\n\nIQR(df$renda)            # Intervalo interquartil\n\n#&gt; [1] 2788\n\n\n\n\n4.2.2 Para variáveis categóricas\n\n# Contagem\ntable(df$sexo)\n\n#&gt; \n#&gt;  Feminino Masculino \n#&gt;        90       110\n\n# Proporções\nprop.table(table(df$sexo))\n\n#&gt; \n#&gt;  Feminino Masculino \n#&gt;      0.45      0.55\n\n# Tabulação cruzada\ntable(df$sexo, df$regiao)\n\n#&gt;            \n#&gt;             Centro-Oeste Nordeste Norte Sudeste Sul\n#&gt;   Feminino            19       19    20      12  20\n#&gt;   Masculino           18       17    20      34  21",
+    "crumbs": [
+      "Parte I: Fundamentos",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Compreendendo Dados</span>"
+    ]
+  },
+  {
+    "objectID": "03-compreensao.html#tabela-1-estatísticas-por-grupo",
+    "href": "03-compreensao.html#tabela-1-estatísticas-por-grupo",
+    "title": "4  Compreendendo Dados",
+    "section": "4.3 Tabela 1: Estatísticas por Grupo",
+    "text": "4.3 Tabela 1: Estatísticas por Grupo\nA função table1() do pacote furniture produz tabelas descritivas no formato padrão de publicações científicas.\n\ntable1(df, \n       idade, escolaridade, renda, satisfacao,\n       splitby = ~sexo)\n\n#&gt; \n#&gt; ──────────────────────────────────────────────\n#&gt;                           sexo \n#&gt;               Feminino        Masculino      \n#&gt;               n = 90          n = 110        \n#&gt;  idade                                       \n#&gt;               47.5 (17.1)     49.3 (16.6)    \n#&gt;  escolaridade                                \n#&gt;               7.9 (4.8)       8.1 (5.0)      \n#&gt;  renda                                       \n#&gt;               3786.0 (3244.4) 3442.9 (2910.3)\n#&gt;  satisfacao                                  \n#&gt;               5.5 (2.8)       5.5 (2.8)      \n#&gt; ──────────────────────────────────────────────\n\n\n\n4.3.1 Adicionando testes estatísticos\n\ntable1(df, \n       idade, escolaridade, renda, satisfacao,\n       splitby = ~sexo,\n       test = TRUE)\n\n#&gt; \n#&gt; ──────────────────────────────────────────────────────\n#&gt;                           sexo \n#&gt;               Feminino        Masculino       P-Value\n#&gt;               n = 90          n = 110                \n#&gt;  idade                                        0.452  \n#&gt;               47.5 (17.1)     49.3 (16.6)            \n#&gt;  escolaridade                                 0.753  \n#&gt;               7.9 (4.8)       8.1 (5.0)              \n#&gt;  renda                                        0.432  \n#&gt;               3786.0 (3244.4) 3442.9 (2910.3)        \n#&gt;  satisfacao                                   0.965  \n#&gt;               5.5 (2.8)       5.5 (2.8)              \n#&gt; ──────────────────────────────────────────────────────\n\n\n\n\n\n\n\n\nDicaExportando para Word/Excel\n\n\n\nVocê pode exportar a tabela diretamente:\n\ntab &lt;- table1(df, idade, renda, splitby = ~sexo)\n# Copiar para clipboard\nwrite.csv(tab, \"tabela1.csv\")",
+    "crumbs": [
+      "Parte I: Fundamentos",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Compreendendo Dados</span>"
+    ]
+  },
+  {
+    "objectID": "03-compreensao.html#visualizando-distribuições",
+    "href": "03-compreensao.html#visualizando-distribuições",
+    "title": "4  Compreendendo Dados",
+    "section": "4.4 Visualizando Distribuições",
+    "text": "4.4 Visualizando Distribuições\nO ggplot2 é o pacote padrão para visualização em R. Sua lógica é baseada na “gramática dos gráficos”.\n\n4.4.1 Histograma\nPara variáveis contínuas:\n\nggplot(df, aes(x = renda)) +\n  geom_histogram(bins = 30, fill = \"steelblue\", color = \"white\") +\n  labs(\n    title = \"Distribuição de Renda\",\n    x = \"Renda (R$)\",\n    y = \"Frequência\"\n  ) +\n  theme_minimal()\n\n\n\n\n\n\n\n\n\n\n4.4.2 Gráfico de densidade\n\nggplot(df, aes(x = renda, fill = sexo)) +\n  geom_density(alpha = 0.5) +\n  labs(\n    title = \"Distribuição de Renda por Sexo\",\n    x = \"Renda (R$)\",\n    y = \"Densidade\"\n  ) +\n  theme_minimal()\n\n\n\n\n\n\n\n\n\n\n4.4.3 Boxplot\nIdeal para comparar distribuições entre grupos:\n\nggplot(df, aes(x = sexo, y = renda, fill = sexo)) +\n  geom_boxplot() +\n  labs(\n    title = \"Renda por Sexo\",\n    x = \"Sexo\",\n    y = \"Renda (R$)\"\n  ) +\n  theme_minimal()\n\n\n\n\n\n\n\n\n\n\n4.4.4 Gráfico de barras\nPara variáveis categóricas:\n\nggplot(df, aes(x = regiao, fill = regiao)) +\n  geom_bar() +\n  labs(\n    title = \"Distribuição por Região\",\n    x = \"Região\",\n    y = \"Contagem\"\n  ) +\n  theme_minimal() +\n  theme(legend.position = \"none\")",
+    "crumbs": [
+      "Parte I: Fundamentos",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Compreendendo Dados</span>"
+    ]
+  },
+  {
+    "objectID": "03-compreensao.html#relações-entre-variáveis",
+    "href": "03-compreensao.html#relações-entre-variáveis",
+    "title": "4  Compreendendo Dados",
+    "section": "4.5 Relações entre Variáveis",
+    "text": "4.5 Relações entre Variáveis\n\n4.5.1 Gráfico de dispersão\nPara duas variáveis numéricas:\n\nggplot(df, aes(x = escolaridade, y = renda)) +\n  geom_point(alpha = 0.5) +\n  geom_smooth(method = \"lm\", se = TRUE) +\n  labs(\n    title = \"Relação entre Escolaridade e Renda\",\n    x = \"Anos de Escolaridade\",\n    y = \"Renda (R$)\"\n  ) +\n  theme_minimal()\n\n\n\n\n\n\n\n\n\n\n4.5.2 Correlações\n\n# Correlação simples\ncor(df$escolaridade, df$renda)\n\n#&gt; [1] 0.0881816\n\n# Matriz de correlação\ndf %&gt;% \n  select(idade, escolaridade, renda, satisfacao) %&gt;% \n  cor() %&gt;% \n  round(2)\n\n#&gt;              idade escolaridade renda satisfacao\n#&gt; idade         1.00         0.05  0.03      -0.08\n#&gt; escolaridade  0.05         1.00  0.09       0.11\n#&gt; renda         0.03         0.09  1.00       0.07\n#&gt; satisfacao   -0.08         0.11  0.07       1.00",
+    "crumbs": [
+      "Parte I: Fundamentos",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Compreendendo Dados</span>"
+    ]
+  },
+  {
+    "objectID": "03-compreensao.html#aplicação-desigualdade-e-bem-estar",
+    "href": "03-compreensao.html#aplicação-desigualdade-e-bem-estar",
+    "title": "4  Compreendendo Dados",
+    "section": "4.6 Aplicação: Desigualdade e Bem-Estar",
+    "text": "4.6 Aplicação: Desigualdade e Bem-Estar\nVamos explorar dados sociais simulados para investigar padrões de desigualdade:\n\n# Criando dados mais realistas\nset.seed(456)\ndados_sociais &lt;- data.frame(\n  id = 1:500,\n  cor_raca = sample(c(\"Branca\", \"Preta\", \"Parda\"), 500, replace = TRUE,\n                    prob = c(0.43, 0.10, 0.47)),\n  regiao = sample(c(\"Sudeste\", \"Nordeste\", \"Sul\", \"Norte\", \"Centro-Oeste\"), \n                  500, replace = TRUE, prob = c(0.42, 0.27, 0.14, 0.09, 0.08)),\n  vitima_violencia = sample(c(\"Sim\", \"Não\"), 500, replace = TRUE, \n                            prob = c(0.15, 0.85))\n) %&gt;% \n  mutate(\n    # Renda com desigualdade por cor/raça\n    renda = case_when(\n      cor_raca == \"Branca\" ~ rlnorm(n(), 8.5, 0.7),\n      cor_raca == \"Preta\" ~ rlnorm(n(), 7.8, 0.6),\n      cor_raca == \"Parda\" ~ rlnorm(n(), 7.9, 0.65)\n    ) %&gt;% round(0)\n  )\n\n\n4.6.1 Explorando desigualdade racial\n\n# Tabela descritiva\ntable1(dados_sociais, renda,\n       splitby = ~cor_raca,\n       test = TRUE)\n\n#&gt; \n#&gt; ───────────────────────────────────────────────────────────────\n#&gt;                         cor_raca \n#&gt;        Branca          Parda           Preta           P-Value\n#&gt;        n = 216         n = 233         n = 51                 \n#&gt;  renda                                                 &lt;.001  \n#&gt;        6268.9 (4496.3) 3098.6 (1836.6) 3176.4 (2638.5)        \n#&gt; ───────────────────────────────────────────────────────────────\n\n\n\n# Visualização\nggplot(dados_sociais, aes(x = cor_raca, y = renda, fill = cor_raca)) +\n  geom_boxplot() +\n  labs(\n    title = \"Distribuição de Renda por Cor/Raça\",\n    x = \"Cor/Raça\",\n    y = \"Renda (R$)\"\n  ) +\n  theme_minimal() +\n  theme(legend.position = \"none\")\n\n\n\n\n\n\n\n\n\n\n4.6.2 Vitimização por região\n\ntable1(dados_sociais, vitima_violencia,\n       splitby = ~regiao)\n\n#&gt; \n#&gt; ─────────────────────────────────────────────────────────────────────────────\n#&gt;                                           regiao \n#&gt;                   Centro-Oeste Nordeste    Norte      Sudeste     Sul       \n#&gt;                   n = 48       n = 145     n = 47     n = 188     n = 72    \n#&gt;  vitima_violencia                                                           \n#&gt;     Não           37 (77.1%)   127 (87.6%) 40 (85.1%) 153 (81.4%) 62 (86.1%)\n#&gt;     Sim           11 (22.9%)   18 (12.4%)  7 (14.9%)  35 (18.6%)  10 (13.9%)\n#&gt; ─────────────────────────────────────────────────────────────────────────────",
+    "crumbs": [
+      "Parte I: Fundamentos",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Compreendendo Dados</span>"
+    ]
+  },
+  {
+    "objectID": "03-compreensao.html#o-que-os-dados-nos-dizem",
+    "href": "03-compreensao.html#o-que-os-dados-nos-dizem",
+    "title": "4  Compreendendo Dados",
+    "section": "4.7 O que os Dados Nos Dizem?",
+    "text": "4.7 O que os Dados Nos Dizem?\nAo explorar dados sociais, sempre pergunte:\n\nQuais padrões emergem nas distribuições?\nHá diferenças significativas entre grupos?\nExistem outliers ou valores inesperados?\nOs dados têm qualidade suficiente para análise?\n\n\n\n\n\n\n\nImportantePróximo Passo\n\n\n\nNo Capítulo 4, testaremos se as diferenças observadas são estatisticamente significativas usando testes de hipóteses!",
+    "crumbs": [
+      "Parte I: Fundamentos",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Compreendendo Dados</span>"
+    ]
+  },
+  {
+    "objectID": "03-compreensao.html#exercícios",
+    "href": "03-compreensao.html#exercícios",
+    "title": "4  Compreendendo Dados",
+    "section": "Exercícios",
+    "text": "Exercícios\n\n4.7.1 Exercício 1\nCom o dataset df:\n\nCalcule a média e desvio padrão da idade por região\nCrie um boxplot comparando satisfação por sexo\nProduza uma tabela com table1() mostrando idade, renda e satisfação por região\n\n\n\n4.7.2 Exercício 2\nInvestigue se existe relação entre escolaridade e satisfação:\n\nFaça um gráfico de dispersão\nCalcule a correlação\nO que os dados sugerem?\n\n\n\n4.7.3 Exercício 3\nCrie uma visualização que compare a renda entre homens e mulheres de cada região (use facet_wrap()).",
+    "crumbs": [
+      "Parte I: Fundamentos",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Compreendendo Dados</span>"
+    ]
+  },
+  {
+    "objectID": "03-compreensao.html#resumo-do-capítulo",
+    "href": "03-compreensao.html#resumo-do-capítulo",
+    "title": "4  Compreendendo Dados",
+    "section": "Resumo do Capítulo",
+    "text": "Resumo do Capítulo\nNeste capítulo, aprendemos:\n\nEstatísticas descritivas com mean(), sd(), median(), etc.\nTabelas profissionais com table1() do pacote furniture\nVisualizações com ggplot2: histogramas, boxplots, barras, dispersão\nCorrelações entre variáveis numéricas\nA importância de explorar dados antes de análises inferenciais\n\nNo próximo capítulo, passaremos para análises estatísticas básicas: testes t, ANOVA e regressão linear.",
+    "crumbs": [
+      "Parte I: Fundamentos",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Compreendendo Dados</span>"
+    ]
+  },
+  {
+    "objectID": "04-analises.html",
+    "href": "04-analises.html",
+    "title": "5  Análises Básicas",
+    "section": "",
+    "text": "5.1 A Unidade das Análises Básicas\nUm insight importante: testes t, ANOVA e regressão linear são essencialmente a mesma análise vista de ângulos diferentes. Todos são casos do Modelo Linear Geral (GLM).\nlibrary(tidyverse)",
+    "crumbs": [
+      "Parte II: Análises Estatísticas",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Análises Básicas</span>"
+    ]
+  },
+  {
+    "objectID": "04-analises.html#a-unidade-das-análises-básicas",
+    "href": "04-analises.html#a-unidade-das-análises-básicas",
+    "title": "5  Análises Básicas",
+    "section": "",
+    "text": "DicaPor que isso importa?\n\n\n\nEntender essa unificação te dará:\n\nFlexibilidade para escolher a ferramenta adequada\nCapacidade de interpretar resultados de forma integrada\nBase sólida para métodos mais avançados",
+    "crumbs": [
+      "Parte II: Análises Estatísticas",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Análises Básicas</span>"
+    ]
+  },
+  {
+    "objectID": "04-analises.html#teste-t",
+    "href": "04-analises.html#teste-t",
+    "title": "5  Análises Básicas",
+    "section": "5.2 Teste t",
+    "text": "5.2 Teste t\nO teste t compara médias. Existem três tipos principais.\n\n5.2.1 Teste t de uma amostra\nCompara a média observada com um valor hipotético:\n\n# Dados de exemplo\nset.seed(123)\ndf &lt;- data.frame(\n  renda = rnorm(100, mean = 3500, sd = 1200)\n)\n\n# Teste: a renda média é diferente de R$ 3000?\nt.test(df$renda, mu = 3000)\n\n#&gt; \n#&gt;  One Sample t-test\n#&gt; \n#&gt; data:  df$renda\n#&gt; t = 5.555, df = 99, p-value = 2.341e-07\n#&gt; alternative hypothesis: true mean is not equal to 3000\n#&gt; 95 percent confidence interval:\n#&gt;  3391.140 3825.834\n#&gt; sample estimates:\n#&gt; mean of x \n#&gt;  3608.487\n\n\nInterpretação: O valor-p &lt; 0.05 indica que a renda média é significativamente diferente de R$ 3000.\n\n\n5.2.2 Teste t para amostras independentes\nCompara médias de dois grupos distintos:\n\nset.seed(123)\ndf &lt;- data.frame(\n  sexo = rep(c(\"Masculino\", \"Feminino\"), each = 50),\n  renda = c(rnorm(50, 4000, 1000), rnorm(50, 3500, 900))\n)\n\n# Comparar renda entre sexos\nt.test(renda ~ sexo, data = df)\n\n#&gt; \n#&gt;  Welch Two Sample t-test\n#&gt; \n#&gt; data:  renda by sexo\n#&gt; t = -2.3083, df = 96.445, p-value = 0.02312\n#&gt; alternative hypothesis: true difference in means between group Feminino and group Masculino is not equal to 0\n#&gt; 95 percent confidence interval:\n#&gt;  -748.85768  -56.41454\n#&gt; sample estimates:\n#&gt;  mean in group Feminino mean in group Masculino \n#&gt;                3631.767                4034.404\n\n\n\n\n5.2.3 Teste t pareado\nPara medidas repetidas no mesmo indivíduo:\n\nset.seed(123)\ndf_pareado &lt;- data.frame(\n  satisfacao_antes = sample(1:7, 30, replace = TRUE),\n  satisfacao_depois = sample(2:8, 30, replace = TRUE)\n)\n\n# Comparar antes e depois\nt.test(df_pareado$satisfacao_antes, df_pareado$satisfacao_depois, \n       paired = TRUE)\n\n#&gt; \n#&gt;  Paired t-test\n#&gt; \n#&gt; data:  df_pareado$satisfacao_antes and df_pareado$satisfacao_depois\n#&gt; t = -2.6619, df = 29, p-value = 0.01254\n#&gt; alternative hypothesis: true mean difference is not equal to 0\n#&gt; 95 percent confidence interval:\n#&gt;  -2.770399 -0.362934\n#&gt; sample estimates:\n#&gt; mean difference \n#&gt;       -1.566667\n\n\n\n\n5.2.4 Extraindo informações do teste\n\nresultado &lt;- t.test(renda ~ sexo, data = df)\n\n# Estatística t\nresultado$statistic\n\n#&gt;         t \n#&gt; -2.308289\n\n# Valor-p\nresultado$p.value\n\n#&gt; [1] 0.02311922\n\n# Intervalo de confiança\nresultado$conf.int\n\n#&gt; [1] -748.85768  -56.41454\n#&gt; attr(,\"conf.level\")\n#&gt; [1] 0.95\n\n# Médias por grupo\nresultado$estimate\n\n#&gt;  mean in group Feminino mean in group Masculino \n#&gt;                3631.767                4034.404",
+    "crumbs": [
+      "Parte II: Análises Estatísticas",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Análises Básicas</span>"
+    ]
+  },
+  {
+    "objectID": "04-analises.html#análise-de-variância-anova",
+    "href": "04-analises.html#análise-de-variância-anova",
+    "title": "5  Análises Básicas",
+    "section": "5.3 Análise de Variância (ANOVA)",
+    "text": "5.3 Análise de Variância (ANOVA)\nANOVA compara médias de três ou mais grupos.\n\n5.3.1 ANOVA One-Way\n\nset.seed(123)\ndf &lt;- data.frame(\n  regiao = rep(c(\"Norte\", \"Nordeste\", \"Sudeste\", \"Sul\"), each = 50),\n  renda = c(\n    rnorm(50, 2500, 800),  # Norte\n    rnorm(50, 2600, 850),  # Nordeste\n    rnorm(50, 3800, 1200), # Sudeste\n    rnorm(50, 3500, 1000)  # Sul\n  )\n)\n\n# ANOVA one-way\nfit1 &lt;- aov(renda ~ regiao, data = df)\nsummary(fit1)\n\n#&gt;              Df    Sum Sq  Mean Sq F value   Pr(&gt;F)    \n#&gt; regiao        3  40717777 13572592   15.89 2.75e-09 ***\n#&gt; Residuals   196 167438932   854280                     \n#&gt; ---\n#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\n\n\n5.3.2 Comparações Post-Hoc\nQuando a ANOVA é significativa, usamos testes post-hoc para identificar quais grupos diferem:\n\n# Teste de Tukey\nTukeyHSD(fit1)\n\n#&gt;   Tukey multiple comparisons of means\n#&gt;     95% family-wise confidence level\n#&gt; \n#&gt; Fit: aov(formula = renda ~ regiao, data = df)\n#&gt; \n#&gt; $regiao\n#&gt;                        diff       lwr       upr     p adj\n#&gt; Norte-Nordeste   -196.92419 -675.9207  282.0723 0.7110389\n#&gt; Sudeste-Nordeste  770.87245  291.8759 1249.8690 0.0002654\n#&gt; Sul-Nordeste      814.35981  335.3633 1293.3563 0.0001017\n#&gt; Sudeste-Norte     967.79664  488.8001 1446.7932 0.0000025\n#&gt; Sul-Norte        1011.28400  532.2875 1490.2805 0.0000008\n#&gt; Sul-Sudeste        43.48736 -435.5092  522.4839 0.9954035\n\n\n\n\n5.3.3 ANOVA Fatorial (Two-Way)\nQuando temos dois fatores:\n\nset.seed(123)\ndf &lt;- data.frame(\n  regiao = rep(c(\"Sudeste\", \"Nordeste\"), each = 100),\n  sexo = rep(c(\"Masculino\", \"Feminino\"), 100),\n  renda = rnorm(200, 3000, 1000)\n) %&gt;% \n  mutate(\n    # Criar efeitos\n    renda = case_when(\n      regiao == \"Sudeste\" ~ renda + 800,\n      TRUE ~ renda\n    ),\n    renda = case_when(\n      sexo == \"Masculino\" ~ renda + 400,\n      TRUE ~ renda\n    )\n  )\n\n# ANOVA fatorial\nfit2 &lt;- aov(renda ~ regiao * sexo, data = df)\nsummary(fit2)\n\n#&gt;              Df    Sum Sq  Mean Sq F value   Pr(&gt;F)    \n#&gt; regiao        1  49795480 49795480  55.767 2.62e-12 ***\n#&gt; sexo          1   9191503  9191503  10.294  0.00156 ** \n#&gt; regiao:sexo   1      6529     6529   0.007  0.93194    \n#&gt; Residuals   196 175013428   892926                     \n#&gt; ---\n#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\n\n\n\n\n\n\nNotaInterpretando a interação\n\n\n\n\nregiao:sexo testa se o efeito da região na renda difere por sexo\nSe significativo, a diferença de renda entre regiões não é igual para homens e mulheres\n\n\n\n\n\n5.3.4 ANOVA de Medidas Repetidas\nPara dados longitudinais:\n\nset.seed(123)\ndf_longo &lt;- data.frame(\n  id = rep(1:30, each = 3),\n  tempo = rep(c(\"T1\", \"T2\", \"T3\"), 30),\n  satisfacao = c(\n    rnorm(30, 5, 1.5),\n    rnorm(30, 6, 1.5),\n    rnorm(30, 6.5, 1.5)\n  )\n)\n\n# ANOVA de medidas repetidas\nfit3 &lt;- aov(satisfacao ~ tempo + Error(id), data = df_longo)\nsummary(fit3)\n\n#&gt; \n#&gt; Error: id\n#&gt;           Df Sum Sq Mean Sq F value Pr(&gt;F)\n#&gt; Residuals  1  33.14   33.14               \n#&gt; \n#&gt; Error: Within\n#&gt;           Df Sum Sq Mean Sq F value Pr(&gt;F)\n#&gt; tempo      2   4.54   2.272   1.188   0.31\n#&gt; Residuals 86 164.45   1.912",
+    "crumbs": [
+      "Parte II: Análises Estatísticas",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Análises Básicas</span>"
+    ]
+  },
+  {
+    "objectID": "04-analises.html#regressão-linear",
+    "href": "04-analises.html#regressão-linear",
+    "title": "5  Análises Básicas",
+    "section": "5.4 Regressão Linear",
+    "text": "5.4 Regressão Linear\nA regressão linear modela a relação entre uma variável dependente contínua e uma ou mais variáveis independentes.\n\n5.4.1 Regressão Simples\n\nset.seed(123)\ndf &lt;- data.frame(\n  escolaridade = sample(0:16, 150, replace = TRUE),\n  idade = sample(25:65, 150, replace = TRUE),\n  sexo = sample(c(\"Masculino\", \"Feminino\"), 150, replace = TRUE)\n) %&gt;% \n  mutate(\n    renda = 1000 + 200 * escolaridade + 50 * idade + \n            ifelse(sexo == \"Masculino\", 500, 0) + rnorm(150, 0, 800)\n  )\n\n# Regressão simples\nfit_simples &lt;- lm(renda ~ escolaridade, data = df)\nsummary(fit_simples)\n\n#&gt; \n#&gt; Call:\n#&gt; lm(formula = renda ~ escolaridade, data = df)\n#&gt; \n#&gt; Residuals:\n#&gt;      Min       1Q   Median       3Q      Max \n#&gt; -2835.25  -725.93    68.42   819.85  2074.00 \n#&gt; \n#&gt; Coefficients:\n#&gt;              Estimate Std. Error t value Pr(&gt;|t|)    \n#&gt; (Intercept)   3647.27     189.27  19.270   &lt;2e-16 ***\n#&gt; escolaridade   190.92      19.67   9.707   &lt;2e-16 ***\n#&gt; ---\n#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n#&gt; \n#&gt; Residual standard error: 1056 on 148 degrees of freedom\n#&gt; Multiple R-squared:  0.389,  Adjusted R-squared:  0.3849 \n#&gt; F-statistic: 94.23 on 1 and 148 DF,  p-value: &lt; 2.2e-16\n\n\nInterpretação:\n\nIntercept: Renda esperada quando escolaridade = 0\nescolaridade: Para cada ano adicional de escolaridade, a renda aumenta aproximadamente R$ 200\n\n\n\n5.4.2 Regressão Múltipla\n\nfit_multipla &lt;- lm(renda ~ escolaridade + idade + sexo, data = df)\nsummary(fit_multipla)\n\n#&gt; \n#&gt; Call:\n#&gt; lm(formula = renda ~ escolaridade + idade + sexo, data = df)\n#&gt; \n#&gt; Residuals:\n#&gt;      Min       1Q   Median       3Q      Max \n#&gt; -2151.86  -398.51    14.81   510.36  2076.45 \n#&gt; \n#&gt; Coefficients:\n#&gt;               Estimate Std. Error t value Pr(&gt;|t|)    \n#&gt; (Intercept)    917.383    302.624   3.031  0.00288 ** \n#&gt; escolaridade   188.351     15.040  12.523  &lt; 2e-16 ***\n#&gt; idade           56.006      5.807   9.644  &lt; 2e-16 ***\n#&gt; sexoMasculino  365.555    132.744   2.754  0.00664 ** \n#&gt; ---\n#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n#&gt; \n#&gt; Residual standard error: 807.3 on 146 degrees of freedom\n#&gt; Multiple R-squared:  0.6478, Adjusted R-squared:  0.6406 \n#&gt; F-statistic: 89.51 on 3 and 146 DF,  p-value: &lt; 2.2e-16\n\n\n\n\n5.4.3 Modelos com Interação\n\nfit_interacao &lt;- lm(renda ~ escolaridade * sexo, data = df)\nsummary(fit_interacao)\n\n#&gt; \n#&gt; Call:\n#&gt; lm(formula = renda ~ escolaridade * sexo, data = df)\n#&gt; \n#&gt; Residuals:\n#&gt;      Min       1Q   Median       3Q      Max \n#&gt; -2890.20  -737.71    77.38   845.59  2274.93 \n#&gt; \n#&gt; Coefficients:\n#&gt;                            Estimate Std. Error t value Pr(&gt;|t|)    \n#&gt; (Intercept)                 3270.24     273.40  11.961  &lt; 2e-16 ***\n#&gt; escolaridade                 207.28      28.72   7.217 2.68e-11 ***\n#&gt; sexoMasculino                740.90     371.46   1.995    0.048 *  \n#&gt; escolaridade:sexoMasculino   -28.25      38.62  -0.732    0.466    \n#&gt; ---\n#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n#&gt; \n#&gt; Residual standard error: 1031 on 146 degrees of freedom\n#&gt; Multiple R-squared:  0.4255, Adjusted R-squared:  0.4137 \n#&gt; F-statistic: 36.05 on 3 and 146 DF,  p-value: &lt; 2.2e-16\n\n\n\n\n\n\n\n\nAvisoInterpretando interações\n\n\n\nNa interação escolaridade:sexoMasculino:\n\nO coeficiente indica diferença no efeito da escolaridade entre homens e mulheres\nSe positivo: o retorno da escolaridade é maior para homens\nSe negativo: o retorno da escolaridade é maior para mulheres\n\n\n\n\n\n5.4.4 Transformação de Variáveis\nPara variáveis com distribuição assimétrica (como renda):\n\nfit_log &lt;- lm(log(renda) ~ escolaridade, data = df)\nsummary(fit_log)\n\n#&gt; \n#&gt; Call:\n#&gt; lm(formula = log(renda) ~ escolaridade, data = df)\n#&gt; \n#&gt; Residuals:\n#&gt;      Min       1Q   Median       3Q      Max \n#&gt; -0.90102 -0.11905  0.04228  0.17584  0.44303 \n#&gt; \n#&gt; Coefficients:\n#&gt;              Estimate Std. Error t value Pr(&gt;|t|)    \n#&gt; (Intercept)  8.193992   0.041270 198.546   &lt;2e-16 ***\n#&gt; escolaridade 0.039769   0.004289   9.273   &lt;2e-16 ***\n#&gt; ---\n#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n#&gt; \n#&gt; Residual standard error: 0.2303 on 148 degrees of freedom\n#&gt; Multiple R-squared:  0.3675, Adjusted R-squared:  0.3632 \n#&gt; F-statistic: 85.99 on 1 and 148 DF,  p-value: &lt; 2.2e-16\n\n\nInterpretação: Cada ano adicional de escolaridade aumenta a renda em aproximadamente X%.\n\n\n5.4.5 Mudando Nível de Referência\n\n# Mudar referência de sexo\ndf$sexo &lt;- relevel(factor(df$sexo), ref = \"Masculino\")\nfit_ref &lt;- lm(renda ~ sexo, data = df)\nsummary(fit_ref)\n\n#&gt; \n#&gt; Call:\n#&gt; lm(formula = renda ~ sexo, data = df)\n#&gt; \n#&gt; Residuals:\n#&gt;     Min      1Q  Median      3Q     Max \n#&gt; -3527.5  -811.3   107.7   948.2  2773.3 \n#&gt; \n#&gt; Coefficients:\n#&gt;              Estimate Std. Error t value Pr(&gt;|t|)    \n#&gt; (Intercept)    5534.1      157.8  35.073   &lt;2e-16 ***\n#&gt; sexoFeminino   -477.1      217.4  -2.194   0.0298 *  \n#&gt; ---\n#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n#&gt; \n#&gt; Residual standard error: 1330 on 148 degrees of freedom\n#&gt; Multiple R-squared:  0.0315, Adjusted R-squared:  0.02496 \n#&gt; F-statistic: 4.814 on 1 and 148 DF,  p-value: 0.02978",
+    "crumbs": [
+      "Parte II: Análises Estatísticas",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Análises Básicas</span>"
+    ]
+  },
+  {
+    "objectID": "04-analises.html#verificando-pressupostos",
+    "href": "04-analises.html#verificando-pressupostos",
+    "title": "5  Análises Básicas",
+    "section": "5.5 Verificando Pressupostos",
+    "text": "5.5 Verificando Pressupostos\n\n5.5.1 Regressão Linear\n\npar(mfrow = c(2, 2))\nplot(fit_multipla)\n\n\n\n\n\n\n\n\nOs gráficos mostram:\n\nResiduals vs Fitted: Linearidade (dispersão aleatória)\nQ-Q Plot: Normalidade dos resíduos\nScale-Location: Homocedasticidade\nResiduals vs Leverage: Outliers influentes\n\n\n\n5.5.2 Teste de Homocedasticidade\n\nlibrary(car)\nleveneTest(renda ~ sexo, data = df)\n\n#&gt; Levene's Test for Homogeneity of Variance (center = median)\n#&gt;        Df F value Pr(&gt;F)\n#&gt; group   1  0.6342 0.4271\n#&gt;       148",
+    "crumbs": [
+      "Parte II: Análises Estatísticas",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Análises Básicas</span>"
+    ]
+  },
+  {
+    "objectID": "04-analises.html#reportando-resultados",
+    "href": "04-analises.html#reportando-resultados",
+    "title": "5  Análises Básicas",
+    "section": "5.6 Reportando Resultados",
+    "text": "5.6 Reportando Resultados\n\n5.6.1 Transformando em Tabela\n\n# Extrair coeficientes\ncoefs &lt;- summary(fit_multipla)$coefficients\nround(coefs, 3)\n\n#&gt;               Estimate Std. Error t value Pr(&gt;|t|)\n#&gt; (Intercept)    917.383    302.624   3.031    0.003\n#&gt; escolaridade   188.351     15.040  12.523    0.000\n#&gt; idade           56.006      5.807   9.644    0.000\n#&gt; sexoMasculino  365.555    132.744   2.754    0.007\n\n# Como data frame\nresultados &lt;- data.frame(\n  Variavel = rownames(coefs),\n  Coeficiente = coefs[, 1],\n  EP = coefs[, 2],\n  t = coefs[, 3],\n  p = coefs[, 4]\n)\nresultados\n\n#&gt;                    Variavel Coeficiente         EP         t            p\n#&gt; (Intercept)     (Intercept)   917.38271 302.623666  3.031431 2.880521e-03\n#&gt; escolaridade   escolaridade   188.35140  15.040077 12.523301 6.747317e-25\n#&gt; idade                 idade    56.00617   5.807398  9.643935 2.474353e-17\n#&gt; sexoMasculino sexoMasculino   365.55534 132.743680  2.753844 6.639132e-03\n\n\n\n\n5.6.2 Usando pacote broom\n\nlibrary(broom)\n\n# Coeficientes organizados\ntidy(fit_multipla)\n\n#&gt; # A tibble: 4 × 5\n#&gt;   term          estimate std.error statistic  p.value\n#&gt;   &lt;chr&gt;            &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;\n#&gt; 1 (Intercept)      917.     303.        3.03 2.88e- 3\n#&gt; 2 escolaridade     188.      15.0      12.5  6.75e-25\n#&gt; 3 idade             56.0      5.81      9.64 2.47e-17\n#&gt; 4 sexoMasculino    366.     133.        2.75 6.64e- 3\n\n# Estatísticas do modelo\nglance(fit_multipla)\n\n#&gt; # A tibble: 1 × 12\n#&gt;   r.squared adj.r.squared sigma statistic  p.value    df logLik   AIC   BIC\n#&gt;       &lt;dbl&gt;         &lt;dbl&gt; &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;\n#&gt; 1     0.648         0.641  807.      89.5 6.45e-33     3 -1215. 2440. 2455.\n#&gt; # ℹ 3 more variables: deviance &lt;dbl&gt;, df.residual &lt;int&gt;, nobs &lt;int&gt;",
+    "crumbs": [
+      "Parte II: Análises Estatísticas",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Análises Básicas</span>"
+    ]
+  },
+  {
+    "objectID": "04-analises.html#aplicação-testando-desigualdades",
+    "href": "04-analises.html#aplicação-testando-desigualdades",
+    "title": "5  Análises Básicas",
+    "section": "5.7 Aplicação: Testando Desigualdades",
+    "text": "5.7 Aplicação: Testando Desigualdades\nVamos testar se existe diferença na renda entre vítimas e não-vítimas de violência:\n\nset.seed(456)\ndados_violencia &lt;- data.frame(\n  vitima = sample(c(\"Sim\", \"Não\"), 200, replace = TRUE, prob = c(0.2, 0.8)),\n  regiao = sample(c(\"Sudeste\", \"Nordeste\", \"Sul\"), 200, replace = TRUE),\n  renda = rnorm(200, 3000, 1200)\n) %&gt;% \n  mutate(\n    # Vítimas tendem a ter menor renda\n    renda = ifelse(vitima == \"Sim\", renda - 500, renda),\n    renda = ifelse(renda &lt; 0, abs(renda), renda)\n  )\n\n# Teste t: renda difere por vitimização?\nt.test(renda ~ vitima, data = dados_violencia)\n\n#&gt; \n#&gt;  Welch Two Sample t-test\n#&gt; \n#&gt; data:  renda by vitima\n#&gt; t = 3.062, df = 81.463, p-value = 0.002979\n#&gt; alternative hypothesis: true difference in means between group Não and group Sim is not equal to 0\n#&gt; 95 percent confidence interval:\n#&gt;   212.9017 1002.8202\n#&gt; sample estimates:\n#&gt; mean in group Não mean in group Sim \n#&gt;          3114.042          2506.181\n\n\n\n# ANOVA: renda varia entre regiões?\nfit_regiao &lt;- aov(renda ~ regiao, data = dados_violencia)\nsummary(fit_regiao)\n\n#&gt;              Df    Sum Sq Mean Sq F value Pr(&gt;F)\n#&gt; regiao        2   4646229 2323114   1.502  0.225\n#&gt; Residuals   197 304699832 1546700",
+    "crumbs": [
+      "Parte II: Análises Estatísticas",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Análises Básicas</span>"
+    ]
+  },
+  {
+    "objectID": "04-analises.html#exercícios",
+    "href": "04-analises.html#exercícios",
+    "title": "5  Análises Básicas",
+    "section": "Exercícios",
+    "text": "Exercícios\n\n5.7.1 Exercício 1\nCom dados de sua escolha (podem ser simulados):\n\nRealize um teste t comparando duas médias\nInterprete o resultado em uma frase\nCalcule o tamanho do efeito (d de Cohen)\n\n\n\n5.7.2 Exercício 2\nAjuste um modelo de regressão linear prevendo satisfação com a vida a partir de:\n\nRenda\nIdade\nEscolaridade\n\nInterprete os coeficientes.\n\n\n5.7.3 Exercício 3\nVerifique os pressupostos do modelo do exercício 2. Há alguma violação?",
+    "crumbs": [
+      "Parte II: Análises Estatísticas",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Análises Básicas</span>"
+    ]
+  },
+  {
+    "objectID": "04-analises.html#resumo-do-capítulo",
+    "href": "04-analises.html#resumo-do-capítulo",
+    "title": "5  Análises Básicas",
+    "section": "Resumo do Capítulo",
+    "text": "Resumo do Capítulo\nNeste capítulo, aprendemos:\n\nTeste t: Compara médias (uma amostra, independentes, pareado)\nANOVA: Compara médias de 3+ grupos\nRegressão linear: Modela relações entre variáveis contínuas\nTodos são variações do Modelo Linear Geral\nVerificação de pressupostos é essencial\nO pacote broom facilita a extração de resultados\n\nNo próximo capítulo, expandiremos para Modelos Lineares Generalizados (GLM), que permitem trabalhar com variáveis dependentes não-normais (binárias, contagens, etc.).",
+    "crumbs": [
+      "Parte II: Análises Estatísticas",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Análises Básicas</span>"
+    ]
+  },
+  {
+    "objectID": "05-glm.html",
+    "href": "05-glm.html",
+    "title": "6  Modelos Lineares Generalizados",
+    "section": "",
+    "text": "6.1 Além da Regressão Linear\nA regressão linear assume que a variável dependente é contínua e normalmente distribuída. Mas e quando temos:\nOs Modelos Lineares Generalizados (GLMs) resolvem esses problemas usando funções de ligação apropriadas.\nlibrary(tidyverse)\n\n# Dados de exemplo\nset.seed(123)\nn &lt;- 300\n\ndf &lt;- data.frame(\n  id = 1:n,\n  raca = sample(1:5, n, replace = TRUE),\n  classe = sample(c(0, 1), n, replace = TRUE),\n  idade = sample(18:80, n, replace = TRUE),\n  alienacao = sample(0:27, n, replace = TRUE),\n  participacao = sample(0:100, n, replace = TRUE),\n  associacao = sample(c(0, 1), n, replace = TRUE),\n  tamfam = sample(1:8, n, replace = TRUE),\n  regiao = sample(1:5, n, replace = TRUE)\n) %&gt;% \n  mutate(\n    raca = factor(raca, labels = c(\"Branca\", \"Preta\", \"Parda\", \"Amarela\", \"Indigena\")),\n    classe = factor(classe, labels = c(\"Sem Associacao\", \"Com Associacao\")),\n    votou = sample(c(0, 1), n, replace = TRUE),\n    associacao = factor(associacao, labels = c(\"Nao\", \"Sim\"))\n  )",
+    "crumbs": [
+      "Parte II: Análises Estatísticas",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Modelos Lineares Generalizados</span>"
+    ]
+  },
+  {
+    "objectID": "05-glm.html#além-da-regressão-linear",
+    "href": "05-glm.html#além-da-regressão-linear",
+    "title": "6  Modelos Lineares Generalizados",
+    "section": "",
+    "text": "Variável binária (votou/não votou, empregado/desempregado)?\nContagens (número de crimes, filhos)?\nProporções limitadas (taxa de evasão escolar)?",
+    "crumbs": [
+      "Parte II: Análises Estatísticas",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Modelos Lineares Generalizados</span>"
+    ]
+  },
+  {
+    "objectID": "05-glm.html#regressão-logística",
+    "href": "05-glm.html#regressão-logística",
+    "title": "6  Modelos Lineares Generalizados",
+    "section": "6.2 Regressão Logística",
+    "text": "6.2 Regressão Logística\nPara variáveis dependentes binárias (0/1, sim/não).\n\n6.2.1 O Modelo\nA regressão logística modela a probabilidade de um evento ocorrer:\n\\[\nlogit(Y) = \\ln\\left(\\frac{P(Y=1)}{1-P(Y=1)}\\right) = \\beta_0 + \\beta_1 X_1 + ...\n\\]\n\n\n6.2.2 Preparando os dados\n\n# Criar variável binária de alienação social\ndf &lt;- df %&gt;%\n  mutate(\n    alienacao_alta = ifelse(alienacao &gt;= 15, 1, 0)\n  )\n\n# Verificar distribuição\ntable(df$alienacao_alta)\n\n#&gt; \n#&gt;   0   1 \n#&gt; 159 141\n\n\n\n\n6.2.3 Ajustando o modelo\n\nfit_logit &lt;- glm(alienacao_alta ~ associacao + raca + tamfam,\n                 data = df,\n                 family = \"binomial\")\nsummary(fit_logit)\n\n#&gt; \n#&gt; Call:\n#&gt; glm(formula = alienacao_alta ~ associacao + raca + tamfam, family = \"binomial\", \n#&gt;     data = df)\n#&gt; \n#&gt; Coefficients:\n#&gt;               Estimate Std. Error z value Pr(&gt;|z|)\n#&gt; (Intercept)   -0.39891    0.35113  -1.136    0.256\n#&gt; associacaoSim  0.07851    0.23401   0.335    0.737\n#&gt; racaPreta     -0.03410    0.35206  -0.097    0.923\n#&gt; racaParda     -0.15057    0.37276  -0.404    0.686\n#&gt; racaAmarela    0.07632    0.37973   0.201    0.841\n#&gt; racaIndigena   0.17594    0.34703   0.507    0.612\n#&gt; tamfam         0.04839    0.05080   0.953    0.341\n#&gt; \n#&gt; (Dispersion parameter for binomial family taken to be 1)\n#&gt; \n#&gt;     Null deviance: 414.81  on 299  degrees of freedom\n#&gt; Residual deviance: 412.87  on 293  degrees of freedom\n#&gt; AIC: 426.87\n#&gt; \n#&gt; Number of Fisher Scoring iterations: 3\n\n\n\n\n6.2.4 Interpretação: Razões de Chances\nOs coeficientes estão na escala log-odds. Para interpretar, convertemos para razões de chances (odds ratios):\n\n# Razões de chances\nexp(coef(fit_logit))\n\n#&gt;   (Intercept) associacaoSim     racaPreta     racaParda   racaAmarela \n#&gt;     0.6710500     1.0816729     0.9664740     0.8602151     1.0793055 \n#&gt;  racaIndigena        tamfam \n#&gt;     1.1923626     1.0495781\n\n# Com intervalos de confiança\nexp(confint(fit_logit))\n\n#&gt;                   2.5 %   97.5 %\n#&gt; (Intercept)   0.3346141 1.331685\n#&gt; associacaoSim 0.6834648 1.712250\n#&gt; racaPreta     0.4836550 1.929389\n#&gt; racaParda     0.4122349 1.784933\n#&gt; racaAmarela   0.5115680 2.277180\n#&gt; racaIndigena  0.6038954 2.361531\n#&gt; tamfam        0.9502666 1.160113\n\n\n\n\n\n\n\n\nDicaInterpretando Odds Ratios\n\n\n\n\nOR = 1: Sem efeito\nOR &gt; 1: Aumenta a chance do evento\nOR &lt; 1: Diminui a chance do evento\n\nPor exemplo, OR = 1.5 significa 50% mais chance.\n\n\n\n\n6.2.5 Probit como alternativa\n\nfit_probit &lt;- glm(alienacao_alta ~ associacao + raca + tamfam,\n                  data = df,\n                  family = binomial(link = \"probit\"))\nsummary(fit_probit)\n\n#&gt; \n#&gt; Call:\n#&gt; glm(formula = alienacao_alta ~ associacao + raca + tamfam, family = binomial(link = \"probit\"), \n#&gt;     data = df)\n#&gt; \n#&gt; Coefficients:\n#&gt;               Estimate Std. Error z value Pr(&gt;|z|)\n#&gt; (Intercept)   -0.24870    0.21931  -1.134    0.257\n#&gt; associacaoSim  0.04868    0.14634   0.333    0.739\n#&gt; racaPreta     -0.02142    0.22011  -0.097    0.922\n#&gt; racaParda     -0.09568    0.23281  -0.411    0.681\n#&gt; racaAmarela    0.04694    0.23762   0.198    0.843\n#&gt; racaIndigena   0.10950    0.21717   0.504    0.614\n#&gt; tamfam         0.03028    0.03175   0.954    0.340\n#&gt; \n#&gt; (Dispersion parameter for binomial family taken to be 1)\n#&gt; \n#&gt;     Null deviance: 414.81  on 299  degrees of freedom\n#&gt; Residual deviance: 412.87  on 293  degrees of freedom\n#&gt; AIC: 426.87\n#&gt; \n#&gt; Number of Fisher Scoring iterations: 4",
+    "crumbs": [
+      "Parte II: Análises Estatísticas",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Modelos Lineares Generalizados</span>"
+    ]
+  },
+  {
+    "objectID": "05-glm.html#regressão-de-poisson",
+    "href": "05-glm.html#regressão-de-poisson",
+    "title": "6  Modelos Lineares Generalizados",
+    "section": "6.3 Regressão de Poisson",
+    "text": "6.3 Regressão de Poisson\nPara variáveis de contagem (0, 1, 2, 3, …).\n\n6.3.1 Quando usar\n\nNúmero de filhos\nNúmero de crimes em uma área\nQuantidade de atividades cívicas\n\n\n\n6.3.2 O Modelo\n\nfit_poisson &lt;- glm(participacao ~ associacao + raca + idade,\n                   data = df,\n                   family = \"poisson\")\nsummary(fit_poisson)\n\n#&gt; \n#&gt; Call:\n#&gt; glm(formula = participacao ~ associacao + raca + idade, family = \"poisson\", \n#&gt;     data = df)\n#&gt; \n#&gt; Coefficients:\n#&gt;                 Estimate Std. Error z value Pr(&gt;|z|)    \n#&gt; (Intercept)    3.8202803  0.0294704 129.631  &lt; 2e-16 ***\n#&gt; associacaoSim -0.0035035  0.0168502  -0.208    0.835    \n#&gt; racaPreta     -0.1076145  0.0261539  -4.115 3.88e-05 ***\n#&gt; racaParda      0.1036065  0.0259918   3.986 6.72e-05 ***\n#&gt; racaAmarela    0.1175252  0.0266192   4.415 1.01e-05 ***\n#&gt; racaIndigena  -0.0094972  0.0251016  -0.378    0.705    \n#&gt; idade          0.0008446  0.0004509   1.873    0.061 .  \n#&gt; ---\n#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n#&gt; \n#&gt; (Dispersion parameter for poisson family taken to be 1)\n#&gt; \n#&gt;     Null deviance: 6301.3  on 299  degrees of freedom\n#&gt; Residual deviance: 6207.2  on 293  degrees of freedom\n#&gt; AIC: 7837.7\n#&gt; \n#&gt; Number of Fisher Scoring iterations: 5\n\n\n\n\n6.3.3 Interpretação\nOs coeficientes representam mudanças no log da contagem esperada. Para interpretar:\n\n# Taxa de incidência (Incidence Rate Ratios)\nexp(coef(fit_poisson))\n\n#&gt;   (Intercept) associacaoSim     racaPreta     racaParda   racaAmarela \n#&gt;    45.6169947     0.9965027     0.8979737     1.1091639     1.1247100 \n#&gt;  racaIndigena         idade \n#&gt;     0.9905478     1.0008450\n\n\n\n\n\n\n\n\nAvisoOverdispersion\n\n\n\nSe a variância for muito maior que a média (overdispersion), considere usar quasi-Poisson ou Binomial Negativa.\n\n# Verificar overdispersion\n# Variância/Média &gt; 1 indica overdispersion\nvar(df$participacao) / mean(df$participacao)\n\n#&gt; [1] 18.71553\n\n\n\n\n\n\n6.3.4 Binomial Negativa\nQuando há overdispersion:\n\nlibrary(MASS)\n\nfit_nb &lt;- glm.nb(participacao ~ associacao + raca,\n                 data = df)\nsummary(fit_nb)\n\n#&gt; \n#&gt; Call:\n#&gt; glm.nb(formula = participacao ~ associacao + raca, data = df, \n#&gt;     init.theta = 1.869481627, link = log)\n#&gt; \n#&gt; Coefficients:\n#&gt;                Estimate Std. Error z value Pr(&gt;|z|)    \n#&gt; (Intercept)    3.861675   0.100629  38.375   &lt;2e-16 ***\n#&gt; associacaoSim -0.006832   0.086807  -0.079    0.937    \n#&gt; racaPreta     -0.107332   0.130689  -0.821    0.411    \n#&gt; racaParda      0.102049   0.136977   0.745    0.456    \n#&gt; racaAmarela    0.115446   0.140915   0.819    0.413    \n#&gt; racaIndigena  -0.008633   0.128560  -0.067    0.946    \n#&gt; ---\n#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n#&gt; \n#&gt; (Dispersion parameter for Negative Binomial(1.8695) family taken to be 1)\n#&gt; \n#&gt;     Null deviance: 334.86  on 299  degrees of freedom\n#&gt; Residual deviance: 331.46  on 294  degrees of freedom\n#&gt; AIC: 2890.4\n#&gt; \n#&gt; Number of Fisher Scoring iterations: 1\n#&gt; \n#&gt; \n#&gt;               Theta:  1.869 \n#&gt;           Std. Err.:  0.153 \n#&gt; \n#&gt;  2 x log-likelihood:  -2876.374",
+    "crumbs": [
+      "Parte II: Análises Estatísticas",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Modelos Lineares Generalizados</span>"
+    ]
+  },
+  {
+    "objectID": "05-glm.html#regressão-gamma",
+    "href": "05-glm.html#regressão-gamma",
+    "title": "6  Modelos Lineares Generalizados",
+    "section": "6.4 Regressão Gamma",
+    "text": "6.4 Regressão Gamma\nPara variáveis contínuas positivas com distribuição assimétrica (como renda ou tempo).\n\n# Ajustar para garantir valores positivos\ndf$renda &lt;- abs(rnorm(n, 3000, 1500)) + 100\n\nfit_gamma &lt;- glm(renda ~ associacao + raca + idade,\n                 data = df,\n                 family = Gamma(link = \"log\"))\nsummary(fit_gamma)\n\n#&gt; \n#&gt; Call:\n#&gt; glm(formula = renda ~ associacao + raca + idade, family = Gamma(link = \"log\"), \n#&gt;     data = df)\n#&gt; \n#&gt; Coefficients:\n#&gt;                Estimate Std. Error t value Pr(&gt;|t|)    \n#&gt; (Intercept)    8.103512   0.098429  82.328   &lt;2e-16 ***\n#&gt; associacaoSim -0.053051   0.056551  -0.938    0.349    \n#&gt; racaPreta      0.034753   0.084717   0.410    0.682    \n#&gt; racaParda      0.074835   0.089024   0.841    0.401    \n#&gt; racaAmarela   -0.002050   0.091627  -0.022    0.982    \n#&gt; racaIndigena  -0.051896   0.083422  -0.622    0.534    \n#&gt; idade         -0.000311   0.001515  -0.205    0.838    \n#&gt; ---\n#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n#&gt; \n#&gt; (Dispersion parameter for Gamma family taken to be 0.2341302)\n#&gt; \n#&gt;     Null deviance: 106.23  on 299  degrees of freedom\n#&gt; Residual deviance: 105.43  on 293  degrees of freedom\n#&gt; AIC: 5309.1\n#&gt; \n#&gt; Number of Fisher Scoring iterations: 5",
+    "crumbs": [
+      "Parte II: Análises Estatísticas",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Modelos Lineares Generalizados</span>"
+    ]
+  },
+  {
+    "objectID": "05-glm.html#modelos-de-duas-partes-hurdle",
+    "href": "05-glm.html#modelos-de-duas-partes-hurdle",
+    "title": "6  Modelos Lineares Generalizados",
+    "section": "6.5 Modelos de Duas Partes (Hurdle)",
+    "text": "6.5 Modelos de Duas Partes (Hurdle)\nPara dados com excesso de zeros (zero-inflated):\n\nlibrary(pscl)\n\n# Criar variável com muitos zeros\ndf$participacao_z &lt;- ifelse(sample(1:10, n, replace = TRUE) &gt; 3, \n                            df$participacao, 0)\n\nfit_hurdle &lt;- hurdle(participacao_z ~ associacao + raca,\n                     data = df)\nsummary(fit_hurdle)\n\n#&gt; \n#&gt; Call:\n#&gt; hurdle(formula = participacao_z ~ associacao + raca, data = df)\n#&gt; \n#&gt; Pearson residuals:\n#&gt;     Min      1Q  Median      3Q     Max \n#&gt; -1.5206 -1.2803 -0.4569  1.1632  3.0701 \n#&gt; \n#&gt; Count model coefficients (truncated poisson with log link):\n#&gt;                Estimate Std. Error z value Pr(&gt;|z|)    \n#&gt; (Intercept)    3.943737   0.023756 166.008  &lt; 2e-16 ***\n#&gt; associacaoSim  0.007321   0.020027   0.366 0.714691    \n#&gt; racaPreta     -0.105385   0.030592  -3.445 0.000571 ***\n#&gt; racaParda      0.128927   0.030681   4.202 2.64e-05 ***\n#&gt; racaAmarela    0.116988   0.032624   3.586 0.000336 ***\n#&gt; racaIndigena  -0.081516   0.030067  -2.711 0.006706 ** \n#&gt; Zero hurdle model coefficients (binomial with logit link):\n#&gt;               Estimate Std. Error z value Pr(&gt;|z|)  \n#&gt; (Intercept)    0.64147    0.28310   2.266   0.0235 *\n#&gt; associacaoSim -0.11743    0.24591  -0.478   0.6330  \n#&gt; racaPreta      0.26913    0.37456   0.719   0.4724  \n#&gt; racaParda      0.07722    0.38634   0.200   0.8416  \n#&gt; racaAmarela   -0.25335    0.38854  -0.652   0.5144  \n#&gt; racaIndigena   0.16407    0.36419   0.451   0.6523  \n#&gt; ---\n#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1 \n#&gt; \n#&gt; Number of iterations in BFGS optimization: 12 \n#&gt; Log-likelihood: -2579 on 12 Df\n\n\n\n\n\n\n\n\nNotaModelos Hurdle vs. Zero-Inflated\n\n\n\n\nHurdle: Zeros vêm de um processo diferente (decidiu participar ou não)\nZero-Inflated: Zeros estruturais misturados com zeros do processo de contagem",
+    "crumbs": [
+      "Parte II: Análises Estatísticas",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Modelos Lineares Generalizados</span>"
+    ]
+  },
+  {
+    "objectID": "05-glm.html#regressão-beta",
+    "href": "05-glm.html#regressão-beta",
+    "title": "6  Modelos Lineares Generalizados",
+    "section": "6.6 Regressão Beta",
+    "text": "6.6 Regressão Beta\nPara variáveis que são proporções ou estão limitadas entre 0 e 1.\n\nlibrary(betareg)\n\n# Criar proporção\ndf$prop_tempo_trabalho &lt;- (df$participacao + 1) / 102  # Entre 0 e 1\n\nfit_beta &lt;- betareg(prop_tempo_trabalho ~ associacao + raca,\n                    data = df)\nsummary(fit_beta)\n\n#&gt; \n#&gt; Call:\n#&gt; betareg(formula = prop_tempo_trabalho ~ associacao + raca, data = df)\n#&gt; \n#&gt; Quantile residuals:\n#&gt;     Min      1Q  Median      3Q     Max \n#&gt; -2.5182 -0.7818 -0.0711  0.6559  2.6130 \n#&gt; \n#&gt; Coefficients (mean model with logit link):\n#&gt;                Estimate Std. Error z value Pr(&gt;|z|)\n#&gt; (Intercept)   -0.060640   0.147055  -0.412    0.680\n#&gt; associacaoSim -0.027822   0.126872  -0.219    0.826\n#&gt; racaPreta     -0.147733   0.190831  -0.774    0.439\n#&gt; racaParda      0.177742   0.200428   0.887    0.375\n#&gt; racaAmarela    0.177948   0.206223   0.863    0.388\n#&gt; racaIndigena   0.008116   0.187828   0.043    0.966\n#&gt; \n#&gt; Phi coefficients (precision model with identity link):\n#&gt;       Estimate Std. Error z value Pr(&gt;|z|)    \n#&gt; (phi)   2.0901     0.1441    14.5   &lt;2e-16 ***\n#&gt; ---\n#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1 \n#&gt; \n#&gt; Type of estimator: ML (maximum likelihood)\n#&gt; Log-likelihood: 2.162 on 7 Df\n#&gt; Pseudo R-squared: 0.01279\n#&gt; Number of iterations: 27 (BFGS) + 1 (Fisher scoring)",
+    "crumbs": [
+      "Parte II: Análises Estatísticas",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Modelos Lineares Generalizados</span>"
+    ]
+  },
+  {
+    "objectID": "05-glm.html#escolhendo-a-família-apropriada",
+    "href": "05-glm.html#escolhendo-a-família-apropriada",
+    "title": "6  Modelos Lineares Generalizados",
+    "section": "6.7 Escolhendo a Família Apropriada",
+    "text": "6.7 Escolhendo a Família Apropriada\n\n\n\nTipo de Variável\nFamília\nFunção de Ligação\n\n\n\n\nContínua (normal)\ngaussian\nidentity\n\n\nBinária (0/1)\nbinomial\nlogit ou probit\n\n\nContagem\npoisson\nlog\n\n\nContagem (overdispersion)\nquasipoisson ou NB\nlog\n\n\nContínua positiva assimétrica\nGamma\nlog\n\n\nProporção (0 &lt; y &lt; 1)\nBeta\nlogit\n\n\nContagem com muitos zeros\nHurdle/ZIP\nlog",
+    "crumbs": [
+      "Parte II: Análises Estatísticas",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Modelos Lineares Generalizados</span>"
+    ]
+  },
+  {
+    "objectID": "05-glm.html#verificando-ajuste-do-modelo",
+    "href": "05-glm.html#verificando-ajuste-do-modelo",
+    "title": "6  Modelos Lineares Generalizados",
+    "section": "6.8 Verificando Ajuste do Modelo",
+    "text": "6.8 Verificando Ajuste do Modelo\n\n6.8.1 Deviance e AIC\n\n# Comparar modelos\nAIC(fit_logit)\n\n#&gt; [1] 426.8656\n\nBIC(fit_logit)\n\n#&gt; [1] 452.7921\n\n# Deviance\ndeviance(fit_logit)\n\n#&gt; [1] 412.8656\n\n\n\n\n6.8.2 Pseudo R²\n\nlibrary(pscl)\n\n# Pseudo R² de McFadden\npR2(fit_logit)\n\n#&gt; fitting null model for pseudo-r2\n\n\n#&gt;           llh       llhNull            G2      McFadden          r2ML \n#&gt; -2.064328e+02 -2.074038e+02  1.942062e+00  4.681838e-03  6.452633e-03 \n#&gt;          r2CU \n#&gt;  8.613872e-03",
+    "crumbs": [
+      "Parte II: Análises Estatísticas",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Modelos Lineares Generalizados</span>"
+    ]
+  },
+  {
+    "objectID": "05-glm.html#exercícios",
+    "href": "05-glm.html#exercícios",
+    "title": "6  Modelos Lineares Generalizados",
+    "section": "Exercícios",
+    "text": "Exercícios\n\n6.8.3 Exercício 1\nCom dados de uma pesquisa eleitoral (simule se necessário):\n\nModele a probabilidade de votar usando regressão logística\nInclua como preditores: idade, escolaridade e renda\nCalcule e interprete as odds ratios\n\n\n\n6.8.4 Exercício 2\nUsando contagem de participação em atividades cívicas:\n\nAjuste um modelo de Poisson\nVerifique se há overdispersion\nSe necessário, ajuste uma binomial negativa e compare\n\n\n\n6.8.5 Exercício 3\nCrie uma variável de proporção (por exemplo, proporção da renda gasta em moradia) e ajuste um modelo de regressão Beta.",
+    "crumbs": [
+      "Parte II: Análises Estatísticas",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Modelos Lineares Generalizados</span>"
+    ]
+  },
+  {
+    "objectID": "05-glm.html#resumo-do-capítulo",
+    "href": "05-glm.html#resumo-do-capítulo",
+    "title": "6  Modelos Lineares Generalizados",
+    "section": "Resumo do Capítulo",
+    "text": "Resumo do Capítulo\nNeste capítulo, aprendemos:\n\nRegressão logística: Para variáveis binárias, interpretamos odds ratios\nRegressão de Poisson: Para contagens, interpretamos razões de taxas\nBinomial Negativa: Para contagens com overdispersion\nGamma: Para variáveis contínuas positivas assimétricas\nBeta: Para proporções entre 0 e 1\nHurdle/ZIP: Para dados com excesso de zeros\n\nA escolha da família depende da natureza da sua variável dependente.\nNo próximo capítulo, abordaremos Modelos Multinível para dados com estrutura hierárquica ou de cluster.",
+    "crumbs": [
+      "Parte II: Análises Estatísticas",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Modelos Lineares Generalizados</span>"
+    ]
+  },
+  {
+    "objectID": "06-multinivel.html",
+    "href": "06-multinivel.html",
+    "title": "7  Modelos Multinível",
+    "section": "",
+    "text": "7.1 Por que Modelos Multinível?\nDados sociais frequentemente têm estrutura hierárquica:\nA regressão tradicional assume independência entre observações. Quando há clusters, essa suposição é violada.\nlibrary(tidyverse)\n\nset.seed(123)\nn &lt;- 300\n\ndf &lt;- data.frame(\n  id = 1:n,\n  raca = sample(1:5, n, replace = TRUE),\n  alienacao = sample(0:27, n, replace = TRUE),\n  participacao = sample(0:100, n, replace = TRUE),\n  associacao = sample(c(0, 1), n, replace = TRUE),\n  tamfam = sample(1:8, n, replace = TRUE),\n  bairro = sample(1:30, n, replace = TRUE)\n) %&gt;% \n  mutate(\n    raca = factor(raca, labels = c(\"Branca\", \"Preta\", \"Parda\", \"Amarela\", \"Indigena\")),\n    associacao = factor(associacao, labels = c(\"Sem Associacao\", \"Com Associacao\")),\n    alien2 = ifelse(alienacao &gt;= 15, 1, 0)\n  )",
+    "crumbs": [
+      "Parte II: Análises Estatísticas",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Modelos Multinível</span>"
+    ]
+  },
+  {
+    "objectID": "06-multinivel.html#por-que-modelos-multinível",
+    "href": "06-multinivel.html#por-que-modelos-multinível",
+    "title": "7  Modelos Multinível",
+    "section": "",
+    "text": "Estudantes aninhados em escolas\nMoradores em bairros\nTrabalhadores em empresas\nMedidas repetidas no tempo",
+    "crumbs": [
+      "Parte II: Análises Estatísticas",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Modelos Multinível</span>"
+    ]
+  },
+  {
+    "objectID": "06-multinivel.html#duas-abordagens-principais",
+    "href": "06-multinivel.html#duas-abordagens-principais",
+    "title": "7  Modelos Multinível",
+    "section": "7.2 Duas Abordagens Principais",
+    "text": "7.2 Duas Abordagens Principais\n\n7.2.1 GEE (Generalized Estimating Equations)\n\nFoca em efeitos populacionais médios\nRobusto a especificação incorreta da correlação\nNão modela variação entre clusters\nInterpretação: “Qual é o efeito médio na população?”\n\n\n\n7.2.2 Modelos de Efeitos Mistos (Mixed Effects)\n\nModela variação entre e dentro de clusters\nInclui efeitos fixos E aleatórios\nPermite previsões cluster-específicas\nInterpretação: “Qual é o efeito para um indivíduo típico?”",
+    "crumbs": [
+      "Parte II: Análises Estatísticas",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Modelos Multinível</span>"
+    ]
+  },
+  {
+    "objectID": "06-multinivel.html#gee-com-geepack",
+    "href": "06-multinivel.html#gee-com-geepack",
+    "title": "7  Modelos Multinível",
+    "section": "7.3 GEE com geepack",
+    "text": "7.3 GEE com geepack\n\n7.3.1 Preparando os dados\n\nlibrary(geepack)\n\n# Remover valores ausentes\ndf2 &lt;- df %&gt;%\n  filter(complete.cases(alienacao, tamfam, participacao, raca, associacao))\n\n\n\n7.3.2 Ajustando o modelo\n\nfit_gee &lt;- geeglm(alienacao ~ associacao + tamfam + participacao + raca,\n                  data = df2,\n                  id = bairro,\n                  corstr = \"exchangeable\")\nsummary(fit_gee)\n\n#&gt; \n#&gt; Call:\n#&gt; geeglm(formula = alienacao ~ associacao + tamfam + participacao + \n#&gt;     raca, data = df2, id = bairro, corstr = \"exchangeable\")\n#&gt; \n#&gt;  Coefficients:\n#&gt;                          Estimate  Std.err   Wald Pr(&gt;|W|)    \n#&gt; (Intercept)              15.04755  1.62251 86.012   &lt;2e-16 ***\n#&gt; associacaoCom Associacao  0.29865  0.93332  0.102    0.749    \n#&gt; tamfam                   -0.18516  0.20179  0.842    0.359    \n#&gt; participacao             -0.01230  0.01546  0.633    0.426    \n#&gt; racaPreta                 0.55346  1.38022  0.161    0.688    \n#&gt; racaParda                 0.66455  1.45524  0.209    0.648    \n#&gt; racaAmarela               1.36782  1.42712  0.919    0.338    \n#&gt; racaIndigena             -1.82975  1.38256  1.752    0.186    \n#&gt; ---\n#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n#&gt; \n#&gt; Correlation structure = exchangeable \n#&gt; Estimated Scale Parameters:\n#&gt; \n#&gt;             Estimate Std.err\n#&gt; (Intercept)     63.8    3.36\n#&gt;   Link = identity \n#&gt; \n#&gt; Estimated Correlation Parameters:\n#&gt;       Estimate Std.err\n#&gt; alpha   -0.296  0.1899\n#&gt; Number of clusters:   295  Maximum cluster size: 2\n\n\n\n\n7.3.3 Estruturas de Correlação\n\n\n\nEstrutura\nDescrição\nQuando usar\n\n\n\n\nindependence\nSem correlação assumida\nBaseline/comparação\n\n\nexchangeable\nCorrelação igual entre pares\nClusters homogêneos\n\n\nar1\nAutorregressiva\nDados longitudinais\n\n\nunstructured\nSem restrição\nPequenos clusters\n\n\n\n\n\n\n\n\n\nDicaDica Prática\n\n\n\nComece com exchangeable para clusters (como bairros) e ar1 para dados longitudinais.\n\n\n\n\n7.3.4 Interpretação\nOs coeficientes são interpretados como em regressão linear padrão:\n\nassociacaoCom Associacao: Diferença na alienação entre quem tem e não tem associação\nOs erros padrão são corrigidos para a estrutura de cluster",
+    "crumbs": [
+      "Parte II: Análises Estatísticas",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Modelos Multinível</span>"
+    ]
+  },
+  {
+    "objectID": "06-multinivel.html#efeitos-mistos-com-lme4",
+    "href": "06-multinivel.html#efeitos-mistos-com-lme4",
+    "title": "7  Modelos Multinível",
+    "section": "7.4 Efeitos Mistos com lme4",
+    "text": "7.4 Efeitos Mistos com lme4\n\n7.4.1 Modelo básico\n\nlibrary(lme4)\n\nfit_me &lt;- lmer(alienacao ~ associacao + tamfam + participacao + raca + (1 | bairro),\n               data = df2,\n               REML = FALSE)\nsummary(fit_me)\n\n#&gt; Linear mixed model fit by maximum likelihood  ['lmerMod']\n#&gt; Formula: alienacao ~ associacao + tamfam + participacao + raca + (1 |  \n#&gt;     bairro)\n#&gt;    Data: df2\n#&gt; \n#&gt;       AIC       BIC    logLik -2*log(L)  df.resid \n#&gt;      2118      2155     -1049      2098       290 \n#&gt; \n#&gt; Scaled residuals: \n#&gt;     Min      1Q  Median      3Q     Max \n#&gt; -1.8743 -0.8597  0.0134  0.8272  1.9337 \n#&gt; \n#&gt; Random effects:\n#&gt;  Groups   Name        Variance Std.Dev.\n#&gt;  bairro   (Intercept)  0.0     0.00    \n#&gt;  Residual             63.8     7.99    \n#&gt; Number of obs: 300, groups:  bairro, 30\n#&gt; \n#&gt; Fixed effects:\n#&gt;                          Estimate Std. Error t value\n#&gt; (Intercept)               15.0868     1.5809    9.54\n#&gt; associacaoCom Associacao   0.2662     0.9345    0.28\n#&gt; tamfam                    -0.1779     0.2073   -0.86\n#&gt; participacao              -0.0114     0.0154   -0.74\n#&gt; racaPreta                  0.4440     1.4092    0.32\n#&gt; racaParda                  0.5929     1.4782    0.40\n#&gt; racaAmarela                1.2990     1.5147    0.86\n#&gt; racaIndigena              -1.9507     1.3784   -1.42\n#&gt; \n#&gt; Correlation of Fixed Effects:\n#&gt;             (Intr) asscCA tamfam prtcpc racPrt racPrd rcAmrl\n#&gt; assccCmAssc -0.322                                          \n#&gt; tamfam      -0.550 -0.026                                   \n#&gt; participaca -0.491  0.099  0.017                            \n#&gt; racaPreta   -0.337  0.006 -0.073 -0.115                     \n#&gt; racaParda   -0.321 -0.042 -0.056 -0.096  0.471              \n#&gt; racaAmarela -0.412  0.073 -0.021  0.011  0.447  0.423       \n#&gt; racaIndigen -0.417  0.028  0.001 -0.062  0.498  0.472  0.458\n#&gt; optimizer (nloptwrap) convergence code: 0 (OK)\n#&gt; boundary (singular) fit: see help('isSingular')\n\n\nA notação (1 | bairro) especifica um intercepto aleatório para cada bairro.\n\n\n7.4.2 Entendendo a saída\n\n# Variância entre clusters (bairros)\nVarCorr(fit_me)\n\n#&gt;  Groups   Name        Std.Dev.\n#&gt;  bairro   (Intercept) 0.00    \n#&gt;  Residual             7.99\n\n# Efeitos fixos\nfixef(fit_me)\n\n#&gt;              (Intercept) associacaoCom Associacao                   tamfam \n#&gt;                  15.0868                   0.2662                  -0.1779 \n#&gt;             participacao                racaPreta                racaParda \n#&gt;                  -0.0114                   0.4440                   0.5929 \n#&gt;              racaAmarela             racaIndigena \n#&gt;                   1.2990                  -1.9507\n\n# Efeitos aleatórios (por bairro)\nranef(fit_me)$bairro %&gt;% head()\n\n#&gt;   (Intercept)\n#&gt; 1           0\n#&gt; 2           0\n#&gt; 3           0\n#&gt; 4           0\n#&gt; 5           0\n#&gt; 6           0\n\n\n\n\n7.4.3 Testando significância\nO lme4 não fornece valores-p diretamente. Podemos usar comparação de modelos:\n\n# Modelo sem associação\nfit_me_sem &lt;- lmer(alienacao ~ tamfam + participacao + raca + (1 | bairro),\n                   data = df2,\n                   REML = FALSE)\n\n# Comparar modelos\nanova(fit_me_sem, fit_me)\n\n#&gt; Data: df2\n#&gt; Models:\n#&gt; fit_me_sem: alienacao ~ tamfam + participacao + raca + (1 | bairro)\n#&gt; fit_me: alienacao ~ associacao + tamfam + participacao + raca + (1 | bairro)\n#&gt;            npar  AIC  BIC logLik -2*log(L) Chisq Df Pr(&gt;Chisq)\n#&gt; fit_me_sem    9 2116 2149  -1049      2098                    \n#&gt; fit_me       10 2118 2155  -1049      2098  0.08  1       0.78\n\n\n\n\n7.4.4 Intercepto e inclinação aleatórios\nPara permitir que o efeito de uma variável varie por cluster:\n\n# Intercepto E inclinação aleatórios para participação\nfit_me2 &lt;- lmer(alienacao ~ participacao + (1 + participacao | bairro),\n                data = df2)",
+    "crumbs": [
+      "Parte II: Análises Estatísticas",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Modelos Multinível</span>"
+    ]
+  },
+  {
+    "objectID": "06-multinivel.html#efeitos-mistos-generalizados",
+    "href": "06-multinivel.html#efeitos-mistos-generalizados",
+    "title": "7  Modelos Multinível",
+    "section": "7.5 Efeitos Mistos Generalizados",
+    "text": "7.5 Efeitos Mistos Generalizados\nPara variáveis dependentes não-normais, use glmer():\n\nfit_glmer &lt;- glmer(alien2 ~ associacao + tamfam + (1 | bairro),\n                   data = df2,\n                   family = \"binomial\")\nsummary(fit_glmer)\n\n#&gt; Generalized linear mixed model fit by maximum likelihood (Laplace\n#&gt;   Approximation) [glmerMod]\n#&gt;  Family: binomial  ( logit )\n#&gt; Formula: alien2 ~ associacao + tamfam + (1 | bairro)\n#&gt;    Data: df2\n#&gt; \n#&gt;       AIC       BIC    logLik -2*log(L)  df.resid \n#&gt;     423.3     438.1    -207.6     415.3       296 \n#&gt; \n#&gt; Scaled residuals: \n#&gt;    Min     1Q Median     3Q    Max \n#&gt; -1.027 -0.966 -0.911  1.023  1.098 \n#&gt; \n#&gt; Random effects:\n#&gt;  Groups Name        Variance Std.Dev.\n#&gt;  bairro (Intercept) 0        0       \n#&gt; Number of obs: 300, groups:  bairro, 30\n#&gt; \n#&gt; Fixed effects:\n#&gt;                          Estimate Std. Error z value Pr(&gt;|z|)\n#&gt; (Intercept)               0.00119    0.27368    0.00     1.00\n#&gt; associacaoCom Associacao  0.07481    0.23180    0.32     0.75\n#&gt; tamfam                   -0.02347    0.05176   -0.45     0.65\n#&gt; \n#&gt; Correlation of Fixed Effects:\n#&gt;             (Intr) asscCA\n#&gt; assccCmAssc -0.369       \n#&gt; tamfam      -0.816 -0.032\n#&gt; optimizer (Nelder_Mead) convergence code: 0 (OK)\n#&gt; boundary (singular) fit: see help('isSingular')\n\n\n\n7.5.1 Convertendo para Odds Ratios\n\nexp(fixef(fit_glmer))\n\n#&gt;              (Intercept) associacaoCom Associacao                   tamfam \n#&gt;                   1.0012                   1.0777                   0.9768\n\n\n\n\n\n\n\n\nAvisoConvergência\n\n\n\nModelos multinível generalizados podem ter problemas de convergência. Se isso ocorrer:\n\nSimplifique a estrutura aleatória\nEscale variáveis numéricas (use scale())\nAumente o número de iterações",
+    "crumbs": [
+      "Parte II: Análises Estatísticas",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Modelos Multinível</span>"
+    ]
+  },
+  {
+    "objectID": "06-multinivel.html#gee-vs.-efeitos-mistos-quando-usar",
+    "href": "06-multinivel.html#gee-vs.-efeitos-mistos-quando-usar",
+    "title": "7  Modelos Multinível",
+    "section": "7.6 GEE vs. Efeitos Mistos: Quando usar?",
+    "text": "7.6 GEE vs. Efeitos Mistos: Quando usar?\n\n\n\n\n\n\n\n\nCritério\nGEE\nEfeitos Mistos\n\n\n\n\nObjetivo\nEfeito médio populacional\nEfeito condicional ao cluster\n\n\nPrevisão\nApenas média\nPara clusters específicos\n\n\nDados ausentes\nRequer MCAR\nTolera MAR\n\n\nInterpretação\nMais simples\nMais complexa\n\n\nVariância\nNão modela\nModela entre/dentro\n\n\n\n\n\n\n\n\n\nDicaRegra geral\n\n\n\n\nGEE: Quando o interesse é em efeitos populacionais médios\nEfeitos Mistos: Quando a variação entre clusters é de interesse teórico",
+    "crumbs": [
+      "Parte II: Análises Estatísticas",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Modelos Multinível</span>"
+    ]
+  },
+  {
+    "objectID": "06-multinivel.html#exercícios",
+    "href": "06-multinivel.html#exercícios",
+    "title": "7  Modelos Multinível",
+    "section": "Exercícios",
+    "text": "Exercícios\n\n7.6.1 Exercício 1\nCom dados de estudantes aninhados em escolas:\n\nAjuste um modelo de efeitos mistos para desempenho escolar\nInclua intercepto aleatório por escola\nInterprete a variância entre escolas\n\n\n\n7.6.2 Exercício 2\nUsando os mesmos dados:\n\nAjuste um modelo GEE com estrutura exchangeable\nCompare os coeficientes com o modelo de efeitos mistos\nQual abordagem é mais apropriada para sua pergunta de pesquisa?\n\n\n\n7.6.3 Exercício 3\nPara dados binários agrupados:\n\nUse glmer() para modelar a probabilidade de participação\nCalcule os odds ratios\nVerifique se há problemas de convergência",
+    "crumbs": [
+      "Parte II: Análises Estatísticas",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Modelos Multinível</span>"
+    ]
+  },
+  {
+    "objectID": "06-multinivel.html#resumo-do-capítulo",
+    "href": "06-multinivel.html#resumo-do-capítulo",
+    "title": "7  Modelos Multinível",
+    "section": "Resumo do Capítulo",
+    "text": "Resumo do Capítulo\nNeste capítulo, aprendemos:\n\nDados hierárquicos violam a suposição de independência\nGEE fornece estimativas populacionais robustas usando geeglm()\nEfeitos Mistos modelam variação entre/dentro de clusters usando lmer()\nA escolha depende do objetivo de pesquisa\nglmer() estende para variáveis dependentes não-normais\n\nNo próximo capítulo, exploraremos Outras Técnicas de Modelagem: mediação, equações estruturais e machine learning.",
+    "crumbs": [
+      "Parte II: Análises Estatísticas",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Modelos Multinível</span>"
+    ]
+  },
+  {
+    "objectID": "07-outras-tecnicas.html",
+    "href": "07-outras-tecnicas.html",
+    "title": "8  Outras Técnicas",
+    "section": "",
+    "text": "8.1 Modelagem de Mediação\nA mediação investiga como um efeito ocorre através de uma variável intermediária.\nlibrary(tidyverse)\nlibrary(lavaan)\n\nset.seed(123)\nn &lt;- 300\n\ndf &lt;- data.frame(\n  id = 1:n,\n  associacao = sample(c(0, 1), n, replace = TRUE),\n  alienacao = sample(0:27, n, replace = TRUE),\n  idade = sample(18:80, n, replace = TRUE),\n  escolaridade = sample(1:5, n, replace = TRUE)\n) %&gt;% \n  mutate(\n    # Participação influenciada por associação e alienação\n    participacao = 20 + 10 * associacao - 0.5 * alienacao + 0.2 * idade + rnorm(n, 0, 10),\n    participacao = pmax(0, pmin(100, participacao))  # Limitar entre 0-100\n  )",
+    "crumbs": [
+      "Parte II: Análises Estatísticas",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Outras Técnicas</span>"
+    ]
+  },
+  {
+    "objectID": "07-outras-tecnicas.html#modelagem-de-mediação",
+    "href": "07-outras-tecnicas.html#modelagem-de-mediação",
+    "title": "8  Outras Técnicas",
+    "section": "",
+    "text": "8.1.1 O Modelo Conceitual\n\nflowchart LR\n    A[Associação] --&gt; B[Alienação]\n    B --&gt; C[Participação]\n    A --&gt; C\n\n\n\n\nflowchart LR\n    A[Associação] --&gt; B[Alienação]\n    B --&gt; C[Participação]\n    A --&gt; C\n\n\n\n\n\n\n\nEfeito direto: Associação → Participação\nEfeito indireto: Associação → Alienação → Participação\n\n\n\n8.1.2 Especificando o modelo em lavaan\n\nmodel_med &lt;- \"\n  # Regressões\n  alienacao ~ a*associacao\n  participacao ~ b*alienacao + c*associacao\n  \n  # Efeitos indireto e total\n  indireto := a*b\n  total := c + a*b\n\"\n\nfit_med &lt;- sem(model_med, data = df)\nsummary(fit_med)\n\n#&gt; lavaan 0.6-20 ended normally after 8 iterations\n#&gt; \n#&gt;   Estimator                                         ML\n#&gt;   Optimization method                           NLMINB\n#&gt;   Number of model parameters                         5\n#&gt; \n#&gt;   Number of observations                           300\n#&gt; \n#&gt; Model Test User Model:\n#&gt;                                                       \n#&gt;   Test statistic                                 0.000\n#&gt;   Degrees of freedom                                 0\n#&gt; \n#&gt; Parameter Estimates:\n#&gt; \n#&gt;   Standard errors                             Standard\n#&gt;   Information                                 Expected\n#&gt;   Information saturated (h1) model          Structured\n#&gt; \n#&gt; Regressions:\n#&gt;                    Estimate  Std.Err  z-value  P(&gt;|z|)\n#&gt;   alienacao ~                                         \n#&gt;     associacao (a)   -0.441    0.906   -0.487    0.627\n#&gt;   participacao ~                                      \n#&gt;     alienacao  (b)   -0.471    0.083   -5.700    0.000\n#&gt;     associacao (c)    7.833    1.298    6.034    0.000\n#&gt; \n#&gt; Variances:\n#&gt;                    Estimate  Std.Err  z-value  P(&gt;|z|)\n#&gt;    .alienacao        61.575    5.028   12.247    0.000\n#&gt;    .participacao    126.168   10.302   12.247    0.000\n#&gt; \n#&gt; Defined Parameters:\n#&gt;                    Estimate  Std.Err  z-value  P(&gt;|z|)\n#&gt;     indireto          0.208    0.429    0.485    0.628\n#&gt;     total             8.040    1.366    5.886    0.000\n\n\n\n\n8.1.3 Interpretação\n\n# Parâmetros com IC\nparameterEstimates(fit_med, ci = TRUE, standardized = TRUE)\n\n#&gt;            lhs op          rhs    label     est     se      z pvalue ci.lower\n#&gt; 1    alienacao  ~   associacao        a  -0.441  0.906 -0.487  0.627   -2.218\n#&gt; 2 participacao  ~    alienacao        b  -0.471  0.083 -5.700  0.000   -0.633\n#&gt; 3 participacao  ~   associacao        c   7.833  1.298  6.034  0.000    5.289\n#&gt; 4    alienacao ~~    alienacao           61.575  5.028 12.247  0.000   51.721\n#&gt; 5 participacao ~~ participacao          126.168 10.302 12.247  0.000  105.978\n#&gt; 6   associacao ~~   associacao            0.250  0.000     NA     NA    0.250\n#&gt; 7     indireto :=          a*b indireto   0.208  0.429  0.485  0.628   -0.632\n#&gt; 8        total :=        c+a*b    total   8.040  1.366  5.886  0.000    5.363\n#&gt;   ci.upper  std.lv std.all std.nox\n#&gt; 1    1.336  -0.441  -0.028  -0.056\n#&gt; 2   -0.309  -0.471  -0.296  -0.296\n#&gt; 3   10.377   7.833   0.313   0.627\n#&gt; 4   71.428  61.575   0.999   0.999\n#&gt; 5  146.359 126.168   0.809   0.809\n#&gt; 6    0.250   0.250   1.000   0.250\n#&gt; 7    1.048   0.208   0.008   0.017\n#&gt; 8   10.717   8.040   0.322   0.644\n\n\n\na: Efeito de associação em alienação\nb: Efeito de alienação em participação (controlando associação)\nc: Efeito direto de associação em participação\n**indireto (a*b)**: Efeito mediado por alienação\n\n\n\n\n\n\n\nDicaBootstrap para ICs\n\n\n\nPara intervalos de confiança robustos do efeito indireto:\n\nfit_boot &lt;- sem(model_med, data = df, se = \"bootstrap\", bootstrap = 1000)",
+    "crumbs": [
+      "Parte II: Análises Estatísticas",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Outras Técnicas</span>"
+    ]
+  },
+  {
+    "objectID": "07-outras-tecnicas.html#análise-fatorial-confirmatória-cfa",
+    "href": "07-outras-tecnicas.html#análise-fatorial-confirmatória-cfa",
+    "title": "8  Outras Técnicas",
+    "section": "8.2 Análise Fatorial Confirmatória (CFA)",
+    "text": "8.2 Análise Fatorial Confirmatória (CFA)\nA CFA testa se itens observados formam fatores latentes hipotizados.\n\n8.2.1 Exemplo: Escala de Alienação\n\n# Criar itens simulados de alienação\ndf &lt;- df %&gt;% \n  mutate(\n    alien1 = round(alienacao / 3 + rnorm(n, 0, 2)),\n    alien2 = round(alienacao / 3 + rnorm(n, 0, 2)),\n    alien3 = round(alienacao / 3 + rnorm(n, 0, 2))\n  )\n\nmodel_cfa &lt;- \"\n  aliena =~ alien1 + alien2 + alien3\n\"\n\nfit_cfa &lt;- cfa(model_cfa, data = df)\nsummary(fit_cfa, fit.measures = TRUE)\n\n#&gt; lavaan 0.6-20 ended normally after 24 iterations\n#&gt; \n#&gt;   Estimator                                         ML\n#&gt;   Optimization method                           NLMINB\n#&gt;   Number of model parameters                         6\n#&gt; \n#&gt;   Number of observations                           300\n#&gt; \n#&gt; Model Test User Model:\n#&gt;                                                       \n#&gt;   Test statistic                                 0.000\n#&gt;   Degrees of freedom                                 0\n#&gt; \n#&gt; Model Test Baseline Model:\n#&gt; \n#&gt;   Test statistic                               367.225\n#&gt;   Degrees of freedom                                 3\n#&gt;   P-value                                        0.000\n#&gt; \n#&gt; User Model versus Baseline Model:\n#&gt; \n#&gt;   Comparative Fit Index (CFI)                    1.000\n#&gt;   Tucker-Lewis Index (TLI)                       1.000\n#&gt; \n#&gt; Loglikelihood and Information Criteria:\n#&gt; \n#&gt;   Loglikelihood user model (H0)              -2182.843\n#&gt;   Loglikelihood unrestricted model (H1)      -2182.843\n#&gt;                                                       \n#&gt;   Akaike (AIC)                                4377.686\n#&gt;   Bayesian (BIC)                              4399.909\n#&gt;   Sample-size adjusted Bayesian (SABIC)       4380.881\n#&gt; \n#&gt; Root Mean Square Error of Approximation:\n#&gt; \n#&gt;   RMSEA                                          0.000\n#&gt;   90 Percent confidence interval - lower         0.000\n#&gt;   90 Percent confidence interval - upper         0.000\n#&gt;   P-value H_0: RMSEA &lt;= 0.050                       NA\n#&gt;   P-value H_0: RMSEA &gt;= 0.080                       NA\n#&gt; \n#&gt; Standardized Root Mean Square Residual:\n#&gt; \n#&gt;   SRMR                                           0.000\n#&gt; \n#&gt; Parameter Estimates:\n#&gt; \n#&gt;   Standard errors                             Standard\n#&gt;   Information                                 Expected\n#&gt;   Information saturated (h1) model          Structured\n#&gt; \n#&gt; Latent Variables:\n#&gt;                    Estimate  Std.Err  z-value  P(&gt;|z|)\n#&gt;   aliena =~                                           \n#&gt;     alien1            1.000                           \n#&gt;     alien2            1.023    0.078   13.133    0.000\n#&gt;     alien3            1.061    0.081   13.112    0.000\n#&gt; \n#&gt; Variances:\n#&gt;                    Estimate  Std.Err  z-value  P(&gt;|z|)\n#&gt;    .alien1            3.652    0.485    7.528    0.000\n#&gt;    .alien2            4.056    0.520    7.805    0.000\n#&gt;    .alien3            4.451    0.563    7.899    0.000\n#&gt;     aliena            6.832    0.889    7.685    0.000\n\n\n\n\n8.2.2 Métricas de Ajuste\n\n\n\nMétrica\nBom Ajuste\nAceitável\n\n\n\n\nCFI\n&gt; 0.95\n&gt; 0.90\n\n\nTLI\n&gt; 0.95\n&gt; 0.90\n\n\nRMSEA\n&lt; 0.05\n&lt; 0.08\n\n\nSRMR\n&lt; 0.08\n&lt; 0.10",
+    "crumbs": [
+      "Parte II: Análises Estatísticas",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Outras Técnicas</span>"
+    ]
+  },
+  {
+    "objectID": "07-outras-tecnicas.html#modelagem-de-equações-estruturais-sem",
+    "href": "07-outras-tecnicas.html#modelagem-de-equações-estruturais-sem",
+    "title": "8  Outras Técnicas",
+    "section": "8.3 Modelagem de Equações Estruturais (SEM)",
+    "text": "8.3 Modelagem de Equações Estruturais (SEM)\nO SEM combina CFA (modelo de medida) com regressões (modelo estrutural).\n\nmodel_sem &lt;- \"\n  # Modelo de medida\n  aliena =~ alien1 + alien2 + alien3\n  \n  # Modelo estrutural\n  aliena ~ a*associacao\n  participacao ~ b*aliena + c*associacao\n  \n  # Efeitos indireto e total\n  indireto := a*b\n  total := c + a*b\n\"\n\nfit_sem &lt;- sem(model_sem, data = df)\nsummary(fit_sem, fit.measures = TRUE, standardized = TRUE)\n\n#&gt; lavaan 0.6-20 ended normally after 47 iterations\n#&gt; \n#&gt;   Estimator                                         ML\n#&gt;   Optimization method                           NLMINB\n#&gt;   Number of model parameters                        10\n#&gt; \n#&gt;   Number of observations                           300\n#&gt; \n#&gt; Model Test User Model:\n#&gt;                                                       \n#&gt;   Test statistic                                 4.857\n#&gt;   Degrees of freedom                                 4\n#&gt;   P-value (Chi-square)                           0.302\n#&gt; \n#&gt; Model Test Baseline Model:\n#&gt; \n#&gt;   Test statistic                               425.574\n#&gt;   Degrees of freedom                                10\n#&gt;   P-value                                        0.000\n#&gt; \n#&gt; User Model versus Baseline Model:\n#&gt; \n#&gt;   Comparative Fit Index (CFI)                    0.998\n#&gt;   Tucker-Lewis Index (TLI)                       0.995\n#&gt; \n#&gt; Loglikelihood and Information Criteria:\n#&gt; \n#&gt;   Loglikelihood user model (H0)              -3339.240\n#&gt;   Loglikelihood unrestricted model (H1)      -3336.812\n#&gt;                                                       \n#&gt;   Akaike (AIC)                                6698.480\n#&gt;   Bayesian (BIC)                              6735.518\n#&gt;   Sample-size adjusted Bayesian (SABIC)       6703.804\n#&gt; \n#&gt; Root Mean Square Error of Approximation:\n#&gt; \n#&gt;   RMSEA                                          0.027\n#&gt;   90 Percent confidence interval - lower         0.000\n#&gt;   90 Percent confidence interval - upper         0.095\n#&gt;   P-value H_0: RMSEA &lt;= 0.050                    0.626\n#&gt;   P-value H_0: RMSEA &gt;= 0.080                    0.117\n#&gt; \n#&gt; Standardized Root Mean Square Residual:\n#&gt; \n#&gt;   SRMR                                           0.021\n#&gt; \n#&gt; Parameter Estimates:\n#&gt; \n#&gt;   Standard errors                             Standard\n#&gt;   Information                                 Expected\n#&gt;   Information saturated (h1) model          Structured\n#&gt; \n#&gt; Latent Variables:\n#&gt;                    Estimate  Std.Err  z-value  P(&gt;|z|)   Std.lv  Std.all\n#&gt;   aliena =~                                                             \n#&gt;     alien1            1.000                               2.609    0.806\n#&gt;     alien2            1.026    0.077   13.247    0.000    2.678    0.800\n#&gt;     alien3            1.063    0.080   13.217    0.000    2.774    0.796\n#&gt; \n#&gt; Regressions:\n#&gt;                    Estimate  Std.Err  z-value  P(&gt;|z|)   Std.lv  Std.all\n#&gt;   aliena ~                                                              \n#&gt;     associacao (a)   -0.028    0.328   -0.086    0.931   -0.011   -0.005\n#&gt;   participacao ~                                                        \n#&gt;     aliena     (b)   -1.275    0.282   -4.524    0.000   -3.326   -0.266\n#&gt;     associacao (c)    8.004    1.321    6.058    0.000    8.004    0.320\n#&gt; \n#&gt; Variances:\n#&gt;                    Estimate  Std.Err  z-value  P(&gt;|z|)   Std.lv  Std.all\n#&gt;    .alien1            3.674    0.479    7.674    0.000    3.674    0.350\n#&gt;    .alien2            4.037    0.513    7.867    0.000    4.037    0.360\n#&gt;    .alien3            4.445    0.557    7.983    0.000    4.445    0.366\n#&gt;    .participacao    128.771   10.683   12.054    0.000  128.771    0.826\n#&gt;    .aliena            6.809    0.884    7.700    0.000    1.000    1.000\n#&gt; \n#&gt; Defined Parameters:\n#&gt;                    Estimate  Std.Err  z-value  P(&gt;|z|)   Std.lv  Std.all\n#&gt;     indireto          0.036    0.419    0.086    0.931    0.036    0.001\n#&gt;     total             8.040    1.366    5.886    0.000    8.040    0.322\n\n\n\n8.3.1 Diagrama do modelo\n\nlibrary(semPlot)\nsemPaths(fit_sem, what = \"std\", layout = \"tree\", \n         edge.label.cex = 1, curvePivot = TRUE)",
+    "crumbs": [
+      "Parte II: Análises Estatísticas",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Outras Técnicas</span>"
+    ]
+  },
+  {
+    "objectID": "07-outras-tecnicas.html#machine-learning-introdução",
+    "href": "07-outras-tecnicas.html#machine-learning-introdução",
+    "title": "8  Outras Técnicas",
+    "section": "8.4 Machine Learning: Introdução",
+    "text": "8.4 Machine Learning: Introdução\nMachine learning (ML) foca em predição ao invés de inferência causal. Útil quando:\n\nHá muitos preditores\nObjetivo é prever novos casos\nRelações podem ser não-lineares\n\n\n8.4.1 Regularização: Ridge, Lasso e Elastic Net\n\nlibrary(glmnet)\n\n# Preparar dados\ndf_ml &lt;- df %&gt;% \n  select(participacao, associacao, alienacao, idade, escolaridade) %&gt;% \n  na.omit()\n\nX &lt;- model.matrix(participacao ~ ., df_ml)[, -1]\nY &lt;- df_ml$participacao\n\n\n# Ridge (alpha = 0)\nfit_ridge &lt;- cv.glmnet(X, Y, alpha = 0)\n\n# Lasso (alpha = 1)\nfit_lasso &lt;- cv.glmnet(X, Y, alpha = 1)\n\n# Elastic Net (alpha entre 0 e 1)\nfit_enet &lt;- cv.glmnet(X, Y, alpha = 0.5)\n\n\n\n8.4.2 Comparando modelos\n\n# Melhor lambda para cada modelo\npar(mfrow = c(1, 3))\nplot(fit_ridge, main = \"Ridge\")\nplot(fit_lasso, main = \"Lasso\")\nplot(fit_enet, main = \"Elastic Net\")\n\n\n\n\n\n\n\n\n\n\n8.4.3 Coeficientes\n\n# Coeficientes do Lasso no melhor lambda\ncoef(fit_lasso, s = \"lambda.min\")\n\n#&gt; 5 x 1 sparse Matrix of class \"dgCMatrix\"\n#&gt;              lambda.min\n#&gt; (Intercept)  18.6293965\n#&gt; associacao    8.7171407\n#&gt; alienacao    -0.4251860\n#&gt; idade         0.2095947\n#&gt; escolaridade  0.4533782\n\n\n\n\n\n\n\n\nNotaRidge vs. Lasso\n\n\n\n\nRidge: Encolhe coeficientes, mas não os zera\nLasso: Pode zerar coeficientes (seleção de variáveis)\nElastic Net: Combinação dos dois",
+    "crumbs": [
+      "Parte II: Análises Estatísticas",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Outras Técnicas</span>"
+    ]
+  },
+  {
+    "objectID": "07-outras-tecnicas.html#random-forests",
+    "href": "07-outras-tecnicas.html#random-forests",
+    "title": "8  Outras Técnicas",
+    "section": "8.5 Random Forests",
+    "text": "8.5 Random Forests\nUma técnica poderosa baseada em árvores de decisão.\n\nlibrary(randomForest)\n\nset.seed(42)\nfit_rf &lt;- randomForest(participacao ~ associacao + alienacao + idade + escolaridade,\n                       data = df_ml,\n                       ntree = 500,\n                       importance = TRUE)\nprint(fit_rf)\n\n#&gt; \n#&gt; Call:\n#&gt;  randomForest(formula = participacao ~ associacao + alienacao +      idade + escolaridade, data = df_ml, ntree = 500, importance = TRUE) \n#&gt;                Type of random forest: regression\n#&gt;                      Number of trees: 500\n#&gt; No. of variables tried at each split: 1\n#&gt; \n#&gt;           Mean of squared residuals: 119.6005\n#&gt;                     % Var explained: 23.32\n\n\n\n8.5.1 Importância das variáveis\n\nvarImpPlot(fit_rf)\n\n\n\n\n\n\n\n\n\n\n8.5.2 Interpretação\nO gráfico mostra quais variáveis mais contribuem para a predição. Alienação e idade frequentemente aparecem como importantes preditores de participação.",
+    "crumbs": [
+      "Parte II: Análises Estatísticas",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Outras Técnicas</span>"
+    ]
+  },
+  {
+    "objectID": "07-outras-tecnicas.html#escolhendo-a-técnica",
+    "href": "07-outras-tecnicas.html#escolhendo-a-técnica",
+    "title": "8  Outras Técnicas",
+    "section": "8.6 Escolhendo a Técnica",
+    "text": "8.6 Escolhendo a Técnica\n\n\n\nObjetivo\nTécnica Recomendada\n\n\n\n\nTestar mediação\nSEM (lavaan)\n\n\nValidar instrumento\nCFA (lavaan)\n\n\nInferência causal\nRegressão tradicional\n\n\nPredição com muitas variáveis\nLasso/Ridge (glmnet)\n\n\nPredição com relações complexas\nRandom Forest\n\n\nExplorar padrões\nRandom Forest + Lasso",
+    "crumbs": [
+      "Parte II: Análises Estatísticas",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Outras Técnicas</span>"
+    ]
+  },
+  {
+    "objectID": "07-outras-tecnicas.html#exercícios",
+    "href": "07-outras-tecnicas.html#exercícios",
+    "title": "8  Outras Técnicas",
+    "section": "Exercícios",
+    "text": "Exercícios\n\n8.6.1 Exercício 1\nConstrua um modelo de mediação testando se o efeito da escolaridade na participação é mediado pela renda.\n\n\n8.6.2 Exercício 2\nCrie itens simulados para satisfação com a vida e realize uma CFA. Avalie as métricas de ajuste.\n\n\n8.6.3 Exercício 3\nCompare as predições de um modelo de regressão linear com Random Forest. Qual tem melhor R²?",
+    "crumbs": [
+      "Parte II: Análises Estatísticas",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Outras Técnicas</span>"
+    ]
+  },
+  {
+    "objectID": "07-outras-tecnicas.html#resumo-do-capítulo",
+    "href": "07-outras-tecnicas.html#resumo-do-capítulo",
+    "title": "8  Outras Técnicas",
+    "section": "Resumo do Capítulo",
+    "text": "Resumo do Capítulo\nNeste capítulo, aprendemos:\n\nMediação testa mecanismos causais via variáveis intermediárias\nCFA valida construtos latentes medidos por itens observados\nSEM combina modelos de medida e estruturais\nRidge/Lasso regularizam modelos com muitos preditores\nRandom Forests capturam relações não-lineares complexas\n\nA escolha da técnica depende do objetivo da análise: inferência causal ou predição.\nNo próximo capítulo, aprenderemos a criar nossas próprias funções em R.",
+    "crumbs": [
+      "Parte II: Análises Estatísticas",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Outras Técnicas</span>"
+    ]
+  },
+  {
+    "objectID": "08-funcoes.html",
+    "href": "08-funcoes.html",
+    "title": "9  Funções",
+    "section": "",
+    "text": "9.1 Por que Criar Funções?\nFunções são ferramentas que automatizam tarefas repetitivas. Se você está copiando e colando código, provavelmente precisa de uma função!\nBenefícios:",
+    "crumbs": [
+      "Parte III: Tópicos Avançados",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Funções</span>"
+    ]
+  },
+  {
+    "objectID": "08-funcoes.html#por-que-criar-funções",
+    "href": "08-funcoes.html#por-que-criar-funções",
+    "title": "9  Funções",
+    "section": "",
+    "text": "Reutilização: Escreva uma vez, use muitas vezes\nOrganização: Código mais limpo e legível\nManutenção: Corrija em um lugar, fix everywhere\nAbstração: Esconda complexidade",
+    "crumbs": [
+      "Parte III: Tópicos Avançados",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Funções</span>"
+    ]
+  },
+  {
+    "objectID": "08-funcoes.html#estrutura-de-uma-função",
+    "href": "08-funcoes.html#estrutura-de-uma-função",
+    "title": "9  Funções",
+    "section": "9.2 Estrutura de uma Função",
+    "text": "9.2 Estrutura de uma Função\nToda função segue esta estrutura:\n\nnome_da_funcao &lt;- function(argumentos) {\n  # Corpo da função\n  # O que você quer que ela faça\n  return(resultado)  # O que ela retorna\n}\n\n\n9.2.1 Exemplo simples\n\n# Função que calcula a média \"na mão\"\nmedia_manual &lt;- function(x) {\n  n &lt;- length(x)\n  soma &lt;- sum(x)\n  resultado &lt;- soma / n\n  return(resultado)\n}\n\n# Testando\nvetor &lt;- c(1, 3, 2, 4, 2, 1, 2, 1, 1, 1)\nmedia_manual(vetor)\n\n#&gt; [1] 1.8\n\n# Comparando com a função base\nmean(vetor)\n\n#&gt; [1] 1.8",
+    "crumbs": [
+      "Parte III: Tópicos Avançados",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Funções</span>"
+    ]
+  },
+  {
+    "objectID": "08-funcoes.html#funções-nomeadas",
+    "href": "08-funcoes.html#funções-nomeadas",
+    "title": "9  Funções",
+    "section": "9.3 Funções Nomeadas",
+    "text": "9.3 Funções Nomeadas\nFunções com nome são salvas em objetos e podem ser reutilizadas.\n\n9.3.1 Exemplo: Estatísticas importantes\n\nestatisticas_importantes &lt;- function(x, na.rm = FALSE) {\n  N &lt;- length(x)\n  M &lt;- mean(x, na.rm = na.rm)\n  DP &lt;- sd(x, na.rm = na.rm)\n  \n  resultado &lt;- data.frame(\n    N = N,\n    Media = round(M, 2),\n    DP = round(DP, 2)\n  )\n  return(resultado)\n}\n\n# Usando a função\nestatisticas_importantes(vetor)\n\n#&gt;    N Media   DP\n#&gt; 1 10   1.8 1.03\n\n\n\n\n9.3.2 Argumentos com valores padrão\nNote o na.rm = FALSE. Isso significa:\n\nSe o usuário não especificar, será FALSE\nO usuário pode mudar: estatisticas_importantes(x, na.rm = TRUE)\n\n\n# Com valores ausentes\nvetor_na &lt;- c(1, 2, NA, 4, 5)\n\n# Sem remover NAs (padrão)\nestatisticas_importantes(vetor_na)\n\n#&gt;   N Media DP\n#&gt; 1 5    NA NA\n\n# Removendo NAs\nestatisticas_importantes(vetor_na, na.rm = TRUE)\n\n#&gt;   N Media   DP\n#&gt; 1 5     3 1.83\n\n\n\n\n9.3.3 Múltiplos argumentos\n\nestatisticas_completas &lt;- function(x, na.rm = FALSE, arredondar = 2) {\n  N &lt;- length(x)\n  M &lt;- round(mean(x, na.rm = na.rm), arredondar)\n  DP &lt;- round(sd(x, na.rm = na.rm), arredondar)\n  Min &lt;- round(min(x, na.rm = na.rm), arredondar)\n  Max &lt;- round(max(x, na.rm = na.rm), arredondar)\n  \n  resultado &lt;- data.frame(N, Media = M, DP, Min, Max)\n  return(resultado)\n}\n\nestatisticas_completas(vetor, arredondar = 1)\n\n#&gt;    N Media DP Min Max\n#&gt; 1 10   1.8  1   1   4",
+    "crumbs": [
+      "Parte III: Tópicos Avançados",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Funções</span>"
+    ]
+  },
+  {
+    "objectID": "08-funcoes.html#funções-anônimas",
+    "href": "08-funcoes.html#funções-anônimas",
+    "title": "9  Funções",
+    "section": "9.4 Funções Anônimas",
+    "text": "9.4 Funções Anônimas\nFunções sem nome, usadas “on-the-fly”, geralmente dentro de loops.\n\n# Função anônima tradicional\nsapply(1:5, function(x) x^2)\n\n#&gt; [1]  1  4  9 16 25\n\n# Sintaxe abreviada (R 4.1+)\nsapply(1:5, \\(x) x^2)\n\n#&gt; [1]  1  4  9 16 25",
+    "crumbs": [
+      "Parte III: Tópicos Avançados",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Funções</span>"
+    ]
+  },
+  {
+    "objectID": "08-funcoes.html#loops-for",
+    "href": "08-funcoes.html#loops-for",
+    "title": "9  Funções",
+    "section": "9.5 Loops: For",
+    "text": "9.5 Loops: For\nLoops for repetem operações um número definido de vezes.\n\n# Calcular média de cada coluna\ndados &lt;- data.frame(\n  Renda = runif(100, 1000, 10000),\n  Escolaridade = sample(1:5, 100, replace = TRUE),\n  Idade = sample(18:80, 100, replace = TRUE)\n)\n\n# Loop for\nresultados &lt;- list()\nfor (i in 1:ncol(dados)) {\n  resultados[[i]] &lt;- mean(dados[, i])\n}\nnames(resultados) &lt;- names(dados)\nresultados\n\n#&gt; $Renda\n#&gt; [1] 5409.457\n#&gt; \n#&gt; $Escolaridade\n#&gt; [1] 2.73\n#&gt; \n#&gt; $Idade\n#&gt; [1] 49.48\n\n\n\n9.5.1 Armazenando resultados complexos\n\nestatisticas &lt;- list()\nfor (i in 1:ncol(dados)) {\n  estatisticas[[i]] &lt;- data.frame(\n    Variavel = names(dados)[i],\n    Media = mean(dados[, i]),\n    DP = sd(dados[, i])\n  )\n}\n\n# Combinar em um data frame\ndo.call(rbind, estatisticas)\n\n#&gt;       Variavel    Media          DP\n#&gt; 1        Renda 5409.457 2334.427212\n#&gt; 2 Escolaridade    2.730    1.476106\n#&gt; 3        Idade   49.480   18.370200",
+    "crumbs": [
+      "Parte III: Tópicos Avançados",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Funções</span>"
+    ]
+  },
+  {
+    "objectID": "08-funcoes.html#a-família-apply",
+    "href": "08-funcoes.html#a-família-apply",
+    "title": "9  Funções",
+    "section": "9.6 A Família Apply",
+    "text": "9.6 A Família Apply\nAlternativas mais “R-like” aos loops.\n\n9.6.1 sapply\nRetorna um vetor ou matriz:\n\n# Média de cada coluna\nsapply(dados, mean)\n\n#&gt;        Renda Escolaridade        Idade \n#&gt;     5409.457        2.730       49.480\n\n# Com função anônima\nsapply(dados, function(x) c(Media = mean(x), DP = sd(x)))\n\n#&gt;          Renda Escolaridade   Idade\n#&gt; Media 5409.457     2.730000 49.4800\n#&gt; DP    2334.427     1.476106 18.3702\n\n\n\n\n9.6.2 lapply\nRetorna uma lista:\n\nlapply(dados, mean)\n\n#&gt; $Renda\n#&gt; [1] 5409.457\n#&gt; \n#&gt; $Escolaridade\n#&gt; [1] 2.73\n#&gt; \n#&gt; $Idade\n#&gt; [1] 49.48\n\n\n\n\n9.6.3 tapply\nAplica função por grupos:\n\n# Média de renda por faixa de escolaridade\ntapply(dados$Renda, dados$Escolaridade, mean)\n\n#&gt;        1        2        3        4        5 \n#&gt; 5862.360 5043.102 5852.385 6355.341 3855.678\n\n\n\n\n9.6.4 apply\nPara matrizes (por linhas ou colunas):\n\n# Média por coluna (MARGIN = 2)\napply(dados, 2, mean)\n\n#&gt;        Renda Escolaridade        Idade \n#&gt;     5409.457        2.730       49.480\n\n# Soma por linha (MARGIN = 1)\napply(dados[1:5, ], 1, sum)\n\n#&gt;        1        2        3        4        5 \n#&gt; 2470.502 8304.647 4263.309 6879.640 5621.165",
+    "crumbs": [
+      "Parte III: Tópicos Avançados",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Funções</span>"
+    ]
+  },
+  {
+    "objectID": "08-funcoes.html#aplicação-prática",
+    "href": "08-funcoes.html#aplicação-prática",
+    "title": "9  Funções",
+    "section": "9.7 Aplicação Prática",
+    "text": "9.7 Aplicação Prática\nVamos criar uma função que aplica nossa estatisticas_importantes a todas as variáveis numéricas de um data frame:\n\nresumo_completo &lt;- function(df) {\n  # Selecionar apenas numéricas\n  numericas &lt;- sapply(df, is.numeric)\n  df_num &lt;- df[, numericas]\n  \n  # Aplicar função a cada coluna\n  resultados &lt;- sapply(df_num, estatisticas_completas)\n  \n  # Formatar resultado\n  resultado_final &lt;- as.data.frame(t(resultados))\n  return(resultado_final)\n}\n\nresumo_completo(dados)\n\n#&gt;                N   Media      DP    Min     Max\n#&gt; Renda        100 5409.46 2334.43 1048.6 9868.43\n#&gt; Escolaridade 100    2.73    1.48      1       5\n#&gt; Idade        100   49.48   18.37     18      80",
+    "crumbs": [
+      "Parte III: Tópicos Avançados",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Funções</span>"
+    ]
+  },
+  {
+    "objectID": "08-funcoes.html#dicas-para-escrever-funções",
+    "href": "08-funcoes.html#dicas-para-escrever-funções",
+    "title": "9  Funções",
+    "section": "9.8 Dicas para Escrever Funções",
+    "text": "9.8 Dicas para Escrever Funções\n\n\n\n\n\n\nDicaBoas práticas\n\n\n\n\nNomes descritivos: calcular_media() é melhor que cm()\nDocumentação: Comente o que a função faz\nTeste: Verifique com diferentes inputs\nRobustez: Considere casos especiais (NA, vetores vazios)\nModularidade: Uma função = uma tarefa\n\n\n\n\n9.8.1 Exemplo de função robusta\n\nmedia_robusta &lt;- function(x, na.rm = TRUE, alerta = TRUE) {\n  # Verificar input\n  if (!is.numeric(x)) {\n    stop(\"Erro: x deve ser numérico\")\n  }\n  \n  if (length(x) == 0) {\n    warning(\"Vetor vazio! Retornando NA.\")\n    return(NA)\n  }\n  \n  # Calcular\n  n_na &lt;- sum(is.na(x))\n  if (n_na &gt; 0 && alerta) {\n    message(paste(\"Removendo\", n_na, \"valores ausentes\"))\n  }\n  \n  resultado &lt;- mean(x, na.rm = na.rm)\n  return(resultado)\n}\n\n# Testes\nmedia_robusta(c(1, 2, NA, 4))\n\n#&gt; Removendo 1 valores ausentes\n\n\n#&gt; [1] 2.333333\n\nmedia_robusta(c())\n\n#&gt; Error in media_robusta(c()): Erro: x deve ser numérico",
+    "crumbs": [
+      "Parte III: Tópicos Avançados",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Funções</span>"
+    ]
+  },
+  {
+    "objectID": "08-funcoes.html#exercícios",
+    "href": "08-funcoes.html#exercícios",
+    "title": "9  Funções",
+    "section": "Exercícios",
+    "text": "Exercícios\n\n9.8.2 Exercício 1\nCrie uma função coeficiente_variacao() que calcule CV = (DP/Média)*100.\n\n\n9.8.3 Exercício 2\nEscreva uma função que receba um data frame e retorne apenas as variáveis com mais de 10% de valores ausentes.\n\n\n9.8.4 Exercício 3\nUse lapply para aplicar uma regressão linear (lm()) a cada grupo de uma variável categórica.",
+    "crumbs": [
+      "Parte III: Tópicos Avançados",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Funções</span>"
+    ]
+  },
+  {
+    "objectID": "08-funcoes.html#resumo-do-capítulo",
+    "href": "08-funcoes.html#resumo-do-capítulo",
+    "title": "9  Funções",
+    "section": "Resumo do Capítulo",
+    "text": "Resumo do Capítulo\nNeste capítulo, aprendemos:\n\nFunções são criadas com function(argumentos) { corpo }\nArgumentos podem ter valores padrão\nreturn() especifica o que a função devolve\nLoops for iteram sobre sequências\nFamília apply oferece alternativas funcionais: sapply, lapply, tapply, apply\nFunções anônimas são úteis dentro de loops\n\nCriar suas próprias funções é um passo importante para se tornar um usuário avançado de R!\nNo próximo capítulo, exploraremos Visualização Avançada com ggplot2.",
+    "crumbs": [
+      "Parte III: Tópicos Avançados",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Funções</span>"
+    ]
+  },
+  {
+    "objectID": "09-visualizacao.html",
+    "href": "09-visualizacao.html",
+    "title": "10  Visualização Avançada",
+    "section": "",
+    "text": "10.1 A Filosofia do ggplot2\nO ggplot2 é baseado na Gramática dos Gráficos. Cada gráfico é construído em camadas:\nlibrary(tidyverse)\nlibrary(ggthemes)\n\nset.seed(123)\nn &lt;- 200\n\ndf &lt;- data.frame(\n  id = 1:n,\n  alienacao = sample(0:27, n, replace = TRUE),\n  participacao = sample(0:100, n, replace = TRUE) + 0.5 * sample(0:27, n, replace = TRUE),\n  associacao = factor(sample(c(0, 1), n, replace = TRUE), \n                      labels = c(\"Sem Assoc\", \"Com Assoc\")),\n  regiao = sample(c(\"Sudeste\", \"Nordeste\", \"Sul\", \"Norte\"), n, replace = TRUE)\n) %&gt;% \n  mutate(\n    alien2 = factor(ifelse(alienacao &gt;= 15, \"Alta\", \"Baixa\"))\n  )",
+    "crumbs": [
+      "Parte III: Tópicos Avançados",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Visualização Avançada</span>"
+    ]
+  },
+  {
+    "objectID": "09-visualizacao.html#a-filosofia-do-ggplot2",
+    "href": "09-visualizacao.html#a-filosofia-do-ggplot2",
+    "title": "10  Visualização Avançada",
+    "section": "",
+    "text": "“O que há em comum entre ciência e arte é tentar ver profundamente - desenvolver estratégias de ver e mostrar.” — Edward Tufte\n\n\n\nDados: O data frame com suas variáveis\nEstética (aes): Mapeamento de variáveis para propriedades visuais\nGeometria (geom): Tipo de gráfico (pontos, linhas, barras)\nEscalas: Como valores são traduzidos visualmente\nCoordenadas: Sistema de coordenadas\nFacetas: Painéis para subgrupos\nTema: Aparência geral",
+    "crumbs": [
+      "Parte III: Tópicos Avançados",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Visualização Avançada</span>"
+    ]
+  },
+  {
+    "objectID": "09-visualizacao.html#gráficos-de-dispersão",
+    "href": "09-visualizacao.html#gráficos-de-dispersão",
+    "title": "10  Visualização Avançada",
+    "section": "10.2 Gráficos de Dispersão",
+    "text": "10.2 Gráficos de Dispersão\n\n10.2.1 Básico\n\nggplot(df, aes(x = alienacao, y = participacao)) +\n  geom_point()\n\n\n\n\n\n\n\n\n\n\n10.2.2 Com cores e linha de tendência\n\nggplot(df, aes(x = alienacao, y = participacao, color = associacao)) +\n  geom_jitter(alpha = 0.5) +\n  geom_smooth(method = \"lm\", se = FALSE) +\n  labs(\n    title = \"Relação entre Alienação e Participação\",\n    x = \"Alienação Social\",\n    y = \"Participação Cívica\",\n    color = \"Associação\"\n  ) +\n  theme_minimal()",
+    "crumbs": [
+      "Parte III: Tópicos Avançados",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Visualização Avançada</span>"
+    ]
+  },
+  {
+    "objectID": "09-visualizacao.html#boxplots",
+    "href": "09-visualizacao.html#boxplots",
+    "title": "10  Visualização Avançada",
+    "section": "10.3 Boxplots",
+    "text": "10.3 Boxplots\n\nggplot(df, aes(x = associacao, y = participacao, fill = associacao)) +\n  geom_boxplot(outlier.shape = NA) +\n  geom_jitter(width = 0.2, alpha = 0.3) +\n  labs(\n    title = \"Participação por Associação Comunitária\",\n    x = \"\",\n    y = \"Participação Cívica\"\n  ) +\n  theme_minimal() +\n  theme(legend.position = \"none\")\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDicaDica\n\n\n\nAdicionar geom_jitter() sobre boxplots mostra os dados brutos, dando mais contexto ao leitor.",
+    "crumbs": [
+      "Parte III: Tópicos Avançados",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Visualização Avançada</span>"
+    ]
+  },
+  {
+    "objectID": "09-visualizacao.html#gráficos-de-barras",
+    "href": "09-visualizacao.html#gráficos-de-barras",
+    "title": "10  Visualização Avançada",
+    "section": "10.4 Gráficos de Barras",
+    "text": "10.4 Gráficos de Barras\n\n10.4.1 Preparando dados resumidos\n\ndados_resumo &lt;- df %&gt;%\n  group_by(associacao, alien2) %&gt;%\n  summarize(\n    Media = mean(participacao, na.rm = TRUE),\n    EP = sd(participacao, na.rm = TRUE) / sqrt(n()),\n    N = n(),\n    .groups = \"drop\"\n  )\ndados_resumo\n\n#&gt; # A tibble: 4 × 5\n#&gt;   associacao alien2 Media    EP     N\n#&gt;   &lt;fct&gt;      &lt;fct&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;int&gt;\n#&gt; 1 Sem Assoc  Alta    62.5  4.48    49\n#&gt; 2 Sem Assoc  Baixa   54.5  3.81    57\n#&gt; 3 Com Assoc  Alta    56.9  4.23    46\n#&gt; 4 Com Assoc  Baixa   52.7  4.17    48\n\n\n\n\n10.4.2 Barras com barras de erro\n\nggplot(dados_resumo, aes(x = alien2, y = Media, fill = associacao)) +\n  geom_col(position = position_dodge(0.9)) +\n  geom_errorbar(\n    aes(ymin = Media - EP, ymax = Media + EP),\n    position = position_dodge(0.9),\n    width = 0.25\n  ) +\n  labs(\n    title = \"Participação Média por Alienação e Associação\",\n    x = \"Nível de Alienação\",\n    y = \"Participação Cívica (Média ± EP)\",\n    fill = \"Associação\"\n  ) +\n  theme_minimal()",
+    "crumbs": [
+      "Parte III: Tópicos Avançados",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Visualização Avançada</span>"
+    ]
+  },
+  {
+    "objectID": "09-visualizacao.html#gráficos-de-linha",
+    "href": "09-visualizacao.html#gráficos-de-linha",
+    "title": "10  Visualização Avançada",
+    "section": "10.5 Gráficos de Linha",
+    "text": "10.5 Gráficos de Linha\nIdeais para dados temporais ou ordenados:\n\n# Simular dados longitudinais\ndf_tempo &lt;- data.frame(\n  ano = rep(2015:2024, 2),\n  grupo = rep(c(\"Controle\", \"Tratamento\"), each = 10),\n  valor = c(\n    cumsum(rnorm(10, 2, 1)),\n    cumsum(rnorm(10, 3, 1))\n  )\n)\n\nggplot(df_tempo, aes(x = ano, y = valor, color = grupo, group = grupo)) +\n  geom_line(linewidth = 1) +\n  geom_point(size = 3) +\n  labs(\n    title = \"Evolução Temporal por Grupo\",\n    x = \"Ano\",\n    y = \"Valor\",\n    color = \"Grupo\"\n  ) +\n  theme_minimal()",
+    "crumbs": [
+      "Parte III: Tópicos Avançados",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Visualização Avançada</span>"
+    ]
+  },
+  {
+    "objectID": "09-visualizacao.html#esquemas-de-cores",
+    "href": "09-visualizacao.html#esquemas-de-cores",
+    "title": "10  Visualização Avançada",
+    "section": "10.6 Esquemas de Cores",
+    "text": "10.6 Esquemas de Cores\n\n10.6.1 Cores manuais\n\nggplot(df, aes(x = associacao, y = participacao, fill = associacao)) +\n  geom_boxplot() +\n  scale_fill_manual(values = c(\"#E69F00\", \"#56B4E9\")) +\n  theme_minimal()\n\n\n\n\n\n\n\n\n\n\n10.6.2 Paletas do RColorBrewer\n\nggplot(df, aes(x = alien2, fill = regiao)) +\n  geom_bar(position = \"dodge\") +\n  scale_fill_brewer(palette = \"Set2\") +\n  labs(\n    title = \"Distribuição por Alienação e Região\",\n    x = \"Alienação\",\n    y = \"Contagem\",\n    fill = \"Região\"\n  ) +\n  theme_minimal()\n\n\n\n\n\n\n\n\n\n\n10.6.3 Paletas para daltonismo\n\nlibrary(viridis)\n\nggplot(df, aes(x = alienacao, y = participacao, color = associacao)) +\n  geom_point() +\n  scale_color_viridis_d() +\n  theme_minimal()",
+    "crumbs": [
+      "Parte III: Tópicos Avançados",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Visualização Avançada</span>"
+    ]
+  },
+  {
+    "objectID": "09-visualizacao.html#temas",
+    "href": "09-visualizacao.html#temas",
+    "title": "10  Visualização Avançada",
+    "section": "10.7 Temas",
+    "text": "10.7 Temas\n\n10.7.1 Temas prontos\n\np &lt;- ggplot(df, aes(x = alienacao, y = participacao, color = associacao)) +\n  geom_point(alpha = 0.6)\n\np + theme_minimal() + ggtitle(\"theme_minimal()\")\n\n\n\n\n\n\n\np + theme_classic() + ggtitle(\"theme_classic()\")\n\n\n\n\n\n\n\np + theme_bw() + ggtitle(\"theme_bw()\")\n\n\n\n\n\n\n\n\n\n\n10.7.2 Temas do ggthemes\n\np + theme_economist() + ggtitle(\"Estilo Economist\")\n\n\n\n\n\n\n\np + theme_fivethirtyeight() + ggtitle(\"Estilo FiveThirtyEight\")\n\n\n\n\n\n\n\np + theme_tufte() + ggtitle(\"Estilo Tufte\")\n\n\n\n\n\n\n\n\n\n\n10.7.3 Tema personalizado\n\np +\n  theme(\n    legend.position = \"bottom\",\n    legend.background = element_rect(color = \"lightgrey\"),\n    panel.background = element_rect(fill = \"grey99\", color = \"grey70\"),\n    panel.grid.minor = element_blank(),\n    text = element_text(family = \"sans\", size = 11),\n    plot.title = element_text(face = \"bold\", size = 14)\n  )",
+    "crumbs": [
+      "Parte III: Tópicos Avançados",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Visualização Avançada</span>"
+    ]
+  },
+  {
+    "objectID": "09-visualizacao.html#rótulos-e-anotações",
+    "href": "09-visualizacao.html#rótulos-e-anotações",
+    "title": "10  Visualização Avançada",
+    "section": "10.8 Rótulos e Anotações",
+    "text": "10.8 Rótulos e Anotações\n\nggplot(df, aes(x = alienacao, y = participacao)) +\n  geom_point(aes(color = associacao), alpha = 0.6) +\n  labs(\n    title = \"Alienação versus Participação Cívica\",\n    subtitle = \"Dados simulados de pesquisa sociológica\",\n    x = \"Alienação Social (0-27)\",\n    y = \"Participação Cívica (0-100)\",\n    color = \"Associação Comunitária\",\n    caption = \"Fonte: Dados simulados para ilustração\"\n  ) +\n  theme_minimal()\n\n\n\n\n\n\n\n\n\n10.8.1 Anotações no gráfico\n\nggplot(df, aes(x = alienacao, y = participacao)) +\n  geom_point(alpha = 0.5) +\n  geom_smooth(method = \"lm\", color = \"red\") +\n  annotate(\"text\", x = 20, y = 90, \n           label = \"Tendência negativa\", color = \"red\", size = 4) +\n  annotate(\"rect\", xmin = 15, xmax = 27, ymin = 0, ymax = 30,\n           alpha = 0.2, fill = \"orange\") +\n  theme_minimal()",
+    "crumbs": [
+      "Parte III: Tópicos Avançados",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Visualização Avançada</span>"
+    ]
+  },
+  {
+    "objectID": "09-visualizacao.html#facetamento",
+    "href": "09-visualizacao.html#facetamento",
+    "title": "10  Visualização Avançada",
+    "section": "10.9 Facetamento",
+    "text": "10.9 Facetamento\nCrie painéis separados para cada subgrupo:\n\nggplot(df, aes(x = alienacao, y = participacao, color = associacao)) +\n  geom_point(alpha = 0.6) +\n  geom_smooth(method = \"lm\", se = FALSE) +\n  facet_wrap(~regiao, ncol = 4) +\n  labs(\n    title = \"Relação entre Alienação e Participação por Região\",\n    x = \"Alienação\",\n    y = \"Participação\"\n  ) +\n  theme_minimal() +\n  theme(legend.position = \"bottom\")\n\n\n\n\n\n\n\n\n\n10.9.1 Facet grid\nPara duas variáveis de facetamento:\n\nggplot(df, aes(x = alienacao, y = participacao)) +\n  geom_point(alpha = 0.5) +\n  facet_grid(associacao ~ alien2) +\n  theme_minimal()",
+    "crumbs": [
+      "Parte III: Tópicos Avançados",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Visualização Avançada</span>"
+    ]
+  },
+  {
+    "objectID": "09-visualizacao.html#salvando-gráficos",
+    "href": "09-visualizacao.html#salvando-gráficos",
+    "title": "10  Visualização Avançada",
+    "section": "10.10 Salvando Gráficos",
+    "text": "10.10 Salvando Gráficos\n\n# Criar gráfico\nmeu_grafico &lt;- ggplot(df, aes(x = alienacao, y = participacao)) +\n  geom_point() +\n  theme_minimal()\n\n# Salvar em diferentes formatos\nggsave(\"figura.png\", meu_grafico, width = 8, height = 6, dpi = 300)\nggsave(\"figura.pdf\", meu_grafico, width = 8, height = 6)\nggsave(\"figura.svg\", meu_grafico, width = 8, height = 6)\n\n\n\n\n\n\n\nDicaResoluções para publicação\n\n\n\n\nTela/Web: 72-150 dpi\nRelatórios: 150-200 dpi\nPublicação impressa: 300+ dpi",
+    "crumbs": [
+      "Parte III: Tópicos Avançados",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Visualização Avançada</span>"
+    ]
+  },
+  {
+    "objectID": "09-visualizacao.html#combinando-gráficos",
+    "href": "09-visualizacao.html#combinando-gráficos",
+    "title": "10  Visualização Avançada",
+    "section": "10.11 Combinando Gráficos",
+    "text": "10.11 Combinando Gráficos\n\nlibrary(patchwork)\n\np1 &lt;- ggplot(df, aes(x = participacao)) + \n  geom_histogram(fill = \"steelblue\") + \n  theme_minimal() +\n  ggtitle(\"Distribuição\")\n\np2 &lt;- ggplot(df, aes(x = associacao, y = participacao)) + \n  geom_boxplot(fill = \"steelblue\") + \n  theme_minimal() +\n  ggtitle(\"Por Associação\")\n\np3 &lt;- ggplot(df, aes(x = alienacao, y = participacao)) + \n  geom_point(alpha = 0.5) + \n  theme_minimal() +\n  ggtitle(\"Correlação\")\n\n# Combinar\n(p1 | p2) / p3",
+    "crumbs": [
+      "Parte III: Tópicos Avançados",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Visualização Avançada</span>"
+    ]
+  },
+  {
+    "objectID": "09-visualizacao.html#exercícios",
+    "href": "09-visualizacao.html#exercícios",
+    "title": "10  Visualização Avançada",
+    "section": "Exercícios",
+    "text": "Exercícios\n\n10.11.1 Exercício 1\nCrie um gráfico de dispersão com:\n\nCores por uma variável categórica\nLinha de tendência por grupo\nTema FiveThirtyEight\nTítulo e labels adequados\n\n\n\n10.11.2 Exercício 2\nFaça um gráfico de barras com barras de erro mostrando a média e erro padrão de uma variável por dois grupos cruzados.\n\n\n10.11.3 Exercício 3\nCombine três gráficos diferentes em uma única figura usando patchwork.",
+    "crumbs": [
+      "Parte III: Tópicos Avançados",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Visualização Avançada</span>"
+    ]
+  },
+  {
+    "objectID": "09-visualizacao.html#resumo-do-capítulo",
+    "href": "09-visualizacao.html#resumo-do-capítulo",
+    "title": "10  Visualização Avançada",
+    "section": "Resumo do Capítulo",
+    "text": "Resumo do Capítulo\nNeste capítulo, aprendemos:\n\nggplot2 constrói gráficos em camadas\naes() mapeia variáveis para propriedades visuais\ngeom_*() define o tipo de gráfico\nscale_*() controla cores, tamanhos, eixos\ntheme_*() define a aparência geral\nfacet_*() cria painéis para subgrupos\nggsave() exporta em alta qualidade\npatchwork combina múltiplos gráficos\n\nCom essas ferramentas, você pode criar visualizações de qualidade para publicação!\nNo próximo capítulo, exploraremos Text Mining para análise de dados textuais.",
+    "crumbs": [
+      "Parte III: Tópicos Avançados",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Visualização Avançada</span>"
+    ]
+  },
+  {
+    "objectID": "10-textmining.html",
+    "href": "10-textmining.html",
+    "title": "11  Text Mining",
+    "section": "",
+    "text": "11.1 O Que é Text Mining?\nText mining (mineração de texto) é o processo de extrair informações e padrões de textos não estruturados. Na sociologia, podemos usar para analisar:\nlibrary(tidyverse)\nlibrary(tidytext)",
+    "crumbs": [
+      "Parte III: Tópicos Avançados",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Text Mining</span>"
+    ]
+  },
+  {
+    "objectID": "10-textmining.html#o-que-é-text-mining",
+    "href": "10-textmining.html#o-que-é-text-mining",
+    "title": "11  Text Mining",
+    "section": "",
+    "text": "Discursos políticos\nEntrevistas transcritas\nPublicações em redes sociais\nDocumentos históricos\nNotícias de jornal",
+    "crumbs": [
+      "Parte III: Tópicos Avançados",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Text Mining</span>"
+    ]
+  },
+  {
+    "objectID": "10-textmining.html#conceitos-básicos",
+    "href": "10-textmining.html#conceitos-básicos",
+    "title": "11  Text Mining",
+    "section": "11.2 Conceitos Básicos",
+    "text": "11.2 Conceitos Básicos\n\n11.2.1 Tokenização\nTokenização é o processo de dividir um texto em unidades menores (tokens), geralmente palavras.\n\n# Exemplo: um trecho de discurso sobre segurança pública\ntexto &lt;- tibble(\n  linha = 1:3,\n  texto = c(\n    \"A violência urbana é um problema que afeta toda a sociedade brasileira.\",\n    \"Precisamos de políticas públicas efetivas para combater a criminalidade.\",\n    \"A segurança pública deve ser prioridade do governo federal e estadual.\"\n  )\n)\ntexto\n\n#&gt; # A tibble: 3 × 2\n#&gt;   linha texto                                                                   \n#&gt;   &lt;int&gt; &lt;chr&gt;                                                                   \n#&gt; 1     1 A violência urbana é um problema que afeta toda a sociedade brasileira. \n#&gt; 2     2 Precisamos de políticas públicas efetivas para combater a criminalidade.\n#&gt; 3     3 A segurança pública deve ser prioridade do governo federal e estadual.\n\n\n\n\n11.2.2 Tokenizando\n\ntokens &lt;- texto %&gt;%\n  unnest_tokens(palavra, texto)\n\nhead(tokens, 15)\n\n#&gt; # A tibble: 15 × 2\n#&gt;    linha palavra   \n#&gt;    &lt;int&gt; &lt;chr&gt;     \n#&gt;  1     1 a         \n#&gt;  2     1 violência \n#&gt;  3     1 urbana    \n#&gt;  4     1 é         \n#&gt;  5     1 um        \n#&gt;  6     1 problema  \n#&gt;  7     1 que       \n#&gt;  8     1 afeta     \n#&gt;  9     1 toda      \n#&gt; 10     1 a         \n#&gt; 11     1 sociedade \n#&gt; 12     1 brasileira\n#&gt; 13     2 precisamos\n#&gt; 14     2 de        \n#&gt; 15     2 políticas\n\n\n\n\n11.2.3 Contagem de palavras\n\ntokens %&gt;%\n  count(palavra, sort = TRUE) %&gt;%\n  head(10)\n\n#&gt; # A tibble: 10 × 2\n#&gt;    palavra           n\n#&gt;    &lt;chr&gt;         &lt;int&gt;\n#&gt;  1 a                 4\n#&gt;  2 afeta             1\n#&gt;  3 brasileira        1\n#&gt;  4 combater          1\n#&gt;  5 criminalidade     1\n#&gt;  6 de                1\n#&gt;  7 deve              1\n#&gt;  8 do                1\n#&gt;  9 e                 1\n#&gt; 10 efetivas          1",
+    "crumbs": [
+      "Parte III: Tópicos Avançados",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Text Mining</span>"
+    ]
+  },
+  {
+    "objectID": "10-textmining.html#stop-words",
+    "href": "10-textmining.html#stop-words",
+    "title": "11  Text Mining",
+    "section": "11.3 Stop Words",
+    "text": "11.3 Stop Words\nPalavras como “a”, “o”, “de”, “que” são muito frequentes mas não carregam significado analítico. São chamadas de stop words.\n\n# Stop words em português\nstopwords_pt &lt;- tibble(\n  palavra = c(\n    \"a\", \"o\", \"e\", \"de\", \"que\", \"do\", \"da\", \"em\", \"um\", \"uma\",\n    \"para\", \"é\", \"com\", \"não\", \"os\", \"as\", \"dos\", \"das\", \"se\",\n    \"na\", \"por\", \"mais\", \"ser\", \"ao\", \"são\", \"foi\", \"sua\", \"seu\",\n    \"no\", \"ele\", \"ela\", \"isso\", \"este\", \"esta\", \"como\", \"também\"\n  )\n)\n\n\n11.3.1 Removendo stop words\n\ntokens_limpos &lt;- tokens %&gt;%\n  anti_join(stopwords_pt, by = \"palavra\")\n\ntokens_limpos %&gt;%\n  count(palavra, sort = TRUE)\n\n#&gt; # A tibble: 20 × 2\n#&gt;    palavra           n\n#&gt;    &lt;chr&gt;         &lt;int&gt;\n#&gt;  1 afeta             1\n#&gt;  2 brasileira        1\n#&gt;  3 combater          1\n#&gt;  4 criminalidade     1\n#&gt;  5 deve              1\n#&gt;  6 efetivas          1\n#&gt;  7 estadual          1\n#&gt;  8 federal           1\n#&gt;  9 governo           1\n#&gt; 10 políticas         1\n#&gt; 11 precisamos        1\n#&gt; 12 prioridade        1\n#&gt; 13 problema          1\n#&gt; 14 pública           1\n#&gt; 15 públicas          1\n#&gt; 16 segurança         1\n#&gt; 17 sociedade         1\n#&gt; 18 toda              1\n#&gt; 19 urbana            1\n#&gt; 20 violência         1",
+    "crumbs": [
+      "Parte III: Tópicos Avançados",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Text Mining</span>"
+    ]
+  },
+  {
+    "objectID": "10-textmining.html#exemplo-prático-analisando-discursos",
+    "href": "10-textmining.html#exemplo-prático-analisando-discursos",
+    "title": "11  Text Mining",
+    "section": "11.4 Exemplo Prático: Analisando Discursos",
+    "text": "11.4 Exemplo Prático: Analisando Discursos\nVamos criar um corpus maior simulando textos sobre violência e segurança:\n\nset.seed(123)\ndiscursos &lt;- tibble(\n  id = 1:10,\n  texto = c(\n    \"A violência no Brasil atinge níveis alarmantes e precisamos de ação imediata do governo.\",\n    \"O combate à criminalidade requer investimento em educação e oportunidades para jovens.\",\n    \"A população clama por segurança nas ruas e respostas efetivas das autoridades.\",\n    \"Políticas de segurança pública devem focar na prevenção e não apenas na repressão.\",\n    \"O sistema carcerário brasileiro está superlotado e não promove ressocialização.\",\n    \"A violência contra a mulher é uma epidemia que precisa ser enfrentada com rigor.\",\n    \"Precisamos de mais policiamento comunitário e proximidade com a população.\",\n    \"A desigualdade social é a raiz da violência urbana nas grandes cidades.\",\n    \"O tráfico de drogas alimenta a violência e corrompe as instituições.\",\n    \"Segurança pública eficiente depende de inteligência e tecnologia moderna.\"\n  )\n)\n\n\n11.4.1 Processando o corpus\n\ncorpus_tokens &lt;- discursos %&gt;%\n  unnest_tokens(palavra, texto) %&gt;%\n  anti_join(stopwords_pt, by = \"palavra\")\n\npalavras_freq &lt;- corpus_tokens %&gt;%\n  count(palavra, sort = TRUE)\n\nhead(palavras_freq, 15)\n\n#&gt; # A tibble: 15 × 2\n#&gt;    palavra         n\n#&gt;    &lt;chr&gt;       &lt;int&gt;\n#&gt;  1 violência       4\n#&gt;  2 segurança       3\n#&gt;  3 nas             2\n#&gt;  4 população       2\n#&gt;  5 precisamos      2\n#&gt;  6 pública         2\n#&gt;  7 alarmantes      1\n#&gt;  8 alimenta        1\n#&gt;  9 apenas          1\n#&gt; 10 atinge          1\n#&gt; 11 autoridades     1\n#&gt; 12 ação            1\n#&gt; 13 brasil          1\n#&gt; 14 brasileiro      1\n#&gt; 15 carcerário      1\n\n\n\n\n11.4.2 Visualizando as palavras mais frequentes\n\npalavras_freq %&gt;%\n  filter(n &gt;= 2) %&gt;%\n  ggplot(aes(x = reorder(palavra, n), y = n, fill = n)) +\n  geom_col() +\n  coord_flip() +\n  labs(\n    title = \"Palavras Mais Frequentes nos Discursos\",\n    x = \"Palavra\",\n    y = \"Frequência\"\n  ) +\n  scale_fill_viridis_c() +\n  theme_minimal() +\n  theme(legend.position = \"none\")",
+    "crumbs": [
+      "Parte III: Tópicos Avançados",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Text Mining</span>"
+    ]
+  },
+  {
+    "objectID": "10-textmining.html#nuvem-de-palavras",
+    "href": "10-textmining.html#nuvem-de-palavras",
+    "title": "11  Text Mining",
+    "section": "11.5 Nuvem de Palavras",
+    "text": "11.5 Nuvem de Palavras\n\nlibrary(wordcloud)\n\npalavras_freq %&gt;%\n  with(wordcloud(\n    palavra, n,\n    max.words = 50,\n    random.order = FALSE,\n    colors = brewer.pal(8, \"Dark2\"),\n    scale = c(3, 0.5)\n  ))",
+    "crumbs": [
+      "Parte III: Tópicos Avançados",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Text Mining</span>"
+    ]
+  },
+  {
+    "objectID": "10-textmining.html#interpretação-sociológica",
+    "href": "10-textmining.html#interpretação-sociológica",
+    "title": "11  Text Mining",
+    "section": "11.6 Interpretação Sociológica",
+    "text": "11.6 Interpretação Sociológica\nAo olhar para a nuvem de palavras, pergunte:\n\nQuais temas emergem com mais frequência?\nExistem ausências notáveis (o que não é mencionado)?\nComo esses termos se relacionam com teorias sociológicas?\nHá vieses na representação dos temas?\n\n\n\n\n\n\n\nImportanteReflexão metodológica\n\n\n\nText mining é uma ferramenta exploratória. Os padrões identificados devem ser interpretados à luz do contexto e da teoria, não tomados como verdade absoluta.",
+    "crumbs": [
+      "Parte III: Tópicos Avançados",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Text Mining</span>"
+    ]
+  },
+  {
+    "objectID": "10-textmining.html#n-grams-pares-de-palavras",
+    "href": "10-textmining.html#n-grams-pares-de-palavras",
+    "title": "11  Text Mining",
+    "section": "11.7 N-grams: Pares de Palavras",
+    "text": "11.7 N-grams: Pares de Palavras\nAlém de palavras individuais, podemos analisar pares (bigramas) ou trios (trigramas):\n\nbigramas &lt;- discursos %&gt;%\n  unnest_tokens(bigrama, texto, token = \"ngrams\", n = 2)\n\nbigramas %&gt;%\n  count(bigrama, sort = TRUE) %&gt;%\n  head(10)\n\n#&gt; # A tibble: 10 × 2\n#&gt;    bigrama               n\n#&gt;    &lt;chr&gt;             &lt;int&gt;\n#&gt;  1 a violência           3\n#&gt;  2 a população           2\n#&gt;  3 e não                 2\n#&gt;  4 precisamos de         2\n#&gt;  5 segurança pública     2\n#&gt;  6 a desigualdade        1\n#&gt;  7 a mulher              1\n#&gt;  8 a raiz                1\n#&gt;  9 alarmantes e          1\n#&gt; 10 alimenta a            1\n\n\n\n11.7.1 Filtrando bigramas com stop words\n\nbigramas_limpos &lt;- bigramas %&gt;%\n  separate(bigrama, c(\"palavra1\", \"palavra2\"), sep = \" \") %&gt;%\n  filter(\n    !palavra1 %in% stopwords_pt$palavra,\n    !palavra2 %in% stopwords_pt$palavra\n  ) %&gt;%\n  unite(bigrama, palavra1, palavra2, sep = \" \")\n\nbigramas_limpos %&gt;%\n  count(bigrama, sort = TRUE) %&gt;%\n  head(10)\n\n#&gt; # A tibble: 10 × 2\n#&gt;    bigrama                   n\n#&gt;    &lt;chr&gt;                 &lt;int&gt;\n#&gt;  1 segurança pública         2\n#&gt;  2 atinge níveis             1\n#&gt;  3 ação imediata             1\n#&gt;  4 brasil atinge             1\n#&gt;  5 brasileiro está           1\n#&gt;  6 carcerário brasileiro     1\n#&gt;  7 combate à                 1\n#&gt;  8 criminalidade requer      1\n#&gt;  9 desigualdade social       1\n#&gt; 10 devem focar               1",
+    "crumbs": [
+      "Parte III: Tópicos Avançados",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Text Mining</span>"
+    ]
+  },
+  {
+    "objectID": "10-textmining.html#análise-por-documento",
+    "href": "10-textmining.html#análise-por-documento",
+    "title": "11  Text Mining",
+    "section": "11.8 Análise por Documento",
+    "text": "11.8 Análise por Documento\nPodemos ver quais palavras são mais distintivas de cada documento:\n\n# TF-IDF: Term Frequency - Inverse Document Frequency\ntfidf &lt;- corpus_tokens %&gt;%\n  count(id, palavra) %&gt;%\n  bind_tf_idf(palavra, id, n)\n\n# Palavras mais distintivas\ntfidf %&gt;%\n  group_by(id) %&gt;%\n  slice_max(tf_idf, n = 3) %&gt;%\n  ungroup() %&gt;%\n  arrange(id)\n\n#&gt; # A tibble: 58 × 6\n#&gt;       id palavra           n    tf   idf tf_idf\n#&gt;    &lt;int&gt; &lt;chr&gt;         &lt;int&gt; &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt;\n#&gt;  1     1 alarmantes        1 0.111  2.30  0.256\n#&gt;  2     1 atinge            1 0.111  2.30  0.256\n#&gt;  3     1 ação              1 0.111  2.30  0.256\n#&gt;  4     1 brasil            1 0.111  2.30  0.256\n#&gt;  5     1 governo           1 0.111  2.30  0.256\n#&gt;  6     1 imediata          1 0.111  2.30  0.256\n#&gt;  7     1 níveis            1 0.111  2.30  0.256\n#&gt;  8     2 combate           1 0.125  2.30  0.288\n#&gt;  9     2 criminalidade     1 0.125  2.30  0.288\n#&gt; 10     2 educação          1 0.125  2.30  0.288\n#&gt; # ℹ 48 more rows",
+    "crumbs": [
+      "Parte III: Tópicos Avançados",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Text Mining</span>"
+    ]
+  },
+  {
+    "objectID": "10-textmining.html#próximos-passos-avançado",
+    "href": "10-textmining.html#próximos-passos-avançado",
+    "title": "11  Text Mining",
+    "section": "11.9 Próximos Passos (Avançado)",
+    "text": "11.9 Próximos Passos (Avançado)\nPara quem quiser ir além:\n\nAnálise de sentimento: Classificar textos como positivos/negativos\nTopic modeling: Descobrir tópicos automaticamente (LDA)\nWord embeddings: Representações vetoriais de palavras\nRedes semânticas: Visualizar relações entre conceitos\n\n\n\n\n\n\n\nNotaRecursos Adicionais\n\n\n\n\nText Mining with R - Livro online gratuito\nPacote quanteda para análises mais avançadas\nCorpus de discursos: Dados Abertos da Câmara",
+    "crumbs": [
+      "Parte III: Tópicos Avançados",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Text Mining</span>"
+    ]
+  },
+  {
+    "objectID": "10-textmining.html#exercícios",
+    "href": "10-textmining.html#exercícios",
+    "title": "11  Text Mining",
+    "section": "Exercícios",
+    "text": "Exercícios\n\n11.9.1 Exercício 1\nColete textos de interesse (pode ser de redes sociais, notícias ou documentos) e realize:\n\nTokenização\nRemoção de stop words\nGráfico de frequência\n\n\n\n11.9.2 Exercício 2\nCrie uma lista de stop words personalizada para seu domínio (ex: incluir “disse”, “afirmou” para notícias).\n\n\n11.9.3 Exercício 3\nAnalise bigramas de um corpus e interprete os resultados. O que os pares de palavras revelam?",
+    "crumbs": [
+      "Parte III: Tópicos Avançados",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Text Mining</span>"
+    ]
+  },
+  {
+    "objectID": "10-textmining.html#resumo-do-capítulo",
+    "href": "10-textmining.html#resumo-do-capítulo",
+    "title": "11  Text Mining",
+    "section": "Resumo do Capítulo",
+    "text": "Resumo do Capítulo\nNeste capítulo, aprendemos:\n\nText mining permite analisar grandes volumes de texto\nTokenização divide textos em palavras com unnest_tokens()\nStop words precisam ser removidas para análise significativa\nFrequências e nuvens de palavras revelam padrões\nN-grams capturam pares ou trios de palavras\nTF-IDF identifica palavras distintivas por documento\n\nText mining é uma ferramenta poderosa para sociólogos que trabalham com dados qualitativos em larga escala!\nNo próximo capítulo (Apêndice), abordaremos Tópicos Diversos que complementam o material.",
+    "crumbs": [
+      "Parte III: Tópicos Avançados",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Text Mining</span>"
+    ]
+  },
+  {
+    "objectID": "apendice.html",
+    "href": "apendice.html",
+    "title": "Apêndice: Tópicos Diversos",
+    "section": "",
+    "text": "Loops: Mais Exemplos\nEste apêndice cobre tópicos adicionais úteis no dia a dia com R.",
+    "crumbs": [
+      "Apêndices",
+      "Apêndice: Tópicos Diversos"
+    ]
+  },
+  {
+    "objectID": "apendice.html#loops-mais-exemplos",
+    "href": "apendice.html#loops-mais-exemplos",
+    "title": "Apêndice: Tópicos Diversos",
+    "section": "",
+    "text": "Substituindo valores em massa\n\nlibrary(furniture)\n\n# Substituir 999 por NA em todo o dataset\ndf[] &lt;- lapply(df, washer, 999)\n\n# Alternativa sem pacote\ndf[] &lt;- lapply(df, function(x) ifelse(x == 999, NA, x))\n\n\n\n\n\n\n\nDicaDica\n\n\n\nO [] depois do df força o lapply() a manter o formato data.frame.\n\n\n\n\nRecodificando múltiplas variáveis\n\nlibrary(forcats)\n\n# Recodificar variáveis específicas\ndf[, c(5, 10, 20:30)] &lt;- lapply(\n  df[, c(5, 10, 20:30)], \n  fct_recode, \n  \"1\" = \"5\", \"2\" = \"4\", \"4\" = \"2\", \"5\" = \"1\"\n)",
+    "crumbs": [
+      "Apêndices",
+      "Apêndice: Tópicos Diversos"
+    ]
+  },
+  {
+    "objectID": "apendice.html#rmarkdown-o-essencial",
+    "href": "apendice.html#rmarkdown-o-essencial",
+    "title": "Apêndice: Tópicos Diversos",
+    "section": "RMarkdown: O Essencial",
+    "text": "RMarkdown: O Essencial\nO RMarkdown permite criar documentos reproduzíveis combinando texto e código.\n\nPontos-chave\n\nTexto + Código: Combine narrativa com análises\nChunks flexíveis: Controle como o código aparece e executa\nMúltiplos formatos: Gere HTML, PDF, Word, slides\n\n\n\nRecursos\n\nRStudio e RMarkdown\nTutorial no YouTube",
+    "crumbs": [
+      "Apêndices",
+      "Apêndice: Tópicos Diversos"
+    ]
+  },
+  {
+    "objectID": "apendice.html#encontrando-pacotes",
+    "href": "apendice.html#encontrando-pacotes",
+    "title": "Apêndice: Tópicos Diversos",
+    "section": "Encontrando Pacotes",
+    "text": "Encontrando Pacotes\nDuas estratégias principais:\n\nExperiência: Você encontra pacotes que gosta ao longo do tempo\nGoogle: Busque “R [nome da análise]”\n\n\nExemplo: Alpha de Cronbach\n\n# Buscar\n??cronbach\n\n# Usar psych\nlibrary(psych)\nalpha(dados_escala)",
+    "crumbs": [
+      "Apêndices",
+      "Apêndice: Tópicos Diversos"
+    ]
+  },
+  {
+    "objectID": "apendice.html#resumo-de-modelagem",
+    "href": "apendice.html#resumo-de-modelagem",
+    "title": "Apêndice: Tópicos Diversos",
+    "section": "Resumo de Modelagem",
+    "text": "Resumo de Modelagem\nReferência rápida para escolher função e pacote:\n\n\n\nModelo\nPacote\nFunção\n\n\n\n\nTeste t\nbase\nt.test()\n\n\nANOVA\nbase\naov()\n\n\nRegressão Linear\nbase\nlm()\n\n\nLogística\nbase\nglm(family = \"binomial\")\n\n\nPoisson\nbase\nglm(family = \"poisson\")\n\n\nGEE\ngeepack\ngeeglm()\n\n\nEfeitos Mistos\nlme4\nlmer(), glmer()\n\n\nSEM\nlavaan\nsem(), cfa()\n\n\nRandom Forest\nrandomForest\nrandomForest()\n\n\nLasso/Ridge\nglmnet\ncv.glmnet()",
+    "crumbs": [
+      "Apêndices",
+      "Apêndice: Tópicos Diversos"
+    ]
+  },
+  {
+    "objectID": "apendice.html#quiz-de-revisão",
+    "href": "apendice.html#quiz-de-revisão",
+    "title": "Apêndice: Tópicos Diversos",
+    "section": "Quiz de Revisão",
+    "text": "Quiz de Revisão\n\n1. Manipulação de Dados\nVocê quer:\n\nCriar uma variável binária de alienação (&gt; 15)\nFiltrar apenas alta alienação\nCalcular média de participação por sexo\n\n\ndf %&gt;%\n  mutate(alien_bin = ifelse(alienacao &gt; 15, 1, 0)) %&gt;%\n  filter(alien_bin == 1) %&gt;%\n  group_by(sexo) %&gt;%\n  summarize(\n    Media = mean(participacao),\n    DP = sd(participacao),\n    Amplitude = max(participacao) - min(participacao)\n  )\n\n\n\n2. Remodelagem\nTransformar dados longitudinais de largo para longo:\n\ndf_longo &lt;- df_largo %&gt;%\n  pivot_longer(\n    cols = starts_with(\"renda_\"),\n    names_to = \"onda\",\n    values_to = \"renda\"\n  )\n\n\n\n3. Visualização\nO que este código produz?\n\nggplot(df, aes(x = Sexo, y = Participacao, color = Sexo)) +\n  geom_boxplot() +\n  scale_color_manual(values = c(\"red\", \"blue\")) +\n  theme(legend.position = \"bottom\")\n\nResposta: Um boxplot comparando participação por sexo, com caixas coloridas em vermelho e azul, e legenda na parte inferior.\n\n\n4. Modelagem\nPara dados de medidas repetidas, qual formato é necessário?\nResposta: Formato longo — cada linha é uma observação (pessoa × tempo).\n\n\n5. RMarkdown\nComo inserir código R inline?\nResposta: Use acento grave + r + espaço + expressao + acento grave (` r expressao `) no meio do texto.",
+    "crumbs": [
+      "Apêndices",
+      "Apêndice: Tópicos Diversos"
+    ]
+  },
+  {
+    "objectID": "apendice.html#considerações-finais",
+    "href": "apendice.html#considerações-finais",
+    "title": "Apêndice: Tópicos Diversos",
+    "section": "Considerações Finais",
+    "text": "Considerações Finais\nObrigado por acompanhar este livro! Espero que tenha sido um ótimo começo para usar R ao longo da sua carreira de pesquisador em ciências sociais.\nLembre-se:\n\nPratique regularmente: Habilidade em R vem com repetição\nNão tenha medo de errar: Erros são oportunidades de aprendizado\nBusque ajuda: Stack Overflow, R-bloggers, comunidade R-Brasil\nContribua: Compartilhe seu conhecimento com outros\n\nBoa jornada com R!",
+    "crumbs": [
+      "Apêndices",
+      "Apêndice: Tópicos Diversos"
+    ]
+  }
+]

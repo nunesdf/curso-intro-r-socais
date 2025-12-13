@@ -1,0 +1,3 @@
+# Visualização Avançada {#sec-visualizacao}
+
+{{< include ../_shared/capitulos/09-visualizacao.qmd >}}

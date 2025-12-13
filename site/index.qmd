@@ -1,0 +1,133 @@
+---
+title: "Introdução ao R para Ciências Sociais"
+pagetitle: "Início | Introdução ao R"
+---
+
+::: {.hero}
+# Aprenda R para Pesquisa Social
+
+Um curso prático e completo para cientistas sociais, com exemplos reais aplicados à **sociologia brasileira**.
+
+[Começar o Curso](modulos/index.qmd){.btn-primary}
+[Ver Demonstrações](demonstracoes/index.qmd){.btn-secondary style="margin-left: 1rem;"}
+:::
+
+## Por que aprender R?
+
+O R se tornou a ferramenta padrão para análise de dados em ciências sociais. Com ele, você pode:
+
+::: {.feature-list}
+- Analisar grandes bases de dados brasileiras (PNAD, Atlas da Violência, DATASUS)
+- Criar visualizações profissionais e reproduzíveis
+- Aplicar modelos estatísticos avançados
+- Automatizar relatórios e análises
+- Trabalhar com text mining e redes sociais
+:::
+
+---
+
+## O que você vai aprender
+
+::: {.card-grid}
+
+::: {.card}
+### 📦 Parte I: Fundamentos
+Aprenda o básico do R, manipulação de dados com tidyverse e visualização introdutória. Ideal para quem nunca programou.
+
+**Módulos 1-3** · ~6 horas
+:::
+
+::: {.card}
+### 📊 Parte II: Análises Estatísticas
+Domine análises desde testes t até modelos multinível e equações estruturais.
+
+**Módulos 4-7** · ~8 horas
+:::
+
+::: {.card}
+### 🚀 Parte III: Tópicos Avançados
+Crie suas próprias funções, visualizações avançadas e análise de texto.
+
+**Módulos 8-10** · ~6 horas
+:::
+
+:::
+
+---
+
+## Demonstrações Impressionantes
+
+Veja o que é possível criar com R em pesquisa sociológica:
+
+::: {.card-grid}
+
+::: {.card}
+### 🗺️ Mapas Animados
+Evolução da violência por estado brasileiro ao longo do tempo.
+
+[Ver projeto →](demonstracoes/index.qmd#mapa-violencia)
+:::
+
+::: {.card}
+### 🕸️ Análise de Redes
+Redes de votação de deputados com detecção de comunidades.
+
+[Ver projeto →](demonstracoes/index.qmd#redes)
+:::
+
+::: {.card}
+### 💬 Text Mining
+Word clouds de discursos políticos ao longo do tempo.
+
+[Ver projeto →](demonstracoes/index.qmd#textmining)
+:::
+
+:::
+
+---
+
+## Números do Curso
+
+::: {.stats-row}
+
+::: {.stat-item}
+[10]{.number}
+[Módulos]{.label}
+:::
+
+::: {.stat-item}
+[20+]{.number}
+[Horas de conteúdo]{.label}
+:::
+
+::: {.stat-item}
+[50+]{.number}
+[Exercícios práticos]{.label}
+:::
+
+::: {.stat-item}
+[5]{.number}
+[Projetos demo]{.label}
+:::
+
+:::
+
+---
+
+## Pré-requisitos
+
+Você precisará ter instalado:
+
+1. **R** (versão 4.0 ou superior) - [Download](https://cran.r-project.org/)
+2. **RStudio** (versão recente) - [Download](https://posit.co/download/rstudio-desktop/)
+
+::: {.callout-note}
+## Não é necessário conhecimento prévio!
+Este curso foi desenvolvido para iniciantes absolutos em programação.
+:::
+
+---
+
+::: {style="text-align: center; margin-top: 3rem;"}
+[Começar o Curso →](modulos/index.qmd){.btn-primary style="font-size: 1.1rem; padding: 1rem 2rem;"}
+:::

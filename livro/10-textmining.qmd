@@ -1,0 +1,3 @@
+# Text Mining {#sec-textmining}
+
+{{< include ../_shared/capitulos/10-textmining.qmd >}}

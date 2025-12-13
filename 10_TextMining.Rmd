@@ -1,0 +1,261 @@
+---
+title: "Capítulo 10: Introdução ao Text Mining"
+author: "Daniel Nunes"
+date: "2024"
+institute: "Universidade de Brasília"
+fontsize: 10pt
+output:
+  beamer_presentation:
+    theme: "metropolis"
+    latex_engine: xelatex
+    toc: true
+    fig_width: 5
+    fig_height: 3.5
+    fig_caption: true
+    df_print: default
+    keep_tex: true
+    incremental: false
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, comment = "", message = FALSE, warning = FALSE)
+```
+
+# Introdução
+
+## O Que é Text Mining?
+
+**Text Mining** (Mineração de Texto) é o processo de extrair informações e padrões de **textos não estruturados**.
+
+Na sociologia, podemos usar para analisar:
+
+> - Discursos políticos
+> - Entrevistas
+> - Publicações em redes sociais
+> - Documentos históricos
+> - Notícias de jornal
+
+## Por Que Aprender Text Mining?
+
+\centering
+\Large
+
+**62,5% da turma** quer aprender sobre processamento de linguagem natural!
+
+\normalsize
+
+\vspace{12pt}
+
+Neste módulo introdutório, vamos:
+
+1. Aprender conceitos básicos
+2. Fazer análise de frequência de palavras
+3. Criar nuvens de palavras
+4. **Não** entrar em machine learning complexo
+
+## Pacotes Necessários
+
+```{r, eval=FALSE}
+install.packages("tidytext")
+install.packages("wordcloud")
+install.packages("tm")
+```
+
+```{r}
+library(tidyverse)
+library(tidytext)
+```
+
+# Conceitos Básicos
+
+## Tokenização
+
+**Tokenização** é o processo de dividir um texto em unidades menores (tokens), geralmente palavras.
+
+```{r}
+# Exemplo: um trecho de discurso sobre segurança pública
+texto <- tibble(
+    linha = 1:3,
+    texto = c(
+        "A violência urbana é um problema que afeta toda a sociedade brasileira.",
+        "Precisamos de políticas públicas efetivas para combater a criminalidade.",
+        "A segurança pública deve ser prioridade do governo federal e estadual."
+    )
+)
+texto
+```
+
+## Tokenizando o Texto
+
+```{r}
+tokens <- texto %>%
+    unnest_tokens(palavra, texto)
+
+head(tokens, 10)
+```
+
+## Contagem de Palavras
+
+```{r}
+tokens %>%
+    count(palavra, sort = TRUE) %>%
+    head(10)
+```
+
+# Stop Words
+
+## O Problema das Stop Words
+
+Palavras como "a", "o", "de", "que" são muito frequentes mas não carregam significado analítico. São chamadas de **stop words**.
+
+```{r}
+# Stop words em português
+stopwords_pt <- tibble(
+    palavra = c(
+        "a", "o", "e", "de", "que", "do", "da", "em", "um", "uma",
+        "para", "é", "com", "não", "os", "as", "dos", "das", "se",
+        "na", "por", "mais", "ser", "ao", "são", "foi", "sua", "seu"
+    )
+)
+```
+
+## Removendo Stop Words
+
+```{r}
+tokens_limpos <- tokens %>%
+    anti_join(stopwords_pt, by = "palavra")
+
+tokens_limpos %>%
+    count(palavra, sort = TRUE)
+```
+
+# Exemplo Prático
+
+## Analisando Discursos sobre Violência
+
+Vamos criar um corpus maior simulando textos sobre violência e segurança:
+
+```{r, echo=FALSE}
+set.seed(123)
+discursos <- tibble(
+    id = 1:10,
+    texto = c(
+        "A violência no Brasil atinge níveis alarmantes e precisamos de ação imediata do governo.",
+        "O combate à criminalidade requer investimento em educação e oportunidades para jovens.",
+        "A população clama por segurança nas ruas e respostas efetivas das autoridades.",
+        "Políticas de segurança pública devem focar na prevenção e não apenas na repressão.",
+        "O sistema carcerário brasileiro está superlotado e não promove ressocialização.",
+        "A violência contra a mulher é uma epidemia que precisa ser enfrentada com rigor.",
+        "Precisamos de mais policiamento comunitário e proximidade com a população.",
+        "A desigualdade social é a raiz da violência urbana nas grandes cidades.",
+        "O tráfico de drogas alimenta a violência e corrompe as instituições.",
+        "Segurança pública eficiente depende de inteligência e tecnologia moderna."
+    )
+)
+```
+
+```{r}
+glimpse(discursos)
+```
+
+## Processando o Corpus
+
+```{r}
+corpus_tokens <- discursos %>%
+    unnest_tokens(palavra, texto) %>%
+    anti_join(stopwords_pt, by = "palavra")
+
+palavras_freq <- corpus_tokens %>%
+    count(palavra, sort = TRUE)
+
+head(palavras_freq, 15)
+```
+
+## Visualizando as Palavras Mais Frequentes
+
+```{r, fig.height=4}
+palavras_freq %>%
+    filter(n >= 2) %>%
+    ggplot(aes(x = reorder(palavra, n), y = n, fill = n)) +
+    geom_col() +
+    coord_flip() +
+    labs(
+        title = "Palavras Mais Frequentes nos Discursos",
+        x = "Palavra", y = "Frequência"
+    ) +
+    theme_minimal()
+```
+
+# Nuvem de Palavras
+
+## Criando uma Nuvem de Palavras
+
+```{r, fig.height=4, fig.width=6}
+library(wordcloud)
+
+palavras_freq %>%
+    with(wordcloud(palavra, n,
+        max.words = 50,
+        random.order = FALSE,
+        colors = brewer.pal(8, "Dark2")
+    ))
+```
+
+## Interpretação Sociológica
+
+Ao olhar para a nuvem de palavras, pergunte:
+
+> 1. Quais **temas** emergem com mais frequência?
+> 2. Existem **ausências** notáveis (o que *não* é mencionado)?
+> 3. Como esses termos se relacionam com **teorias sociológicas**?
+
+# Seu Desafio
+
+## Exercício
+
+Tente analisar um conjunto de textos sobre um tema de seu interesse:
+
+1. **Colete textos** (discursos, tweets, notícias)
+2. **Tokenize** usando `unnest_tokens()`
+3. **Remova stop words** com `anti_join()`
+4. **Visualize** frequências e nuvens de palavras
+5. **Interprete** os resultados sociologicamente
+
+## Próximos Passos (Avançado)
+
+Para quem quiser ir além:
+
+- **Análise de sentimento**: Classificar textos como positivos/negativos
+- **n-grams**: Analisar pares ou trios de palavras
+- **Topic modeling**: Descobrir tópicos automaticamente (LDA)
+- **Word embeddings**: Representações vetoriais de palavras
+
+**Esses temas avançados requerem mais estudo e não serão cobertos neste curso introdutório.**
+
+# Conclusões
+
+## O Que Aprendemos
+
+1. **Text mining** permite analisar grandes volumes de texto
+2. **Tokenização** divide textos em palavras
+3. **Stop words** precisam ser removidas para análise significativa
+4. **Frequências** e **nuvens de palavras** revelam padrões
+
+\vspace{12pt}
+
+> Text mining é uma ferramenta poderosa para sociólogos que trabalham com dados qualitativos em larga escala!
+
+## Recursos Adicionais
+
+- [Text Mining with R](https://www.tidytextmining.com/) - Livro online gratuito
+- Pacote `quanteda` para análises mais avançadas
+- Corpus de discursos: Dados Abertos da Câmara
+
+-----
+
+\centering
+\Large
+**Obrigado!**
+
+\normalsize
+Dúvidas? Procure o professor após a aula.

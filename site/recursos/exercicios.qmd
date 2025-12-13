@@ -1,0 +1,200 @@
+---
+title: "Exercícios"
+subtitle: "Pratique o que você aprendeu"
+---
+
+Esta página compila exercícios de todos os módulos para prática adicional. As soluções estão disponíveis em seções expansíveis.
+
+---
+
+## Módulo 1: O Básico do R
+
+### Exercício 1.1: Criando Vetores
+
+Crie um vetor chamado `idades` com as idades de 5 pessoas: 23, 45, 31, 28, 52.
+
+::: {.callout-tip collapse="true"}
+## Solução
+
+```r
+idades <- c(23, 45, 31, 28, 52)
+idades
+```
+:::
+
+### Exercício 1.2: Trabalhando com Data Frames
+
+Crie um data frame com 4 pessoas contendo: nome, idade e se participaram da última eleição (TRUE/FALSE).
+
+::: {.callout-tip collapse="true"}
+## Solução
+
+```r
+dados <- data.frame(
+  nome = c("Ana", "Bruno", "Carla", "Daniel"),
+  idade = c(25, 32, 45, 19),
+  votou = c(TRUE, TRUE, TRUE, FALSE)
+)
+dados
+```
+:::
+
+---
+
+## Módulo 2: Tidyverse
+
+### Exercício 2.1: Filtrando Dados
+
+Usando o dataset `mtcars`, filtre apenas os carros com mais de 100 cavalos de potência (hp).
+
+::: {.callout-tip collapse="true"}
+## Solução
+
+```r
+library(dplyr)
+mtcars %>%
+  filter(hp > 100)
+```
+:::
+
+### Exercício 2.2: Agrupando e Resumindo
+
+Calcule a média de milhas por galão (mpg) para cada número de cilindros (cyl).
+
+::: {.callout-tip collapse="true"}
+## Solução
+
+```r
+mtcars %>%
+  group_by(cyl) %>%
+  summarize(media_mpg = mean(mpg))
+```
+:::
+
+---
+
+## Módulo 3: Visualização
+
+### Exercício 3.1: Gráfico de Dispersão
+
+Crie um gráfico de dispersão mostrando a relação entre peso (wt) e milhas por galão (mpg) usando ggplot2.
+
+::: {.callout-tip collapse="true"}
+## Solução
+
+```r
+library(ggplot2)
+ggplot(mtcars, aes(x = wt, y = mpg)) +
+  geom_point() +
+  labs(x = "Peso (1000 lbs)", y = "Milhas por Galão",
+       title = "Relação entre Peso e Consumo")
+```
+:::
+
+---
+
+## Módulo 4: Análises Estatísticas
+
+### Exercício 4.1: Teste t
+
+Realize um teste t para comparar o mpg entre carros automáticos (am = 0) e manuais (am = 1).
+
+::: {.callout-tip collapse="true"}
+## Solução
+
+```r
+t.test(mpg ~ am, data = mtcars)
+```
+:::
+
+### Exercício 4.2: Regressão Linear
+
+Ajuste um modelo de regressão linear prevendo mpg a partir de wt e hp.
+
+::: {.callout-tip collapse="true"}
+## Solução
+
+```r
+modelo <- lm(mpg ~ wt + hp, data = mtcars)
+summary(modelo)
+```
+:::
+
+---
+
+## Módulo 5: GLM
+
+### Exercício 5.1: Regressão Logística
+
+Crie uma variável binária indicando se o carro é econômico (mpg > 20) e ajuste um modelo logístico usando wt como preditor.
+
+::: {.callout-tip collapse="true"}
+## Solução
+
+```r
+mtcars$economico <- ifelse(mtcars$mpg > 20, 1, 0)
+modelo_log <- glm(economico ~ wt, data = mtcars, family = binomial)
+summary(modelo_log)
+```
+:::
+
+---
+
+## Desafios Avançados
+
+### Desafio 1: Pipeline Completo
+
+Usando o dataset `iris`:
+
+1. Filtre apenas as espécies "setosa" e "versicolor"
+2. Calcule a média de `Sepal.Length` por espécie
+3. Crie um gráfico de barras comparando as médias
+
+::: {.callout-tip collapse="true"}
+## Solução
+
+```r
+library(tidyverse)
+
+iris %>%
+  filter(Species %in% c("setosa", "versicolor")) %>%
+  group_by(Species) %>%
+  summarize(media = mean(Sepal.Length)) %>%
+  ggplot(aes(x = Species, y = media, fill = Species)) +
+  geom_col() +
+  labs(y = "Média de Sepal.Length",
+       title = "Comparação entre Espécies") +
+  theme_minimal()
+```
+:::
+
+### Desafio 2: Função Customizada
+
+Crie uma função que receba um vetor numérico e retorne um data frame com a média, mediana, desvio padrão e coeficiente de variação.
+
+::: {.callout-tip collapse="true"}
+## Solução
+
+```r
+estatisticas <- function(x) {
+  data.frame(
+    media = mean(x, na.rm = TRUE),
+    mediana = median(x, na.rm = TRUE),
+    dp = sd(x, na.rm = TRUE),
+    cv = sd(x, na.rm = TRUE) / mean(x, na.rm = TRUE) * 100
+  )
+}
+
+estatisticas(mtcars$mpg)
+```
+:::
+
+---
+
+## Mais Exercícios
+
+Para mais exercícios práticos, consulte:
+
+- [Practice.Rmd](../../Practice.Rmd) - Exercícios adicionais
+- [Review_Section1.R](../../Review_Section1.R) - Revisão da Parte I
+- [Review_Section2.R](../../Review_Section2.R) - Revisão da Parte II

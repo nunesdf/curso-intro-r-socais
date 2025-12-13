@@ -1,0 +1,6 @@
+---
+title: "Text Mining"
+subtitle: "Análise de texto com tidytext: tokenização, frequências e word clouds"
+---
+
+{{< include ../../_shared/capitulos/10-textmining.qmd >}}

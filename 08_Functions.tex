@@ -1,0 +1,688 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+  11pt,
+  ignorenonframetext,
+]{beamer}
+\newif\ifbibliography
+\usepackage{pgfpages}
+\setbeamertemplate{caption}[numbered]
+\setbeamertemplate{caption label separator}{: }
+\setbeamercolor{caption name}{fg=normal text.fg}
+\beamertemplatenavigationsymbolsempty
+% remove section numbering
+\setbeamertemplate{part page}{
+  \centering
+  \begin{beamercolorbox}[sep=16pt,center]{part title}
+    \usebeamerfont{part title}\insertpart\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{section page}{
+  \centering
+  \begin{beamercolorbox}[sep=12pt,center]{section title}
+    \usebeamerfont{section title}\insertsection\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{subsection page}{
+  \centering
+  \begin{beamercolorbox}[sep=8pt,center]{subsection title}
+    \usebeamerfont{subsection title}\insertsubsection\par
+  \end{beamercolorbox}
+}
+% Prevent slide breaks in the middle of a paragraph
+\widowpenalties 1 10000
+\raggedbottom
+\AtBeginPart{
+  \frame{\partpage}
+}
+\AtBeginSection{
+  \ifbibliography
+  \else
+    \frame{\sectionpage}
+  \fi
+}
+\AtBeginSubsection{
+  \frame{\subsectionpage}
+}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\usetheme[]{metropolis}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Capítulo 8: Criando Suas Próprias Funções!},
+  pdfauthor={Daniel Nunes},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Capítulo 8: Criando Suas Próprias Funções!}
+\author{Daniel Nunes}
+\date{Dezembro 2025}
+\institute{Universidade de Brasília}
+
+\begin{document}
+\frame{\titlepage}
+
+\begin{frame}[allowframebreaks]
+  \setcounter{tocdepth}{3}
+  \tableofcontents
+\end{frame}
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+\section{Introdução}\label{introduuxe7uxe3o}
+
+\begin{frame}{Introdução}
+\protect\phantomsection\label{introduuxe7uxe3o-1}
+\textbf{Funções definidas pelo usuário} --- funções que você mesmo cria
+--- são uma ferramenta importante.
+
+Vamos mostrar como você pode fazer suas próprias funções.
+\end{frame}
+
+\begin{frame}[fragile]{O Que é Uma Função Afinal?}
+\protect\phantomsection\label{o-que-uxe9-uma-funuxe7uxe3o-afinal}
+É um objeto especial do \texttt{R} que realiza algo em outro objeto ou
+no ambiente.
+
+Por exemplo,
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{ggplot()} pega um objeto \texttt{data.frame} e nomes de
+  variáveis e produz um gráfico.
+\item
+  \texttt{lm()} pega uma fórmula, um \texttt{data.frame} e realiza um
+  modelo estatístico.
+\item
+  \texttt{gather()} pega um \texttt{data.frame} e produz outro
+  \texttt{data.frame} em outra forma
+\end{itemize}
+\end{frame}
+
+\section{Criando uma Função}\label{criando-uma-funuxe7uxe3o}
+
+\begin{frame}[fragile]{Criando uma Função}
+\protect\phantomsection\label{criando-uma-funuxe7uxe3o-1}
+Tudo começa com a função \texttt{function()}.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{minha\_funcao }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(argumentos) \{}
+\NormalTok{  coisa }\OtherTok{\textless{}{-}} \FunctionTok{que}\NormalTok{(voce)}
+\NormalTok{  quer }\OtherTok{\textless{}{-}}\NormalTok{ que }\SpecialCharTok{+}\NormalTok{ ela }\SpecialCharTok{+}\NormalTok{ faca }\SpecialCharTok{+} \DecValTok{4}
+\NormalTok{  voce}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+Após \texttt{function()} usamos \texttt{\{} e \texttt{\}}. Tudo entre
+eles é o que você quer que a função faça.
+
+Tudo que você precisa fazer é executar a função e pode usá-la na sessão
+do \texttt{R}.
+\end{frame}
+
+\section{Funções Nomeadas}\label{funuxe7uxf5es-nomeadas}
+
+\begin{frame}[fragile]{Funções Nomeadas}
+\protect\phantomsection\label{funuxe7uxf5es-nomeadas-1}
+Estas são funções às quais você atribui um nome.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{media2 }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(x) \{}
+\NormalTok{  n }\OtherTok{\textless{}{-}} \FunctionTok{length}\NormalTok{(x)}
+\NormalTok{  m }\OtherTok{\textless{}{-}}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{/}\NormalTok{ n) }\SpecialCharTok{*} \FunctionTok{sum}\NormalTok{(x)}
+  \FunctionTok{return}\NormalTok{(m)}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+Agora, \texttt{media2()} é uma função que você pode usar.
+
+\emph{O que esta função faz?}
+\end{frame}
+
+\begin{frame}[fragile]{Funções Nomeadas}
+\protect\phantomsection\label{funuxe7uxf5es-nomeadas-2}
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{v1 }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{3}\NormalTok{, }\DecValTok{2}\NormalTok{, }\DecValTok{4}\NormalTok{, }\DecValTok{2}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{2}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{) }\DocumentationTok{\#\# vetor para testar}
+\end{Highlighting}
+\end{Shaded}
+
+Vamos experimentar usando o vetor \texttt{v1}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{media2}\NormalTok{(v1) }\DocumentationTok{\#\# nossa função}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 1.8
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{mean}\NormalTok{(v1) }\DocumentationTok{\#\# a função base do R}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 1.8
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Funções Nomeadas}
+\protect\phantomsection\label{funuxe7uxf5es-nomeadas-3}
+Para prática, vamos escrever mais uma função. Vamos fazer uma função que
+pega um vetor e nos dá o N, a média e o desvio padrão.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{estatisticas\_importantes }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(x, }\AttributeTok{na.rm =} \ConstantTok{FALSE}\NormalTok{) \{}
+\NormalTok{  N }\OtherTok{\textless{}{-}} \FunctionTok{length}\NormalTok{(x)}
+\NormalTok{  M }\OtherTok{\textless{}{-}} \FunctionTok{mean}\NormalTok{(x, }\AttributeTok{na.rm =}\NormalTok{ na.rm)}
+\NormalTok{  DP }\OtherTok{\textless{}{-}} \FunctionTok{sd}\NormalTok{(x, }\AttributeTok{na.rm =}\NormalTok{ na.rm)}
+
+\NormalTok{  final }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(N, M, DP)}
+  \FunctionTok{return}\NormalTok{(final)}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}[fragile]{Funções Nomeadas}
+\protect\phantomsection\label{funuxe7uxf5es-nomeadas-4}
+Uma das primeiras coisas que você deve notar é que incluímos um segundo
+argumento na função, visto como \texttt{na.rm=FALSE} (você pode ter
+quantos argumentos quiser, dentro do razoável).
+
+\begin{itemize}
+\tightlist
+\item
+  Este argumento tem um padrão que fornecemos como \texttt{FALSE}
+\item
+  Pegamos o que é fornecido em \texttt{na.rm} e damos isso às funções
+  \texttt{mean()} e \texttt{sd()}.
+\item
+  Finalmente, você deve notar que pegamos várias informações e as
+  combinamos no objeto \texttt{final} e retornamos isso.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Funções Nomeadas}
+\protect\phantomsection\label{funuxe7uxf5es-nomeadas-5}
+Vamos experimentar com o vetor que criamos antes.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{estatisticas\_importantes}\NormalTok{(v1)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 10.000000  1.800000  1.032796
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Funções Nomeadas}
+\protect\phantomsection\label{funuxe7uxf5es-nomeadas-6}
+Parece bom, mas podemos querer mudar algumas estéticas. No código a
+seguir, ajustamos para que cada uma esteja rotulada.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{estatisticas\_importantes2 }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(x, }\AttributeTok{na.rm =} \ConstantTok{FALSE}\NormalTok{) \{}
+\NormalTok{  N }\OtherTok{\textless{}{-}} \FunctionTok{length}\NormalTok{(x)}
+\NormalTok{  M }\OtherTok{\textless{}{-}} \FunctionTok{mean}\NormalTok{(x, }\AttributeTok{na.rm =}\NormalTok{ na.rm)}
+\NormalTok{  DP }\OtherTok{\textless{}{-}} \FunctionTok{sd}\NormalTok{(x, }\AttributeTok{na.rm =}\NormalTok{ na.rm)}
+
+\NormalTok{  final }\OtherTok{\textless{}{-}} \FunctionTok{data.frame}\NormalTok{(N, }\StringTok{"Media"} \OtherTok{=}\NormalTok{ M, }\StringTok{"DP"} \OtherTok{=}\NormalTok{ DP)}
+  \FunctionTok{return}\NormalTok{(final)}
+\NormalTok{\}}
+\FunctionTok{estatisticas\_importantes2}\NormalTok{(v1)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##    N Media       DP
+## 1 10   1.8 1.032796
+\end{verbatim}
+
+Voltaremos a esta função e a usaremos em alguns loops e veremos o que
+mais podemos fazer com ela.
+\end{frame}
+
+\section{Funções Anônimas}\label{funuxe7uxf5es-anuxf4nimas}
+
+\begin{frame}[fragile]{Funções Anônimas}
+\protect\phantomsection\label{funuxe7uxf5es-anuxf4nimas-1}
+Às vezes não vale a pena salvar uma função, mas você quer usá-la,
+geralmente dentro de loops.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ControlFlowTok{function}\NormalTok{(x) }\FunctionTok{coisa}\NormalTok{(que, voce, quer, que, faca, com, x)}
+\end{Highlighting}
+\end{Shaded}
+
+Mostraremos algumas delas na seção de loops (embora sejam idênticas em
+natureza às funções nomeadas, apenas não são nomeadas)
+\end{frame}
+
+\section{Por Que Escrever Suas
+Próprias?}\label{por-que-escrever-suas-pruxf3prias}
+
+\begin{frame}{Por Que Escrever Suas Próprias?}
+\protect\phantomsection\label{por-que-escrever-suas-pruxf3prias-1}
+Existem várias razões.
+
+\begin{itemize}
+\tightlist
+\item
+  Loops
+\item
+  Ajustar saída
+\item
+  Realizar uma função especial
+\item
+  Outra customização
+\end{itemize}
+
+Vamos falar sobre loops em profundidade.
+\end{frame}
+
+\begin{frame}[fragile]{Loops}
+\protect\phantomsection\label{loops}
+Escrever suas próprias funções para loops é muito comum e prático.
+
+Loops são coisas que são repetidas.
+
+Por exemplo:
+
+\begin{itemize}
+\tightlist
+\item
+  Podemos querer uma certa estatística (como uma média) para cada
+  variável contínua no conjunto de dados.
+\item
+  Podemos querer remover \texttt{999} de cada variável em um conjunto de
+  dados.
+\item
+  Podemos querer mudar tipos de variáveis de certas variáveis em todo o
+  conjunto de dados.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Loops}
+\protect\phantomsection\label{loops-1}
+Exemplos em \texttt{R} incluem:
+
+\begin{itemize}
+\tightlist
+\item
+  loops \texttt{for}
+\item
+  a família de funções \texttt{apply}
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Loops For}
+\protect\phantomsection\label{loops-for}
+\begin{Shaded}
+\begin{Highlighting}[]
+\ControlFlowTok{for}\NormalTok{ (i }\ControlFlowTok{in} \DecValTok{1}\SpecialCharTok{:}\DecValTok{10}\NormalTok{) \{}
+  \FunctionTok{mean}\NormalTok{(dados[, i])}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}[fragile]{Loops For}
+\protect\phantomsection\label{loops-for-1}
+Outro exemplo:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(tidyverse)}
+\CommentTok{\# Usando dados simulados de pesquisa sociológica}
+\NormalTok{dados }\OtherTok{\textless{}{-}} \FunctionTok{data.frame}\NormalTok{(}
+  \AttributeTok{Renda =} \FunctionTok{runif}\NormalTok{(}\DecValTok{100}\NormalTok{, }\DecValTok{1000}\NormalTok{, }\DecValTok{10000}\NormalTok{),}
+  \AttributeTok{Escolaridade =} \FunctionTok{sample}\NormalTok{(}\DecValTok{1}\SpecialCharTok{:}\DecValTok{5}\NormalTok{, }\DecValTok{100}\NormalTok{, }\AttributeTok{replace =} \ConstantTok{TRUE}\NormalTok{),}
+  \AttributeTok{Idade =} \FunctionTok{sample}\NormalTok{(}\DecValTok{18}\SpecialCharTok{:}\DecValTok{80}\NormalTok{, }\DecValTok{100}\NormalTok{, }\AttributeTok{replace =} \ConstantTok{TRUE}\NormalTok{),}
+  \AttributeTok{Participacao =} \FunctionTok{sample}\NormalTok{(}\DecValTok{0}\SpecialCharTok{:}\DecValTok{100}\NormalTok{, }\DecValTok{100}\NormalTok{, }\AttributeTok{replace =} \ConstantTok{TRUE}\NormalTok{),}
+  \AttributeTok{Alienacao =} \FunctionTok{sample}\NormalTok{(}\DecValTok{0}\SpecialCharTok{:}\DecValTok{27}\NormalTok{, }\DecValTok{100}\NormalTok{, }\AttributeTok{replace =} \ConstantTok{TRUE}\NormalTok{),}
+  \AttributeTok{Confianca =} \FunctionTok{sample}\NormalTok{(}\DecValTok{1}\SpecialCharTok{:}\DecValTok{10}\NormalTok{, }\DecValTok{100}\NormalTok{, }\AttributeTok{replace =} \ConstantTok{TRUE}\NormalTok{)}
+\NormalTok{)}
+\NormalTok{coisa }\OtherTok{\textless{}{-}} \FunctionTok{list}\NormalTok{()}
+\ControlFlowTok{for}\NormalTok{ (i }\ControlFlowTok{in} \DecValTok{1}\SpecialCharTok{:}\DecValTok{6}\NormalTok{) \{}
+\NormalTok{  coisa[[i]] }\OtherTok{\textless{}{-}} \FunctionTok{cbind}\NormalTok{(}\FunctionTok{mean}\NormalTok{(dados[, i]), }\FunctionTok{sd}\NormalTok{(dados[, i]))}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}[fragile]{Loops For}
+\protect\phantomsection\label{loops-for-2}
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{coisa}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [[1]]
+##         [,1]     [,2]
+## [1,] 5282.06 2572.226
+## 
+## [[2]]
+##      [,1]     [,2]
+## [1,] 2.87 1.345813
+## 
+## [[3]]
+##       [,1]     [,2]
+## [1,] 48.26 17.47126
+## 
+## [[4]]
+##       [,1]     [,2]
+## [1,] 48.36 27.22763
+## 
+## [[5]]
+##       [,1]     [,2]
+## [1,] 13.31 7.890277
+## 
+## [[6]]
+##      [,1]     [,2]
+## [1,] 5.25 2.882812
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Loops For}
+\protect\phantomsection\label{loops-for-3}
+Eu gosto de loops for. Eles são fáceis de entender e mexer, após alguma
+prática.
+
+No entanto, eles costumavam ser lentos em \texttt{R} e então têm uma má
+reputação.
+\end{frame}
+
+\begin{frame}[fragile]{A Família Apply}
+\protect\phantomsection\label{a-famuxedlia-apply}
+Existem várias funções \texttt{apply} em \texttt{R} que fazem loops para
+você.
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{apply()}
+\item
+  \texttt{sapply()}
+\item
+  \texttt{lapply()}
+\item
+  \texttt{tapply()}
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{sapply}
+\protect\phantomsection\label{sapply}
+Produz um vetor baseado na função que está repetindo.
+
+Ambos fazem a mesma coisa aqui.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ControlFlowTok{for}\NormalTok{ (i }\ControlFlowTok{in} \DecValTok{1}\SpecialCharTok{:}\DecValTok{6}\NormalTok{) \{}
+  \FunctionTok{mean}\NormalTok{(dados[, i])}
+\NormalTok{\}}
+\FunctionTok{sapply}\NormalTok{(}\DecValTok{1}\SpecialCharTok{:}\DecValTok{6}\NormalTok{, }\ControlFlowTok{function}\NormalTok{(i) }\FunctionTok{mean}\NormalTok{(dados[, i]))}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}[fragile]{sapply}
+\protect\phantomsection\label{sapply-1}
+Também pode apenas fornecer o \texttt{data.frame} e assume que você quer
+a função (neste caso \texttt{mean()}) aplicada a cada variável.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{sapply}\NormalTok{(dados, mean)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##        Renda Escolaridade        Idade Participacao    Alienacao    Confianca 
+##      5282.06         2.87        48.26        48.36        13.31         5.25
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{lapply}
+\protect\phantomsection\label{lapply}
+Produz uma lista. Assim como \texttt{sapply()} pega um
+\texttt{data.frame} e uma função e as aplica às variáveis.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{lapply}\NormalTok{(dados, mean)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## $Renda
+## [1] 5282.06
+## 
+## $Escolaridade
+## [1] 2.87
+## 
+## $Idade
+## [1] 48.26
+## 
+## $Participacao
+## [1] 48.36
+## 
+## $Alienacao
+## [1] 13.31
+## 
+## $Confianca
+## [1] 5.25
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{tapply}
+\protect\phantomsection\label{tapply}
+É um pouco diferente do resto. Não faz muito em termos de loop
+necessariamente (embora você possa fazer isso). Em vez disso, aplica uma
+função baseada em uma variável de agrupamento. Com o \texttt{tidyverse},
+no entanto, isso não é usado com tanta frequência mais.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{dados}\SpecialCharTok{$}\NormalTok{Sexo }\OtherTok{\textless{}{-}} \FunctionTok{sample}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{), }\DecValTok{100}\NormalTok{, }\AttributeTok{replace =} \ConstantTok{TRUE}\NormalTok{)}
+\FunctionTok{tapply}\NormalTok{(dados}\SpecialCharTok{$}\NormalTok{Renda, dados}\SpecialCharTok{$}\NormalTok{Sexo, mean)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##        0        1 
+## 4647.402 5705.166
+\end{verbatim}
+
+\emph{Como você poderia fazer isso no framework \texttt{tidyverse}?}
+\end{frame}
+
+\section{Loops com Funções Definidas pelo
+Usuário}\label{loops-com-funuxe7uxf5es-definidas-pelo-usuuxe1rio}
+
+\begin{frame}[fragile]{Loops com Funções Definidas pelo Usuário}
+\protect\phantomsection\label{loops-com-funuxe7uxf5es-definidas-pelo-usuuxe1rio-1}
+Voltando à nossa função \texttt{estatisticas\_importantes2()}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{estatisticas\_importantes2 }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(x, }\AttributeTok{na.rm =} \ConstantTok{FALSE}\NormalTok{) \{}
+\NormalTok{  N }\OtherTok{\textless{}{-}} \FunctionTok{length}\NormalTok{(x)}
+\NormalTok{  M }\OtherTok{\textless{}{-}} \FunctionTok{mean}\NormalTok{(x, }\AttributeTok{na.rm =}\NormalTok{ na.rm)}
+\NormalTok{  DP }\OtherTok{\textless{}{-}} \FunctionTok{sd}\NormalTok{(x, }\AttributeTok{na.rm =}\NormalTok{ na.rm)}
+
+\NormalTok{  final }\OtherTok{\textless{}{-}} \FunctionTok{data.frame}\NormalTok{(N, }\StringTok{"Media"} \OtherTok{=}\NormalTok{ M, }\StringTok{"DP"} \OtherTok{=}\NormalTok{ DP)}
+  \FunctionTok{return}\NormalTok{(final)}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+Vamos colocá-la em um loop.
+\end{frame}
+
+\begin{frame}[fragile]{Loops com Funções Definidas pelo Usuário}
+\protect\phantomsection\label{loops-com-funuxe7uxf5es-definidas-pelo-usuuxe1rio-2}
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{lapply}\NormalTok{(dados[, }\DecValTok{1}\SpecialCharTok{:}\DecValTok{6}\NormalTok{], estatisticas\_importantes2)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## $Renda
+##     N   Media       DP
+## 1 100 5282.06 2572.226
+## 
+## $Escolaridade
+##     N Media       DP
+## 1 100  2.87 1.345813
+## 
+## $Idade
+##     N Media       DP
+## 1 100 48.26 17.47126
+## 
+## $Participacao
+##     N Media       DP
+## 1 100 48.36 27.22763
+## 
+## $Alienacao
+##     N Media       DP
+## 1 100 13.31 7.890277
+## 
+## $Confianca
+##     N Media       DP
+## 1 100  5.25 2.882812
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Loops com Funções Definidas pelo Usuário}
+\protect\phantomsection\label{loops-com-funuxe7uxf5es-definidas-pelo-usuuxe1rio-3}
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{sapply}\NormalTok{(dados[, }\DecValTok{1}\SpecialCharTok{:}\DecValTok{6}\NormalTok{], estatisticas\_importantes2)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##       Renda    Escolaridade Idade    Participacao Alienacao Confianca
+## N     100      100          100      100          100       100      
+## Media 5282.06  2.87         48.26    48.36        13.31     5.25     
+## DP    2572.226 1.345813     17.47126 27.22763     7.890277  2.882812
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Loops com Funções Definidas pelo Usuário}
+\protect\phantomsection\label{loops-com-funuxe7uxf5es-definidas-pelo-usuuxe1rio-4}
+Aplicou nossa função às variáveis no \texttt{data.frame}. Então podemos
+facilmente obter informações que queremos.
+
+Esta foi uma versão muito simplificada de como eu criei a função
+\texttt{table1()} no pacote \texttt{furniture}.
+\end{frame}
+
+\section{Conclusões}\label{conclusuxf5es}
+
+\begin{frame}[fragile]{Conclusões}
+\protect\phantomsection\label{conclusuxf5es-1}
+Escrever suas próprias funções leva tempo e prática, mas pode ser uma
+ferramenta valiosa no uso do \texttt{R}.
+
+Recomendo que você comece simples e comece logo.
+
+Por fim, você pode fazer seu próprio grupo de funções que usa
+frequentemente e criar um pacote para que outros também possam usá-las
+:)
+\end{frame}
+
+\end{document}

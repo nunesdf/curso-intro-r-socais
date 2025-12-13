@@ -1,0 +1,1544 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+  10pt,
+  ignorenonframetext,
+]{beamer}
+\newif\ifbibliography
+\usepackage{pgfpages}
+\setbeamertemplate{caption}[numbered]
+\setbeamertemplate{caption label separator}{: }
+\setbeamercolor{caption name}{fg=normal text.fg}
+\beamertemplatenavigationsymbolsempty
+% remove section numbering
+\setbeamertemplate{part page}{
+  \centering
+  \begin{beamercolorbox}[sep=16pt,center]{part title}
+    \usebeamerfont{part title}\insertpart\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{section page}{
+  \centering
+  \begin{beamercolorbox}[sep=12pt,center]{section title}
+    \usebeamerfont{section title}\insertsection\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{subsection page}{
+  \centering
+  \begin{beamercolorbox}[sep=8pt,center]{subsection title}
+    \usebeamerfont{subsection title}\insertsubsection\par
+  \end{beamercolorbox}
+}
+% Prevent slide breaks in the middle of a paragraph
+\widowpenalties 1 10000
+\raggedbottom
+\AtBeginPart{
+  \frame{\partpage}
+}
+\AtBeginSection{
+  \ifbibliography
+  \else
+    \frame{\sectionpage}
+  \fi
+}
+\AtBeginSubsection{
+  \frame{\subsectionpage}
+}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\usetheme[]{metropolis}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Capítulo 4: Análises Básicas},
+  pdfauthor={Daniel Nunes},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Capítulo 4: Análises Básicas}
+\author{Daniel Nunes}
+\date{Dezembro 2025}
+\institute{Universidade de Brasília}
+
+\begin{document}
+\frame{\titlepage}
+
+\begin{frame}[allowframebreaks]
+  \setcounter{tocdepth}{3}
+  \tableofcontents
+\end{frame}
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+\section{Introdução}\label{introduuxe7uxe3o}
+
+\begin{frame}{Análises Básicas}
+\protect\phantomsection\label{anuxe1lises-buxe1sicas}
+\center
+
+\textbf{Análises Básicas}: As análises ensinadas no primeiro curso de
+estatística \vspace{12pt}
+
+\begin{columns}
+\begin{column}{0.48\textwidth}
+   Estas incluem:
+   \begin{enumerate}
+   \item Testes t
+   \item ANOVA
+   \item Regressão Linear
+   \end{enumerate}
+   Estas nos permitem avaliar relações como a da figura.
+\end{column}
+\begin{column}{0.48\textwidth}
+    \begin{center}
+     \includegraphics[width=\textwidth]{Figures/FigureInteraction.jpg}
+     \end{center}
+\end{column}
+\end{columns}
+
+\vspace{12pt}
+
+Talvez surpreendente:\textbackslash{} Todas estão essencialmente fazendo
+a mesma coisa!
+
+Primeiro, \textbf{TESTES T!}
+\end{frame}
+
+\section{Testes t}\label{testes-t}
+
+\begin{frame}{Três Tipos}
+\protect\phantomsection\label{truxeas-tipos}
+\Huge
+\begin{enumerate}
+\item Simples
+\item Amostras Independentes
+\item Amostras Pareadas
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[fragile]{Três Tipos}
+\protect\phantomsection\label{truxeas-tipos-1}
+\Large
+
+Cada um será demonstrado usando:
+
+\normalsize
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{df }\OtherTok{\textless{}{-}} \FunctionTok{data.frame}\NormalTok{(}
+  \StringTok{"A"} \OtherTok{=} \FunctionTok{sample}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{), }\DecValTok{100}\NormalTok{, }\AttributeTok{replace =} \ConstantTok{TRUE}\NormalTok{),}
+  \StringTok{"B"} \OtherTok{=} \FunctionTok{rnorm}\NormalTok{(}\DecValTok{100}\NormalTok{),}
+  \StringTok{"C"} \OtherTok{=} \FunctionTok{rnorm}\NormalTok{(}\DecValTok{100}\NormalTok{)}
+\NormalTok{)}
+\NormalTok{df}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+    A             B           C
+1   1  0.1978333348  0.52629383
+2   1 -0.2074633937  0.23066584
+3   0  1.0961720603  0.48095292
+4   1 -0.4813969352 -0.03671363
+5   1  1.1767183742 -0.75872705
+6   1  0.1800426645  1.53807367
+7   1  0.5364390477  0.98686931
+8   1  0.0362632599  1.61094028
+9   0  0.5599587213 -0.07202682
+10  1 -0.8236324810 -0.71170703
+11  0  0.1127899160  0.14428882
+12  1 -0.8413384817  0.29044402
+13  1 -1.0927671527  0.85485038
+14  0 -2.3435879837  0.55949886
+15  1 -1.6734962065 -0.67463297
+16  0  0.1746071549 -1.14225877
+17  0 -0.6363319434  0.19837925
+18  1  1.3799268459  0.32870544
+19  0  1.6365863282  1.78275517
+20  0 -0.4268998942 -0.44939809
+21  1 -0.8923849695 -1.57231321
+22  0 -0.2355530439 -0.85083916
+23  1 -1.5801182318  1.40139335
+24  0  0.3922531244 -0.52269015
+25  1  1.1980265215 -1.46024219
+26  0 -0.4019725870 -0.85166853
+27  1  0.2430989248 -0.35358586
+28  1  1.2957874800  1.34142868
+29  0 -0.8483598630 -0.21322394
+30  0  0.9062935122  0.83855446
+31  1  0.3271950334  0.61676580
+32  1 -1.1943449101  0.91956797
+33  0  0.2215643831 -0.41484711
+34  0  0.9582162442 -1.10653586
+35  1  1.0412432961  0.62923533
+36  1 -0.7405334504 -1.29299329
+37  1 -0.3360971734  0.03787953
+38  1  0.4805965864 -0.11003080
+39  0  0.9894026638 -0.78313812
+40  0  1.0599650047 -0.53169998
+41  0 -0.9090116173  0.13630986
+42  0 -0.4771662996  0.18981717
+43  0  0.7421100244 -1.22644711
+44  0 -1.2241592508 -0.07550307
+45  0 -0.0517377709 -0.15421923
+46  0 -0.1880180637 -0.46632056
+47  0  0.2837283165  0.13115882
+48  1  0.5054096871  0.94285890
+49  1  1.6447205457  1.04248696
+50  1  1.6382254958 -1.02305435
+51  1  0.9831717937 -0.34410426
+52  0 -2.9922051986 -1.18345256
+53  1  0.9940106255  1.11308281
+54  0 -1.8634206721  1.03288023
+55  0  1.2162482630 -0.35247019
+56  1  1.0415795894  1.18940692
+57  0  0.0002777835  0.22230163
+58  0  0.3612711518 -0.46129211
+59  0  0.3979207516  0.41905436
+60  1 -0.0780927994  0.90868788
+61  1 -1.9790697586 -0.84257851
+62  1  0.2995326106 -1.90641005
+63  0 -0.6063033221 -0.12344268
+64  0  1.5516434846  0.05432799
+65  0 -1.2120259827 -0.65736118
+66  1  0.8983423124  0.60298329
+67  1 -0.6488245258  2.56138956
+68  1  0.2727260633  1.48792890
+69  0 -1.1299228778  0.15217986
+70  1 -2.2355519473 -0.10231144
+71  1  0.5697355836 -0.11588556
+72  1  0.0410071919  0.53418599
+73  1 -0.0693001537 -0.83679203
+74  1 -1.4380211276 -1.03639649
+75  1  0.0445951058 -1.39899086
+76  0  0.5573571424 -0.39724344
+77  1  1.1529232081 -1.06534477
+78  1  0.8707971207 -0.12184590
+79  0 -0.0589941489 -0.25004061
+80  1  1.6155297165 -1.58734536
+81  1  1.4026980105  0.79924464
+82  0 -0.5387909722 -0.06831347
+83  1 -1.9200387629  1.06263199
+84  0 -0.7636723732  0.05348473
+85  0  0.0250134542  0.89748413
+86  1 -1.2805428315 -0.78335501
+87  0  0.1211086796  0.91183973
+88  1  0.0375209711 -0.44827328
+89  1 -0.2744838911  0.89740228
+90  0  1.7534192128  0.73823414
+91  1  0.3657391857 -0.46818497
+92  0 -0.9045688468 -0.56581470
+93  0  0.5113301067  0.26340302
+94  1 -0.2860018064  0.44888169
+95  1  1.7553100423  1.28418183
+96  0  1.4800103289  1.35242644
+97  0 -0.0032634696  1.38317766
+98  1  0.7402778463  1.00302206
+99  0 -0.8670839656  0.47621156
+100 0  1.1147290670 -0.48560602
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Simples}
+\protect\phantomsection\label{simples}
+\center
+
+Comparando a média de uma variável com \(\mu\).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{t.test}\NormalTok{(df}\SpecialCharTok{$}\NormalTok{B, }\AttributeTok{mu =} \DecValTok{0}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+
+    One Sample t-test
+
+data:  df$B
+t = 0.4323, df = 99, p-value = 0.6665
+alternative hypothesis: true mean is not equal to 0
+95 percent confidence interval:
+ -0.1591942  0.2478832
+sample estimates:
+mean of x 
+0.0443445 
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Amostras Independentes}
+\protect\phantomsection\label{amostras-independentes}
+\center
+
+Comparando as médias de dois grupos (\texttt{df\$A} é a variável de
+agrupamento).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{t.test}\NormalTok{(df}\SpecialCharTok{$}\NormalTok{B }\SpecialCharTok{\textasciitilde{}}\NormalTok{ df}\SpecialCharTok{$}\NormalTok{A)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+
+    Welch Two Sample t-test
+
+data:  df$B by df$A
+t = -0.49544, df = 96.99, p-value = 0.6214
+alternative hypothesis: true difference in means between group 0 and group 1 is not equal to 0
+95 percent confidence interval:
+ -0.5110982  0.3069020
+sample estimates:
+mean in group 0 mean in group 1 
+   -0.009767516     0.092330624 
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Amostras Pareadas}
+\protect\phantomsection\label{amostras-pareadas}
+\center
+
+Comparando medidas repetidas (ex: pré-teste vs.~pós-teste).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{t.test}\NormalTok{(df}\SpecialCharTok{$}\NormalTok{B, df}\SpecialCharTok{$}\NormalTok{C, }\AttributeTok{paired =} \ConstantTok{TRUE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+
+    Paired t-test
+
+data:  df$B and df$C
+t = -0.21105, df = 99, p-value = 0.8333
+alternative hypothesis: true mean difference is not equal to 0
+95 percent confidence interval:
+ -0.2827205  0.2283587
+sample estimates:
+mean difference 
+    -0.02718088 
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Testando Pressupostos dos Testes T}
+\protect\phantomsection\label{testando-pressupostos-dos-testes-t}
+Testes t requerem que os dados sejam normalmente distribuídos com
+aproximadamente a mesma variância.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DocumentationTok{\#\# Normalidade}
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{2}\NormalTok{))}
+\FunctionTok{hist}\NormalTok{(df}\SpecialCharTok{$}\NormalTok{B)}
+\FunctionTok{qqnorm}\NormalTok{(df}\SpecialCharTok{$}\NormalTok{B)}
+\FunctionTok{abline}\NormalTok{(}\AttributeTok{a =} \DecValTok{0}\NormalTok{, }\AttributeTok{b =} \DecValTok{1}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{04_BasicAnalyses_files/figure-beamer/unnamed-chunk-5-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DocumentationTok{\#\# Variância}
+\FunctionTok{var}\NormalTok{(df}\SpecialCharTok{$}\NormalTok{B)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 1.052242
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{var}\NormalTok{(df}\SpecialCharTok{$}\NormalTok{C)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 0.7745487
+\end{verbatim}
+\end{frame}
+
+\section{ANOVA}\label{anova}
+
+\begin{frame}[fragile]{Análise de Variância}
+\protect\phantomsection\label{anuxe1lise-de-variuxe2ncia}
+A Análise de Variância (ANOVA) é altamente relacionada aos testes t, mas
+pode lidar com 2+ grupos.
+
+\begin{enumerate}
+\tightlist
+\item
+  Fornece o mesmo valor-p que os testes t
+\item
+  \(t^2\) = \(F\)
+\end{enumerate}
+
+Por exemplo:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{fit\_ano }\OtherTok{\textless{}{-}} \FunctionTok{aov}\NormalTok{(df}\SpecialCharTok{$}\NormalTok{B }\SpecialCharTok{\textasciitilde{}}\NormalTok{ df}\SpecialCharTok{$}\NormalTok{A)}
+\FunctionTok{summary}\NormalTok{(fit\_ano)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+            Df Sum Sq Mean Sq F value Pr(>F)
+df$A         1   0.26  0.2597   0.245  0.622
+Residuals   98 103.91  1.0603               
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{t.test}\NormalTok{(df}\SpecialCharTok{$}\NormalTok{B }\SpecialCharTok{\textasciitilde{}}\NormalTok{ df}\SpecialCharTok{$}\NormalTok{A)}\SpecialCharTok{$}\NormalTok{p.value}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 0.6214071
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Análise de Variância}
+\protect\phantomsection\label{anuxe1lise-de-variuxe2ncia-1}
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{fit\_ano }\OtherTok{\textless{}{-}} \FunctionTok{aov}\NormalTok{(df}\SpecialCharTok{$}\NormalTok{B }\SpecialCharTok{\textasciitilde{}}\NormalTok{ df}\SpecialCharTok{$}\NormalTok{A)}
+\FunctionTok{summary}\NormalTok{(fit\_ano)}
+\FunctionTok{t.test}\NormalTok{(df}\SpecialCharTok{$}\NormalTok{B }\SpecialCharTok{\textasciitilde{}}\NormalTok{ df}\SpecialCharTok{$}\NormalTok{A)}\SpecialCharTok{$}\NormalTok{p.value}
+\end{Highlighting}
+\end{Shaded}
+
+Note no código:
+
+\begin{itemize}
+\tightlist
+\item
+  Atribuímos ao \texttt{aov()} o nome \texttt{fit\_ano} (que poderíamos
+  ter chamado de qualquer coisa)
+\item
+  Usamos a função \texttt{summary()} para ver os valores F e p.
+\item
+  Puxamos o valor-p diretamente da função \texttt{t.test()}.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Tipos}
+\protect\phantomsection\label{tipos}
+\huge
+\begin{enumerate}
+\item One-Way
+\item Two-Way (Fatorial)
+\item Medidas Repetidas
+\item Combinação de Fatorial e Medidas Repetidas
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[fragile]{Tipos}
+\protect\phantomsection\label{tipos-1}
+Usaremos o seguinte conjunto de dados para os exemplos:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(tidyverse)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Warning: package 'ggplot2' was built under R version 4.4.3
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{df }\OtherTok{\textless{}{-}} \FunctionTok{data.frame}\NormalTok{(}
+  \StringTok{"A"} \OtherTok{=} \FunctionTok{sample}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{), }\DecValTok{100}\NormalTok{, }\AttributeTok{replace =} \ConstantTok{TRUE}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{factor}\NormalTok{(),}
+  \StringTok{"B"} \OtherTok{=} \FunctionTok{rnorm}\NormalTok{(}\DecValTok{100}\NormalTok{),}
+  \StringTok{"C"} \OtherTok{=} \FunctionTok{rnorm}\NormalTok{(}\DecValTok{100}\NormalTok{),}
+  \StringTok{"D"} \OtherTok{=} \FunctionTok{sample}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\DecValTok{1}\SpecialCharTok{:}\DecValTok{4}\NormalTok{), }\DecValTok{100}\NormalTok{, }\AttributeTok{replace =} \ConstantTok{TRUE}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{factor}\NormalTok{()}
+\NormalTok{)}
+\NormalTok{df}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+    A           B             C D
+1   1  0.48294244 -0.5042721582 1
+2   1  0.61780099 -0.0021355462 4
+3   1  1.20260779  0.3085406383 3
+4   1 -0.06743197 -0.0255313155 1
+5   0 -0.50646016 -1.1718766945 3
+6   1  0.17065525 -0.3015346646 1
+7   0  0.09338219  0.1664513966 4
+8   1 -1.78615693  0.4146775297 2
+9   1 -0.54178548 -1.7433292312 4
+10  0  0.01737124 -0.0872266039 3
+11  0  0.51317439  0.7339298444 1
+12  0  0.37267402 -0.9352125074 2
+13  0 -0.13078055 -1.4705684809 3
+14  0  1.43938602 -0.1281416154 4
+15  0  1.21166332  0.1660205793 1
+16  1 -1.30662914 -0.1965658018 4
+17  0 -0.88005476  1.0381443143 3
+18  0  1.10448279 -1.0410576613 2
+19  1  0.11964642 -1.2883918558 2
+20  0 -1.74546551  1.5801548975 4
+21  0  1.17796362  1.5284095564 3
+22  0 -2.19095703 -1.2616521382 2
+23  1 -1.05933614  2.1261658151 2
+24  0  1.69015790  0.8630024705 4
+25  0  1.75676962 -1.8533250595 1
+26  0 -0.64000378  0.6615033809 3
+27  0  1.45198942  0.9604424819 4
+28  0 -1.16109920 -1.7249535541 2
+29  1 -1.71313805 -0.5571310755 4
+30  0 -0.35311465 -0.2409393805 2
+31  1 -0.59516345 -0.8414248489 2
+32  0 -1.34489662 -0.6622085438 1
+33  1 -1.13827698  1.2747138415 2
+34  0  1.29510966  0.7985381989 3
+35  1 -0.59690123  0.8191659325 3
+36  0 -1.74653551 -0.9768630970 3
+37  0  1.63170869  1.4248408096 4
+38  0  1.31420086 -1.0616186706 4
+39  1 -0.96864786 -1.5555877112 3
+40  1 -1.70110823  0.8586312408 2
+41  1 -0.52868619 -0.3278597756 3
+42  1 -1.95349950  1.1640104785 3
+43  1 -1.40142683  1.3777853779 1
+44  1 -0.20461462  0.4143461518 2
+45  0  0.21221614  0.7595744177 1
+46  0  1.07329750 -0.0810393577 2
+47  0  0.63283930  0.9081906461 4
+48  1 -2.13708894  2.0414186894 2
+49  1  0.42734254 -0.3936656683 2
+50  1  0.49572789  0.8452021577 3
+51  0 -1.00534344  0.3419374713 2
+52  1  0.43098981  1.5899243340 3
+53  1  0.71046312  0.7192895481 1
+54  1 -1.51624743  0.2486297193 2
+55  0  1.10132640  2.1938669506 4
+56  0  0.39355165 -1.6483066400 3
+57  0 -0.20852434  0.0003201881 4
+58  0 -0.20440053  0.0737670740 2
+59  0  0.68191355  0.1937376609 1
+60  0  0.76950162 -0.3434346831 4
+61  1  0.90431274  0.2108267623 2
+62  1  0.01533185  0.7674929058 1
+63  0  0.33155718  0.8152709029 1
+64  0 -1.67383916 -0.7038148862 3
+65  1 -1.46050732 -2.2021776356 2
+66  0  1.38359752  1.1454045626 3
+67  1  0.65608900  0.4076158003 4
+68  1 -0.58195552  1.2068310756 1
+69  0  1.04901143 -2.0539691999 4
+70  0  0.02162623 -0.1437919985 2
+71  0  0.81837614 -0.2492927559 4
+72  0  1.33653315  0.1787795200 2
+73  0  1.71523447 -1.6281986281 1
+74  0  0.05626275  0.6779380168 4
+75  1  0.48709536 -0.6629434497 4
+76  1  0.52124872  1.4388256286 3
+77  1  0.50171608 -0.8800100561 2
+78  1  0.45611901  0.6909270643 1
+79  0  1.09520533  0.0479787845 3
+80  0 -0.59834526 -0.9288087939 4
+81  1  1.98691846  0.0359507217 2
+82  0  1.41576080 -0.1181986969 1
+83  0  0.56661147 -0.9850851810 3
+84  0  0.64190776  1.3370794229 4
+85  1  0.33228616  0.7919582941 2
+86  1  0.64763623 -0.5737472081 2
+87  0  0.16651511  0.2412515341 3
+88  1 -0.74316436 -0.0222218734 1
+89  1  0.22484614  1.8392792978 2
+90  0 -1.84677712  2.2706720567 4
+91  1  1.51800933 -1.0503363126 3
+92  0  0.02758411 -0.5572457983 3
+93  0  1.27780429 -0.4242886414 2
+94  0 -1.94009575  0.1437071905 3
+95  0 -0.13178367 -0.2925625023 1
+96  1  1.79067488  3.2253868271 3
+97  0  1.23338995 -0.8908219612 4
+98  1  0.36967141 -0.8538149763 4
+99  1  0.11517664 -0.6257343010 4
+100 0 -0.78451307 -0.7504472035 3
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{One-Way}
+\protect\phantomsection\label{one-way}
+Uma ANOVA One-Way pode ser executada usando \texttt{aov()}.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{fit1 }\OtherTok{\textless{}{-}} \FunctionTok{aov}\NormalTok{(B }\SpecialCharTok{\textasciitilde{}}\NormalTok{ D, }\AttributeTok{data =}\NormalTok{ df)}
+\FunctionTok{summary}\NormalTok{(fit1)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+            Df Sum Sq Mean Sq F value Pr(>F)
+D            3   4.98   1.661   1.459  0.231
+Residuals   96 109.26   1.138               
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Two-Way}
+\protect\phantomsection\label{two-way}
+Uma ANOVA Two-Way usa essencialmente o mesmo código exato com uma
+pequena mudança---incluindo a outra variável em uma interação.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{fit2 }\OtherTok{\textless{}{-}} \FunctionTok{aov}\NormalTok{(B }\SpecialCharTok{\textasciitilde{}}\NormalTok{ D }\SpecialCharTok{*}\NormalTok{ A, }\AttributeTok{data =}\NormalTok{ df)}
+\FunctionTok{summary}\NormalTok{(fit2)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+            Df Sum Sq Mean Sq F value Pr(>F)
+D            3   4.98   1.661   1.494  0.221
+A            1   2.79   2.787   2.507  0.117
+D:A          3   4.22   1.408   1.267  0.290
+Residuals   92 102.25   1.111               
+\end{verbatim}
+
+A linha \texttt{D:A} destaca o termo de interação, enquanto os outros
+mostram os efeitos principais.
+\end{frame}
+
+\begin{frame}[fragile]{Medidas Repetidas}
+\protect\phantomsection\label{medidas-repetidas}
+\center
+
+Para mostrar isso, vamos adicionar uma variável \texttt{ID} fictícia ao
+nosso já fictício conjunto de dados \texttt{df}.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{df}\SpecialCharTok{$}\NormalTok{ID }\OtherTok{\textless{}{-}} \DecValTok{1}\SpecialCharTok{:}\DecValTok{100}
+\end{Highlighting}
+\end{Shaded}
+
+E mudar nossos dados para longo (você lembra como fazer?)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(tidyverse)}
+\NormalTok{df\_longo }\OtherTok{\textless{}{-}} \FunctionTok{gather}\NormalTok{(df, }\StringTok{"var"}\NormalTok{, }\StringTok{"valor"}\NormalTok{, }\DecValTok{2}\SpecialCharTok{:}\DecValTok{3}\NormalTok{)}
+\NormalTok{df\_longo}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+    A D  ID var         valor
+1   1 1   1   B  0.4829424427
+2   1 4   2   B  0.6178009905
+3   1 3   3   B  1.2026077859
+4   1 1   4   B -0.0674319673
+5   0 3   5   B -0.5064601570
+6   1 1   6   B  0.1706552461
+7   0 4   7   B  0.0933821863
+8   1 2   8   B -1.7861569338
+9   1 4   9   B -0.5417854778
+10  0 3  10   B  0.0173712450
+11  0 1  11   B  0.5131743888
+12  0 2  12   B  0.3726740232
+13  0 3  13   B -0.1307805543
+14  0 4  14   B  1.4393860225
+15  0 1  15   B  1.2116633230
+16  1 4  16   B -1.3066291401
+17  0 3  17   B -0.8800547586
+18  0 2  18   B  1.1044827924
+19  1 2  19   B  0.1196464157
+20  0 4  20   B -1.7454655070
+21  0 3  21   B  1.1779636227
+22  0 2  22   B -2.1909570271
+23  1 2  23   B -1.0593361387
+24  0 4  24   B  1.6901579047
+25  0 1  25   B  1.7567696238
+26  0 3  26   B -0.6400037825
+27  0 4  27   B  1.4519894174
+28  0 2  28   B -1.1610992015
+29  1 4  29   B -1.7131380455
+30  0 2  30   B -0.3531146494
+31  1 2  31   B -0.5951634470
+32  0 1  32   B -1.3448966220
+33  1 2  33   B -1.1382769839
+34  0 3  34   B  1.2951096595
+35  1 3  35   B -0.5969012317
+36  0 3  36   B -1.7465355077
+37  0 4  37   B  1.6317086919
+38  0 4  38   B  1.3142008577
+39  1 3  39   B -0.9686478607
+40  1 2  40   B -1.7011082295
+41  1 3  41   B -0.5286861899
+42  1 3  42   B -1.9534994959
+43  1 1  43   B -1.4014268253
+44  1 2  44   B -0.2046146208
+45  0 1  45   B  0.2122161391
+46  0 2  46   B  1.0732975021
+47  0 4  47   B  0.6328393039
+48  1 2  48   B -2.1370889402
+49  1 2  49   B  0.4273425405
+50  1 3  50   B  0.4957278944
+51  0 2  51   B -1.0053434422
+52  1 3  52   B  0.4309898102
+53  1 1  53   B  0.7104631248
+54  1 2  54   B -1.5162474347
+55  0 4  55   B  1.1013264010
+56  0 3  56   B  0.3935516464
+57  0 4  57   B -0.2085243421
+58  0 2  58   B -0.2044005274
+59  0 1  59   B  0.6819135512
+60  0 4  60   B  0.7695016225
+61  1 2  61   B  0.9043127359
+62  1 1  62   B  0.0153318480
+63  0 1  63   B  0.3315571761
+64  0 3  64   B -1.6738391627
+65  1 2  65   B -1.4605073202
+66  0 3  66   B  1.3835975173
+67  1 4  67   B  0.6560890000
+68  1 1  68   B -0.5819555211
+69  0 4  69   B  1.0490114260
+70  0 2  70   B  0.0216262303
+71  0 4  71   B  0.8183761378
+72  0 2  72   B  1.3365331525
+73  0 1  73   B  1.7152344671
+74  0 4  74   B  0.0562627467
+75  1 4  75   B  0.4870953593
+76  1 3  76   B  0.5212487163
+77  1 2  77   B  0.5017160805
+78  1 1  78   B  0.4561190086
+79  0 3  79   B  1.0952053280
+80  0 4  80   B -0.5983452625
+81  1 2  81   B  1.9869184622
+82  0 1  82   B  1.4157607969
+83  0 3  83   B  0.5666114714
+84  0 4  84   B  0.6419077562
+85  1 2  85   B  0.3322861591
+86  1 2  86   B  0.6476362333
+87  0 3  87   B  0.1665151065
+88  1 1  88   B -0.7431643610
+89  1 2  89   B  0.2248461445
+90  0 4  90   B -1.8467771219
+91  1 3  91   B  1.5180093263
+92  0 3  92   B  0.0275841083
+93  0 2  93   B  1.2778042863
+94  0 3  94   B -1.9400957508
+95  0 1  95   B -0.1317836660
+96  1 3  96   B  1.7906748770
+97  0 4  97   B  1.2333899479
+98  1 4  98   B  0.3696714053
+99  1 4  99   B  0.1151766394
+100 0 3 100   B -0.7845130701
+101 1 1   1   C -0.5042721582
+102 1 4   2   C -0.0021355462
+103 1 3   3   C  0.3085406383
+104 1 1   4   C -0.0255313155
+105 0 3   5   C -1.1718766945
+106 1 1   6   C -0.3015346646
+107 0 4   7   C  0.1664513966
+108 1 2   8   C  0.4146775297
+109 1 4   9   C -1.7433292312
+110 0 3  10   C -0.0872266039
+111 0 1  11   C  0.7339298444
+112 0 2  12   C -0.9352125074
+113 0 3  13   C -1.4705684809
+114 0 4  14   C -0.1281416154
+115 0 1  15   C  0.1660205793
+116 1 4  16   C -0.1965658018
+117 0 3  17   C  1.0381443143
+118 0 2  18   C -1.0410576613
+119 1 2  19   C -1.2883918558
+120 0 4  20   C  1.5801548975
+121 0 3  21   C  1.5284095564
+122 0 2  22   C -1.2616521382
+123 1 2  23   C  2.1261658151
+124 0 4  24   C  0.8630024705
+125 0 1  25   C -1.8533250595
+126 0 3  26   C  0.6615033809
+127 0 4  27   C  0.9604424819
+128 0 2  28   C -1.7249535541
+129 1 4  29   C -0.5571310755
+130 0 2  30   C -0.2409393805
+131 1 2  31   C -0.8414248489
+132 0 1  32   C -0.6622085438
+133 1 2  33   C  1.2747138415
+134 0 3  34   C  0.7985381989
+135 1 3  35   C  0.8191659325
+136 0 3  36   C -0.9768630970
+137 0 4  37   C  1.4248408096
+138 0 4  38   C -1.0616186706
+139 1 3  39   C -1.5555877112
+140 1 2  40   C  0.8586312408
+141 1 3  41   C -0.3278597756
+142 1 3  42   C  1.1640104785
+143 1 1  43   C  1.3777853779
+144 1 2  44   C  0.4143461518
+145 0 1  45   C  0.7595744177
+146 0 2  46   C -0.0810393577
+147 0 4  47   C  0.9081906461
+148 1 2  48   C  2.0414186894
+149 1 2  49   C -0.3936656683
+150 1 3  50   C  0.8452021577
+151 0 2  51   C  0.3419374713
+152 1 3  52   C  1.5899243340
+153 1 1  53   C  0.7192895481
+154 1 2  54   C  0.2486297193
+155 0 4  55   C  2.1938669506
+156 0 3  56   C -1.6483066400
+157 0 4  57   C  0.0003201881
+158 0 2  58   C  0.0737670740
+159 0 1  59   C  0.1937376609
+160 0 4  60   C -0.3434346831
+161 1 2  61   C  0.2108267623
+162 1 1  62   C  0.7674929058
+163 0 1  63   C  0.8152709029
+164 0 3  64   C -0.7038148862
+165 1 2  65   C -2.2021776356
+166 0 3  66   C  1.1454045626
+167 1 4  67   C  0.4076158003
+168 1 1  68   C  1.2068310756
+169 0 4  69   C -2.0539691999
+170 0 2  70   C -0.1437919985
+171 0 4  71   C -0.2492927559
+172 0 2  72   C  0.1787795200
+173 0 1  73   C -1.6281986281
+174 0 4  74   C  0.6779380168
+175 1 4  75   C -0.6629434497
+176 1 3  76   C  1.4388256286
+177 1 2  77   C -0.8800100561
+178 1 1  78   C  0.6909270643
+179 0 3  79   C  0.0479787845
+180 0 4  80   C -0.9288087939
+181 1 2  81   C  0.0359507217
+182 0 1  82   C -0.1181986969
+183 0 3  83   C -0.9850851810
+184 0 4  84   C  1.3370794229
+185 1 2  85   C  0.7919582941
+186 1 2  86   C -0.5737472081
+187 0 3  87   C  0.2412515341
+188 1 1  88   C -0.0222218734
+189 1 2  89   C  1.8392792978
+190 0 4  90   C  2.2706720567
+191 1 3  91   C -1.0503363126
+192 0 3  92   C -0.5572457983
+193 0 2  93   C -0.4242886414
+194 0 3  94   C  0.1437071905
+195 0 1  95   C -0.2925625023
+196 1 3  96   C  3.2253868271
+197 0 4  97   C -0.8908219612
+198 1 4  98   C -0.8538149763
+199 1 4  99   C -0.6257343010
+200 0 3 100   C -0.7504472035
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Medidas Repetidas}
+\protect\phantomsection\label{medidas-repetidas-1}
+\Large
+
+O medidas repetidas, além de usar uma forma longa dos dados, é muito
+similar em código. Além da nossa fórmula usual (ex:
+\texttt{algo\ \textasciitilde{}\ outra\ +\ coisa}), temos a função
+\texttt{Error()}. Esta função diz ao \texttt{R} como as medidas
+repetidas estão agrupadas. Em geral, você fornecerá o ID do sujeito.
+
+O próximo slide destaca isso.
+\end{frame}
+
+\begin{frame}[fragile]{Medidas Repetidas}
+\protect\phantomsection\label{medidas-repetidas-2}
+\small
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{fit3 }\OtherTok{\textless{}{-}} \FunctionTok{aov}\NormalTok{(valor }\SpecialCharTok{\textasciitilde{}}\NormalTok{ var }\SpecialCharTok{+} \FunctionTok{Error}\NormalTok{(ID), }\AttributeTok{data =}\NormalTok{ df\_longo)}
+\FunctionTok{summary}\NormalTok{(fit3)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+
+Error: ID
+          Df Sum Sq Mean Sq F value Pr(>F)
+Residuals  1  2.697   2.697               
+
+Error: Within
+           Df Sum Sq Mean Sq F value Pr(>F)
+var         1    0.0  0.0001       0  0.994
+Residuals 197  224.2  1.1382               
+\end{verbatim}
+
+\normalsize
+
+Aqui, \texttt{valor} era o valor das medidas repetidas onde \texttt{var}
+é o tempo. Isso significa que nosso resultado está testando se houve
+diferenças do pré-teste para o pós-teste em todos os grupos.
+\end{frame}
+
+\begin{frame}[fragile]{Combinação}
+\protect\phantomsection\label{combinauxe7uxe3o}
+Para levar as medidas repetidas um passo adiante, podemos fazer uma
+ANOVA de Medidas Repetidas de Três Vias.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{fit4 }\OtherTok{\textless{}{-}} \FunctionTok{aov}\NormalTok{(valor }\SpecialCharTok{\textasciitilde{}}\NormalTok{ var }\SpecialCharTok{*}\NormalTok{ D }\SpecialCharTok{*}\NormalTok{ A }\SpecialCharTok{+} \FunctionTok{Error}\NormalTok{(ID), }\AttributeTok{data =}\NormalTok{ df\_longo)}
+\FunctionTok{summary}\NormalTok{(fit4)}
+\end{Highlighting}
+\end{Shaded}
+
+\center
+\small
+
+A saída está no próximo slide\ldots{}
+\end{frame}
+
+\begin{frame}[fragile]{Combinação}
+\protect\phantomsection\label{combinauxe7uxe3o-1}
+\small
+
+\begin{verbatim}
+
+Error: ID
+  Df Sum Sq Mean Sq
+D  1  2.697   2.697
+
+Error: Within
+           Df Sum Sq Mean Sq F value Pr(>F)  
+var         1   0.00   0.000   0.000 0.9937  
+D           3   3.82   1.273   1.176 0.3204  
+A           1   0.00   0.002   0.002 0.9688  
+var:D       3   1.67   0.556   0.514 0.6735  
+var:A       1   5.42   5.420   5.004 0.0265 *
+D:A         3  11.03   3.675   3.393 0.0191 *
+var:D:A     3   4.07   1.358   1.253 0.2919  
+Residuals 183 198.21   1.083                 
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Verificando Pressupostos}
+\protect\phantomsection\label{verificando-pressupostos}
+\center
+
+Claro, como em qualquer análise estatística, há pressupostos.
+
+Muitos deles podemos testar.
+
+Usando nossos objetos \texttt{fitX} das nossas ANOVAs acima, podemos
+olhar nossos pressupostos:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{2}\NormalTok{, }\DecValTok{2}\NormalTok{)) }\DocumentationTok{\#\# coloca os quatro gráficos em uma grade 2 x 2}
+\FunctionTok{plot}\NormalTok{(fit2)}
+\end{Highlighting}
+\end{Shaded}
+
+\center
+\small
+
+Novamente, a saída está no próximo slide\ldots{}
+\end{frame}
+
+\begin{frame}{Verificando Pressupostos}
+\protect\phantomsection\label{verificando-pressupostos-1}
+\pandocbounded{\includegraphics[keepaspectratio]{04_BasicAnalyses_files/figure-beamer/unnamed-chunk-17-1.pdf}}
+\end{frame}
+
+\begin{frame}[fragile]{Verificando Pressupostos}
+\protect\phantomsection\label{verificando-pressupostos-2}
+Eles não cabem bem nos slides, mas confie em mim que a normalidade
+parece boa. O pressuposto de homogeneidade de variância também parece
+bom.
+
+Mas, se você quisesse testar, poderia.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(car)}
+\FunctionTok{leveneTest}\NormalTok{(fit2)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Levene's Test for Homogeneity of Variance (center = median)
+      Df F value Pr(>F)
+group  7  0.5832  0.768
+      92               
+\end{verbatim}
+
+Valor-p grande aqui é uma coisa boa: \texttt{emo::ji("smile")}
+\footnote{Isso mostra um smiley no `R`, só não nesses slides---do pacote `emo` no GitHub.}
+\end{frame}
+
+\section{Regressão Linear}\label{regressuxe3o-linear}
+
+\begin{frame}{Regressão Linear}
+\protect\phantomsection\label{regressuxe3o-linear-1}
+\large
+
+Mais uma vez, a regressão linear é essencialmente a gêmea mais flexível
+da ANOVA e dos testes
+t.\footnote{Difere principalmente da ANOVA na forma como usa codificação dummy em vez de codificação de efeito para variáveis categóricas.}
+
+Ela pode:
+
+\begin{enumerate}
+\tightlist
+\item
+  Lidar com preditores contínuos e categóricos (ou seja, variáveis
+  independentes)
+\item
+  Pressuposto menos rigoroso de igualdade de variâncias
+\item
+  É a base sobre a qual muitos outros métodos são construídos (Capítulos
+  5 e 6 falarão sobre alguns destes)
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[fragile]{Regressão Linear}
+\protect\phantomsection\label{regressuxe3o-linear-2}
+Usaremos \texttt{lm()} (Modelo Linear) para ajustar esses modelos.
+
+\small
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{fit5 }\OtherTok{\textless{}{-}} \FunctionTok{lm}\NormalTok{(B }\SpecialCharTok{\textasciitilde{}}\NormalTok{ A, }\AttributeTok{data =}\NormalTok{ df)}
+\FunctionTok{summary}\NormalTok{(fit5)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+
+Call:
+lm(formula = B ~ A, data = df)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-2.4406 -0.7705  0.2169  0.8142  2.1418 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)  
+(Intercept)   0.2496     0.1417   1.761   0.0813 .
+A1           -0.4045     0.2136  -1.894   0.0612 .
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 1.06 on 98 degrees of freedom
+Multiple R-squared:  0.0353,    Adjusted R-squared:  0.02545 
+F-statistic: 3.586 on 1 and 98 DF,  p-value: 0.06123
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Regressão Linear}
+\protect\phantomsection\label{regressuxe3o-linear-3}
+Podemos adicionar uma interação com \texttt{*}. \small
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{fit6 }\OtherTok{\textless{}{-}} \FunctionTok{lm}\NormalTok{(B }\SpecialCharTok{\textasciitilde{}}\NormalTok{ A }\SpecialCharTok{*}\NormalTok{ D, }\AttributeTok{data =}\NormalTok{ df)}
+\FunctionTok{summary}\NormalTok{(fit6)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+
+Call:
+lm(formula = B ~ A * D, data = df)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-2.3759 -0.7243  0.1654  0.7830  2.3666 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)  
+(Intercept)  0.63616    0.33338   1.908   0.0595 .
+A1          -0.74266    0.48439  -1.533   0.1287  
+D2          -0.61148    0.46063  -1.327   0.1876  
+D3          -0.76432    0.42014  -1.819   0.0721 .
+D4          -0.10703    0.41580  -0.257   0.7974  
+A1:D2        0.33834    0.63328   0.534   0.5944  
+A1:D3        1.06197    0.64121   1.656   0.1011  
+A1:D4        0.04906    0.65978   0.074   0.9409  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 1.054 on 92 degrees of freedom
+Multiple R-squared:  0.105, Adjusted R-squared:  0.03688 
+F-statistic: 1.542 on 7 and 92 DF,  p-value: 0.1631
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Outras Especificações}
+\protect\phantomsection\label{outras-especificauxe7uxf5es}
+Também podemos fazer ajustes nas variáveis dentro do modelo.
+
+Primeiro, podemos transformar as variáveis (ex: transformação log).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{fit7 }\OtherTok{\textless{}{-}} \FunctionTok{lm}\NormalTok{(}\FunctionTok{log}\NormalTok{(B) }\SpecialCharTok{\textasciitilde{}}\NormalTok{ A }\SpecialCharTok{*}\NormalTok{ D, }\AttributeTok{data =}\NormalTok{ df)}
+\FunctionTok{summary}\NormalTok{(fit7)}
+\end{Highlighting}
+\end{Shaded}
+
+Também podemos mudar o nível de referência de uma variável.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{fit8 }\OtherTok{\textless{}{-}} \FunctionTok{lm}\NormalTok{(B }\SpecialCharTok{\textasciitilde{}} \FunctionTok{relevel}\NormalTok{(D, }\AttributeTok{ref =} \StringTok{"4"}\NormalTok{), }\AttributeTok{data =}\NormalTok{ df)}
+\FunctionTok{summary}\NormalTok{(fit8)}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}[fragile]{Verificando Pressupostos}
+\protect\phantomsection\label{verificando-pressupostos-3}
+A verificação de pressupostos é similar à do modelo linear.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{2}\NormalTok{, }\DecValTok{2}\NormalTok{))}
+\FunctionTok{plot}\NormalTok{(fit5)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{04_BasicAnalyses_files/figure-beamer/unnamed-chunk-23-1.pdf}}
+\end{frame}
+
+\section{Reportando Resultados}\label{reportando-resultados}
+
+\begin{frame}[fragile]{Transformando Isso em uma Tabela}
+\protect\phantomsection\label{transformando-isso-em-uma-tabela}
+\Large
+
+Frequentemente queremos apresentar essas informações em uma tabela. Isso
+pode ser feito de várias maneiras:
+
+\begin{enumerate}
+\tightlist
+\item
+  Puxando informações dos objetos de modelo diretamente
+\item
+  Usando um pacote como \texttt{stargazer} para fazer esse trabalho para
+  você
+\item
+  Manualmente à mão
+\end{enumerate}
+
+Certamente podemos fazer o número 3, mas por quê? Então vamos olhar
+tanto 1 quanto 2.
+\end{frame}
+
+\begin{frame}{Puxar informações dos objetos de modelo}
+\protect\phantomsection\label{puxar-informauxe7uxf5es-dos-objetos-de-modelo}
+Os objetos de modelo contêm muitas informações que podemos puxar:
+
+\begin{enumerate}
+\tightlist
+\item
+  Coeficientes
+\item
+  Erros Padrão e Valores-P
+\item
+  Intervalos de Confiança
+\item
+  Estatísticas de Ajuste
+\item
+  Valores Preditos
+\item
+  e mais! \footnote<.->[frame]{Por um baixo custo de R\$49,99!
+    Brincadeira\ldots{}}
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[fragile]{Puxar informações dos objetos de modelo}
+\protect\phantomsection\label{puxar-informauxe7uxf5es-dos-objetos-de-modelo-1}
+Para ver o que o objeto de modelo contém: \small
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{names}\NormalTok{(fit5)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+ [1] "coefficients"  "residuals"     "effects"       "rank"         
+ [5] "fitted.values" "assign"        "qr"            "df.residual"  
+ [9] "contrasts"     "xlevels"       "call"          "terms"        
+[13] "model"        
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{names}\NormalTok{(}\FunctionTok{summary}\NormalTok{(fit5))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+ [1] "call"          "terms"         "residuals"     "coefficients" 
+ [5] "aliased"       "sigma"         "df"            "r.squared"    
+ [9] "adj.r.squared" "fstatistic"    "cov.unscaled" 
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Puxar informações dos objetos de modelo}
+\protect\phantomsection\label{puxar-informauxe7uxf5es-dos-objetos-de-modelo-2}
+\center
+
+Usando essas informações podemos pegar:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{summary}\NormalTok{(fit5)}\SpecialCharTok{$}\NormalTok{coefficients}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+              Estimate Std. Error   t value   Pr(>|t|)
+(Intercept)  0.2496191  0.1417122  1.761451 0.08128091
+A1          -0.4045386  0.2136392 -1.893560 0.06123315
+\end{verbatim}
+
+ou
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{summary}\NormalTok{(fit5)}\SpecialCharTok{$}\NormalTok{fstatistic}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+    value     numdf     dendf 
+ 3.585569  1.000000 98.000000 
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Puxar informações dos objetos de modelo}
+\protect\phantomsection\label{puxar-informauxe7uxf5es-dos-objetos-de-modelo-3}
+Colocar em uma tabela:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{rbind}\NormalTok{(}
+  \FunctionTok{data.frame}\NormalTok{(}\FunctionTok{summary}\NormalTok{(fit5)}\SpecialCharTok{$}\NormalTok{coefficients, }\StringTok{"Tipo"} \OtherTok{=} \StringTok{"Regressão Simples"}\NormalTok{),}
+  \FunctionTok{data.frame}\NormalTok{(}\FunctionTok{summary}\NormalTok{(fit6)}\SpecialCharTok{$}\NormalTok{coefficients, }\StringTok{"Tipo"} \OtherTok{=} \StringTok{"Interação"}\NormalTok{)}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+               Estimate Std..Error     t.value   Pr...t..              Tipo
+(Intercept)   0.2496191  0.1417122  1.76145084 0.08128091 Regressão Simples
+A1           -0.4045386  0.2136392 -1.89355988 0.06123315 Regressão Simples
+(Intercept)1  0.6361609  0.3333799  1.90821635 0.05948145         Interação
+A11          -0.7426573  0.4843897 -1.53318128 0.12866296         Interação
+D2           -0.6114788  0.4606305 -1.32748229 0.18763388         Interação
+D3           -0.7643240  0.4201427 -1.81920116 0.07213370         Interação
+D4           -0.1070316  0.4157978 -0.25741258 0.79743516         Interação
+A1:D2         0.3383401  0.6332846  0.53426234 0.59444876         Interação
+A1:D3         1.0619727  0.6412123  1.65619509 0.10108935         Interação
+A1:D4         0.0490630  0.6597778  0.07436292 0.94088307         Interação
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Puxar informações dos objetos de modelo}
+\protect\phantomsection\label{puxar-informauxe7uxf5es-dos-objetos-de-modelo-4}
+\Large
+
+No slide anterior nós:
+
+\begin{enumerate}
+\tightlist
+\item
+  Criamos dois \texttt{data.frame} com os coeficientes e uma variável
+  chamada \texttt{"Tipo"}
+\item
+  Colamos juntos por linha com \texttt{rbind()}
+\end{enumerate}
+
+Esta é uma maneira simples de montar uma tabela que você pode depois
+exportar.
+\end{frame}
+
+\begin{frame}[fragile]{Usar um pacote como \texttt{stargazer} para fazer
+esse trabalho para você}
+\protect\phantomsection\label{usar-um-pacote-como-stargazer-para-fazer-esse-trabalho-para-vocuxea}
+Uma maneira mais simples, mas menos flexível, é usar um pacote como
+\texttt{stargazer}. \tiny
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(stargazer)}
+\FunctionTok{stargazer}\NormalTok{(fit5, fit6, }\AttributeTok{type =} \StringTok{"text"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+
+==========================================================
+                             Dependent variable:          
+                    --------------------------------------
+                                      B                   
+                            (1)                (2)        
+----------------------------------------------------------
+A1                        -0.405*             -0.743      
+                          (0.214)            (0.484)      
+                                                          
+D2                                            -0.611      
+                                             (0.461)      
+                                                          
+D3                                           -0.764*      
+                                             (0.420)      
+                                                          
+D4                                            -0.107      
+                                             (0.416)      
+                                                          
+A1:D2                                         0.338       
+                                             (0.633)      
+                                                          
+A1:D3                                         1.062       
+                                             (0.641)      
+                                                          
+A1:D4                                         0.049       
+                                             (0.660)      
+                                                          
+Constant                  0.250*              0.636*      
+                          (0.142)            (0.333)      
+                                                          
+----------------------------------------------------------
+Observations                100                100        
+R2                         0.035              0.105       
+Adjusted R2                0.025              0.037       
+Residual Std. Error   1.060 (df = 98)    1.054 (df = 92)  
+F Statistic         3.586* (df = 1; 98) 1.542 (df = 7; 92)
+==========================================================
+Note:                          *p<0.1; **p<0.05; ***p<0.01
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Usar um pacote como \texttt{stargazer} para fazer
+esse trabalho para você}
+\protect\phantomsection\label{usar-um-pacote-como-stargazer-para-fazer-esse-trabalho-para-vocuxea-1}
+Este pacote particular pode pegar vários objetos de modelo e produzir
+uma bela tabela. É difícil ver, mas inclui o número de observações,
+estatísticas de ajuste, os coeficientes e estatísticas-f.
+
+Outros pacotes existem que fazem coisas similares (ex: \texttt{texreg}).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(texreg)}
+\FunctionTok{screenreg}\NormalTok{(}\FunctionTok{list}\NormalTok{(fit5, fit6))}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\section{Conclusões}\label{conclusuxf5es}
+
+\begin{frame}{Conclusão}
+\protect\phantomsection\label{conclusuxe3o}
+\Large
+\begin{enumerate}
+\item Executar modelos lineares é direto no `R`
+\item Com algumas linhas de código, podemos ajustar um modelo e verificar pressupostos do modelo
+\item Podemos facilmente transformar nossas informações de modelo em uma tabela informativa
+\end{enumerate}
+\end{frame}
+
+\begin{frame}
+\centerline{\includegraphics[height=7in]{Figures/grass_landscape_arch.jpg}}
+\end{frame}
+
+\section{Aplicação: Testando
+Desigualdades}\label{aplicauxe7uxe3o-testando-desigualdades}
+
+\begin{frame}{Exercício Prático: Violência e Renda}
+\protect\phantomsection\label{exercuxedcio-pruxe1tico-violuxeancia-e-renda}
+Vamos testar se existe diferença estatisticamente significativa na renda
+entre vítimas e não-vítimas de violência.
+\end{frame}
+
+\begin{frame}[fragile]{Teste t: Renda por Vitimização}
+\protect\phantomsection\label{teste-t-renda-por-vitimizauxe7uxe3o}
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{t.test}\NormalTok{(renda }\SpecialCharTok{\textasciitilde{}}\NormalTok{ vitima, }\AttributeTok{data =}\NormalTok{ dados\_violencia)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+
+    Welch Two Sample t-test
+
+data:  renda by vitima
+t = 1.3835, df = 168.67, p-value = 0.1683
+alternative hypothesis: true difference in means between group Não and group Sim is not equal to 0
+95 percent confidence interval:
+ -112.3009  638.3719
+sample estimates:
+mean in group Não mean in group Sim 
+         2461.253          2198.218 
+\end{verbatim}
+\end{frame}
+
+\begin{frame}{Interpretando o Resultado}
+\protect\phantomsection\label{interpretando-o-resultado}
+O teste t nos mostra:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Médias dos grupos}: Vítimas vs.~Não-vítimas
+\item
+  \textbf{Valor-p}: Se \textless{} 0.05, a diferença é estatisticamente
+  significativa
+\item
+  \textbf{Intervalo de confiança}: A faixa provável da diferença real
+\end{itemize}
+
+\begin{quote}
+\textbf{Pergunta sociológica:} Se a diferença é significativa, o que
+isso pode indicar sobre a relação entre violência e desigualdade?
+\end{quote}
+\end{frame}
+
+\begin{frame}[fragile]{ANOVA: Renda por Região}
+\protect\phantomsection\label{anova-renda-por-regiuxe3o}
+Será que a renda varia significativamente entre as regiões do Brasil?
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{fit\_regiao }\OtherTok{\textless{}{-}} \FunctionTok{aov}\NormalTok{(renda }\SpecialCharTok{\textasciitilde{}}\NormalTok{ regiao, }\AttributeTok{data =}\NormalTok{ dados\_violencia)}
+\FunctionTok{summary}\NormalTok{(fit\_regiao)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+             Df    Sum Sq Mean Sq F value Pr(>F)
+regiao        4   2904347  726087    0.39  0.816
+Residuals   195 362894647 1860998               
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Seu Desafio}
+\protect\phantomsection\label{seu-desafio}
+Tente responder:
+
+\begin{enumerate}
+\tightlist
+\item
+  A renda difere significativamente entre regiões?
+\item
+  E se cruzarmos região COM vitimização (interação)?
+\item
+  Como você interpretaria esses resultados para um artigo?
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Dica: ANOVA com interação}
+\NormalTok{fit\_interacao }\OtherTok{\textless{}{-}} \FunctionTok{aov}\NormalTok{(renda }\SpecialCharTok{\textasciitilde{}}\NormalTok{ regiao }\SpecialCharTok{*}\NormalTok{ vitima, }\AttributeTok{data =}\NormalTok{ dados\_violencia)}
+\FunctionTok{summary}\NormalTok{(fit\_interacao)}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\end{document}

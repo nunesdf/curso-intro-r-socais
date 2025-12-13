@@ -1,0 +1,64 @@
+---
+title: "Sobre o Curso"
+---
+
+## O Curso
+
+**Introdução ao R para Ciências Sociais** é um curso prático desenvolvido para sociólogos e cientistas sociais que desejam incorporar análise quantitativa em suas pesquisas.
+
+### Objetivos
+
+- Capacitar pesquisadores a realizar análises de dados de forma autônoma
+- Ensinar boas práticas de reprodutibilidade científica
+- Contextualizar técnicas estatísticas em problemas sociológicos reais
+- Preparar alunos para trabalhar com bases de dados brasileiras
+
+### Metodologia
+
+O curso utiliza uma abordagem **hands-on**, onde cada conceito é imediatamente aplicado em exemplos práticos. Todos os datasets são contextualizados para a realidade brasileira, incluindo:
+
+- Dados do **Atlas da Violência**
+- Indicadores do **PNAD**
+- Registros do **DATASUS**
+- Dados simulados de pesquisas sociológicas
+
+---
+
+## Sobre o Autor
+
+**Daniel Nunes**
+
+Professor e pesquisador com experiência em métodos quantitativos aplicados às ciências sociais. Interessado na interseção entre sociologia, estatística e programação.
+
+### Contato
+
+- GitHub: [@leomartinsjf](https://github.com/leomartinsjf)
+
+---
+
+## Créditos
+
+### Autor Original
+
+Este material foi originalmente desenvolvido por **Tyson S. Barrett** (Utah State University) em 2017, com exemplos voltados para a área de saúde pública.
+
+### Tradução e Adaptação
+
+A versão atual foi traduzida para o português e completamente adaptada para o contexto da sociologia brasileira, com novos exemplos, datasets e módulos adicionais.
+
+---
+
+## Licença
+
+Este material é disponibilizado sob licença [Creative Commons BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+Você pode:
+
+- ✅ Compartilhar — copiar e redistribuir o material
+- ✅ Adaptar — remixar, transformar, e criar a partir do material
+
+Sob as seguintes condições:
+
+- **Atribuição** — Você deve dar o crédito apropriado
+- **NãoComercial** — Você não pode usar o material para fins comerciais
+- **CompartilhaIgual** — Se você remixar, deve distribuir sob a mesma licença

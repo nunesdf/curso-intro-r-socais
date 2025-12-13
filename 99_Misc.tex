@@ -1,0 +1,434 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+  10pt,
+  ignorenonframetext,
+]{beamer}
+\newif\ifbibliography
+\usepackage{pgfpages}
+\setbeamertemplate{caption}[numbered]
+\setbeamertemplate{caption label separator}{: }
+\setbeamercolor{caption name}{fg=normal text.fg}
+\beamertemplatenavigationsymbolsempty
+% remove section numbering
+\setbeamertemplate{part page}{
+  \centering
+  \begin{beamercolorbox}[sep=16pt,center]{part title}
+    \usebeamerfont{part title}\insertpart\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{section page}{
+  \centering
+  \begin{beamercolorbox}[sep=12pt,center]{section title}
+    \usebeamerfont{section title}\insertsection\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{subsection page}{
+  \centering
+  \begin{beamercolorbox}[sep=8pt,center]{subsection title}
+    \usebeamerfont{subsection title}\insertsubsection\par
+  \end{beamercolorbox}
+}
+% Prevent slide breaks in the middle of a paragraph
+\widowpenalties 1 10000
+\raggedbottom
+\AtBeginPart{
+  \frame{\partpage}
+}
+\AtBeginSection{
+  \ifbibliography
+  \else
+    \frame{\sectionpage}
+  \fi
+}
+\AtBeginSubsection{
+  \frame{\subsectionpage}
+}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\usetheme[]{metropolis}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+\usepackage{caption}
+% Make caption package work with longtable
+\makeatletter
+\def\fnum@table{\tablename~\thetable}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Tópicos Diversos},
+  pdfauthor={Daniel Nunes},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Tópicos Diversos}
+\author{Daniel Nunes}
+\date{Dezembro 2025}
+\institute{Universidade de Brasília}
+
+\begin{document}
+\frame{\titlepage}
+
+\begin{frame}[allowframebreaks]
+  \setcounter{tocdepth}{3}
+  \tableofcontents
+\end{frame}
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+\section{Introdução}\label{introduuxe7uxe3o}
+
+\begin{frame}{Boa Citação}
+\protect\phantomsection\label{boa-citauxe7uxe3o}
+\begin{quote}
+``Todos os jovens descolados usam R.''
+
+--- Anônimo
+\end{quote}
+\end{frame}
+
+\begin{frame}{Introdução}
+\protect\phantomsection\label{introduuxe7uxe3o-1}
+Precisamos cobrir alguns tópicos adicionais, bem como revisar alguns
+tópicos:
+
+\begin{enumerate}
+\tightlist
+\item
+  Loops (Exemplos Mais Concretos)
+\item
+  RMarkdown
+\item
+  Encontrando Pacotes Relevantes
+\item
+  Resumo de Modelagem
+\item
+  Quiz Final
+\end{enumerate}
+\end{frame}
+
+\section{Loops}\label{loops}
+
+\begin{frame}[fragile]{Loops}
+\protect\phantomsection\label{loops-1}
+Esta é uma ferramenta muito importante para usar na limpeza de dados.
+
+\vspace{25pt}
+
+\begin{block}{Exemplo: Você tem \texttt{999} como placeholder em todo o
+seu conjunto de dados. Como você pode rapidamente mudar esses para
+\texttt{NA}?}
+\protect\phantomsection\label{exemplo-vocuxea-tem-999-como-placeholder-em-todo-o-seu-conjunto-de-dados.-como-vocuxea-pode-rapidamente-mudar-esses-para-na}
+\end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Loops}
+\protect\phantomsection\label{loops-2}
+Aqui está uma maneira:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(furniture)}
+\NormalTok{df[] }\OtherTok{\textless{}{-}} \FunctionTok{lapply}\NormalTok{(df, washer, }\DecValTok{999}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+E outra:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{df[] }\OtherTok{\textless{}{-}} \FunctionTok{lapply}\NormalTok{(df, }\ControlFlowTok{function}\NormalTok{(x) }\FunctionTok{ifelse}\NormalTok{(x }\SpecialCharTok{==} \DecValTok{999}\NormalTok{, }\ConstantTok{NA}\NormalTok{, x))}
+\end{Highlighting}
+\end{Shaded}
+
+\vspace{20pt}
+
+Nota: o \texttt{{[}{]}} depois do \texttt{df} força o \texttt{lapply()}
+a manter em um data.frame :)
+\end{frame}
+
+\begin{frame}{Loops}
+\protect\phantomsection\label{loops-3}
+\begin{block}{Outro exemplo: Você precisa recodificar a 5ª, 10ª, e 20ª
+até 30ª variáveis. Como você pode fazer isso com um loop?}
+\protect\phantomsection\label{outro-exemplo-vocuxea-precisa-recodificar-a-5uxaa-10uxaa-e-20uxaa-atuxe9-30uxaa-variuxe1veis.-como-vocuxea-pode-fazer-isso-com-um-loop}
+\end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Loops}
+\protect\phantomsection\label{loops-4}
+Aqui está uma maneira:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(forcats)}
+\NormalTok{df[, }\FunctionTok{c}\NormalTok{(}\DecValTok{5}\NormalTok{,}\DecValTok{10}\NormalTok{,}\DecValTok{20}\SpecialCharTok{:}\DecValTok{30}\NormalTok{)] }\OtherTok{\textless{}{-}} \FunctionTok{lapply}\NormalTok{(df[, }\FunctionTok{c}\NormalTok{(}\DecValTok{5}\NormalTok{,}\DecValTok{10}\NormalTok{,}\DecValTok{20}\SpecialCharTok{:}\DecValTok{30}\NormalTok{)], fct\_recode, }\DecValTok{1} \OtherTok{=} \StringTok{"5"}\NormalTok{, }\DecValTok{2} \OtherTok{=} \StringTok{"4"}\NormalTok{, }\DecValTok{4} \OtherTok{=} \StringTok{"2"}\NormalTok{, }\DecValTok{5} \OtherTok{=} \StringTok{"1"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+E outra:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(forcats)}
+\ControlFlowTok{for}\NormalTok{ (i }\ControlFlowTok{in} \FunctionTok{c}\NormalTok{(}\DecValTok{5}\NormalTok{,}\DecValTok{10}\NormalTok{,}\DecValTok{20}\SpecialCharTok{:}\DecValTok{30}\NormalTok{))\{}
+\NormalTok{  df[, i] }\OtherTok{=} \FunctionTok{fct\_recode}\NormalTok{(df[, i], }\DecValTok{1} \OtherTok{=} \StringTok{"5"}\NormalTok{, }\DecValTok{2} \OtherTok{=} \StringTok{"4"}\NormalTok{, }\DecValTok{4} \OtherTok{=} \StringTok{"2"}\NormalTok{, }\DecValTok{5} \OtherTok{=} \StringTok{"1"}\NormalTok{)}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\section{RMarkdown}\label{rmarkdown}
+
+\begin{frame}[fragile]{RMarkdown}
+\protect\phantomsection\label{rmarkdown-1}
+Muito a fazer! Mas foque no básico :)
+
+\begin{enumerate}
+\tightlist
+\item
+  A chave para a coisa toda é que você pode usar texto regular e código
+  \texttt{R} juntos.
+\item
+  Os \texttt{R\ chunks} são muito flexíveis para que você geralmente
+  consiga os resultados do jeito que quer.
+\item
+  Markdown é uma linguagem de marcação, mas não é
+  WYSIWYG.\footnote<.->[frame]{What You See Is What You Get (O Que Você
+    Vê É O Que Você Obtém)} Porém, você sempre pode renderizar para ver
+  como está ficando.
+\item
+  Pratique com ele. Experimente coisas.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[fragile]{RMarkdown}
+\protect\phantomsection\label{rmarkdown-2}
+O texto pode ser qualquer texto que você normalmente colocaria em um
+documento.
+
+Os chunks de código podem ser qualquer código \texttt{R} funcionando.
+
+Confira os links a seguir para mais informações:
+
+\begin{enumerate}
+\tightlist
+\item
+  \href{http://rmarkdown.rstudio.com/lesson-1.html}{RStudio e RMarkdown}
+\item
+  \href{https://www.youtube.com/watch?v=DNS7i2m4sB0}{Bom Tutorial no
+  Youtube}
+\item
+  \href{https://www.youtube.com/watch?v=cWJzjHh_3kk}{Outro Tutorial Bom
+  e Mais Detalhado}
+\end{enumerate}
+\end{frame}
+
+\section{Encontrando Pacotes
+Relevantes}\label{encontrando-pacotes-relevantes}
+
+\begin{frame}{Encontrando Pacotes Relevantes}
+\protect\phantomsection\label{encontrando-pacotes-relevantes-1}
+Muito disso resulta de duas coisas:
+
+\begin{enumerate}
+\tightlist
+\item
+  Experiência: você encontra pacotes que gosta e confia ao longo do
+  tempo
+\item
+  Google: Os principais resultados no Google frequentemente são bons
+  (pelo menos bem usados).
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Encontrando o Alpha de Cronbach}
+\protect\phantomsection\label{encontrando-o-alpha-de-cronbach}
+Exemplo de como encontrar um pacote para o alpha de Cronbach.
+\end{frame}
+
+\section{Resumo de Modelagem}\label{resumo-de-modelagem}
+
+\begin{frame}{Resumo de Modelagem}
+\protect\phantomsection\label{resumo-de-modelagem-1}
+Queria fornecer a você um resumo rápido de pacotes e funções necessários
+para diferentes tipos de modelo.
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Modelo & Pacote & Função \\
+\midrule\noalign{}
+\endhead
+Teste t & & t.test() \\
+ANOVA & & aov() \\
+Linear & & lm() \\
+Logística & & glm() com `binomial' \\
+Poisson & & glm() com `poisson' \\
+GEE & gee ou geepack & gee() ou geeglm() \\
+Efeitos Mistos (MLM) & lme4 & lmer() \\
+SEM & lavaan & sem() ou cfa() \\
+\bottomrule\noalign{}
+\end{longtable}
+\end{frame}
+
+\section{Quiz Final}\label{quiz-final}
+
+\begin{frame}{Quiz Final}
+\protect\phantomsection\label{quiz-final-1}
+Vamos ver se você está confortável com os seguintes cenários/linhas de
+código.
+\end{frame}
+
+\begin{frame}{1. Manipulação de Dados}
+\protect\phantomsection\label{manipulauxe7uxe3o-de-dados}
+Você quer fazer três coisas:
+
+\begin{enumerate}
+\tightlist
+\item
+  Criar uma variável binária de alienação baseada no nível da variável
+  contínua de alienação (acima de um valor de 15),
+\item
+  Filtrar aqueles que têm baixa alienação (nível 0 da nova variável de
+  alienação),
+\item
+  Encontrar a média, desvio padrão e amplitude da variável de
+  participação por sexo.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{2. Remodelar Isso}
+\protect\phantomsection\label{remodelar-isso}
+Seus dados estão em formato largo. É um conjunto de dados longitudinal,
+com duas observações por indivíduo. Quais passos você toma para
+remodelá-lo em formato longo?
+\end{frame}
+
+\begin{frame}[fragile]{3. Visualizar Isso}
+\protect\phantomsection\label{visualizar-isso}
+Seus dados estão novamente em formato largo. É longitudinal, com duas
+observações por indivíduo.
+
+Você quer criar:
+
+\begin{enumerate}
+\tightlist
+\item
+  Um gráfico de dispersão comparando alienação e participação na onda
+  um,
+\item
+  Um gráfico de linha mostrando as médias de participação por sexo em
+  cada ponto de tempo,
+\item
+  Alguém te manda o seguinte código e você quer saber o que ele faz.
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(df, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ Sexo, }\AttributeTok{y =}\NormalTok{ Participacao, }\AttributeTok{color =}\NormalTok{ Sexo)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_boxplot}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{scale\_color\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"red"}\NormalTok{, }\StringTok{"nao\_vermelho"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{legend.position =} \StringTok{"bottom"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}{4. Mostre Suas Habilidades (i.e.~Modelagem)}
+\protect\phantomsection\label{mostre-suas-habilidades-i.e.-modelagem}
+Se você tem dados de medidas repetidas, em qual formato seus dados
+precisam estar para analisá-los com RM-ANOVA ou Efeitos Mistos?
+\end{frame}
+
+\begin{frame}[fragile]{5. RMarkdown}
+\protect\phantomsection\label{rmarkdown-3}
+Como você cria um novo arquivo \texttt{rmarkdown}?
+
+Em \texttt{rmarkdown}, como você pode inserir sintaxe r inline?
+\end{frame}
+
+\section{Considerações Finais}\label{considerauxe7uxf5es-finais}
+
+\begin{frame}[fragile]{Obrigado!}
+\protect\phantomsection\label{obrigado}
+Obrigado por participar. Espero que este tenha sido um ótimo começo para
+você usar \texttt{R} ao longo da sua carreira.
+
+Me avise se eu puder ajudar no futuro com coisas relacionadas a
+\texttt{R} ou estatística.
+\end{frame}
+
+\end{document}

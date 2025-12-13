@@ -1,0 +1,509 @@
+---
+title: "Capítulo 9: Visualização Avançada"
+author: "Daniel Nunes"
+date: "Dezembro 2025"
+institute: "Universidade de Brasília"
+fontsize: 10pt
+output:
+  beamer_presentation:
+    theme: "metropolis"
+    latex_engine: xelatex
+    toc: true
+    fig_width: 4
+    fig_height: 3
+    fig_caption: true
+    df_print: default
+    keep_tex: true
+    incremental: false
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r, echo=FALSE, warning=FALSE, message=FALSE}
+## Executar mas não mostrar
+## Preparando dados sociológicos simulados
+library(furniture)
+library(tidyverse)
+
+set.seed(123)
+n <- 500
+
+df <- data.frame(
+  id = 1:n,
+  idade = sample(18:80, n, replace = TRUE),
+  raca = sample(c(1, 2, 3, 4, 5), n, replace = TRUE, prob = c(0.45, 0.10, 0.35, 0.08, 0.02)),
+  alienacao = sample(0:27, n, replace = TRUE),
+  participacao = sample(0:100, n, replace = TRUE),
+  associacao = sample(c(0, 1), n, replace = TRUE),
+  tamfam = sample(1:8, n, replace = TRUE),
+  bairro = sample(1:30, n, replace = TRUE)
+)
+
+df <- df %>%
+  mutate(raca = factor(raca,
+    labels = c(
+      "Branca", "Preta",
+      "Parda", "Amarela", "Indigena"
+    )
+  )) %>%
+  mutate(associacao = factor(associacao,
+    labels = c("Sem Assoc", "Com Assoc")
+  )) %>%
+  mutate(alien2 = factor(
+    ifelse(alienacao >= 15, 1,
+      ifelse(alienacao < 15, 0, NA)
+    ),
+    labels = c("Baixa", "Alta")
+  )) %>%
+  filter(complete.cases(associacao) & complete.cases(alien2))
+```
+
+
+# Introdução
+## Boa Citação
+
+> "O que há em comum entre ciência e arte é tentar ver profundamente - desenvolver estratégias de ver e mostrar."
+>
+> --- Edward Tufte
+
+## Introdução
+Mais uma vez, vamos recorrer ao nosso amigo `ggplot2` para plotar; mas agora, vamos levá-lo a outro nível. Usaremos muitas das opções que este poderoso pacote oferece e discutiremos brevemente alguns aspectos importantes de um bom gráfico.
+
+Passaremos por vários aspectos do código que torna a plotagem em `R` flexível e bonita.
+
+1. Tipos de gráficos
+2. Esquemas de cores
+3. Temas
+4. Rótulos e títulos
+5. Facetamento
+
+## Introdução
+Para destacar essas características, usaremos nossos dados de pesquisa sociológica novamente; especificamente, participação cívica, alienação social, associação, tamanho da família e raça. Como esta é apenas uma introdução, consulte [http://docs.ggplot2.org/current/](http://docs.ggplot2.org/current/) para mais informações sobre `ggplot2`.
+
+## Introdução
+Para começar, precisa ser entendido que a primeira linha onde realmente usamos a função `ggplot`, vai então se aplicar a todas as camadas subsequentes (ex: `geom_point()`). Por exemplo,
+```{r, eval=FALSE}
+ggplot(df, aes(x = alienacao, y = participacao, group = associacao))
+```
+significa que para o resto das camadas, a menos que sobrescrevamos, cada uma usará `df` com `alienacao` como variável x, `participacao` como y, e um agrupamento em `associacao`. Então quando muitas camadas vão usar o mesmo comando, coloque-o aqui para não ter que escrever o mesmo argumento muitas vezes. Um comum aqui poderia ser:
+```{r, eval=FALSE}
+ggplot(df, aes(
+  x = alienacao, y = participacao,
+  group = associacao,
+  color = associacao
+))
+```
+já que frequentemente queremos colorir pela nossa variável de agrupamento.
+
+## Gráficos Incompletos
+Antes de continuar, uma boa característica do `ggplot2` nos permite usar um gráfico "incompleto" para adicionar coisas. Por exemplo, se temos uma boa ideia da estrutura principal do gráfico, mas queremos explorar algumas mudanças, podemos fazer o seguinte:
+```{r c1, eval=FALSE}
+p1 <- ggplot(df, aes(x = alienacao, y = participacao, group = associacao)) +
+  geom_point()
+p1
+```
+## Gráficos Incompletos
+```{r c1, echo=FALSE, message=FALSE, warning=FALSE}
+```
+
+Então agora `p1` tem as informações para este gráfico básico, e honestamente bastante pouco informativo. Usaremos essa característica para construir sobre gráficos que gostamos. 
+
+## Preparação dos Dados
+Algumas de nossas figuras também precisarão de dados resumidos, então começaremos isso aqui também:
+```{r}
+dados_resumo <- df %>%
+  group_by(associacao, alien2) %>%
+  summarize(
+    s_ep = sd(participacao, na.rm = TRUE) / sqrt(n()),
+    participacao = mean(participacao, na.rm = TRUE),
+    N = n()
+  )
+```
+
+Como você esperançosamente reconhece um pouco, estamos resumindo a participação cívica por ambas as variáveis de associação e alienação dicotomizada. Se não faz sentido de primeira, leia linha por linha para ver o que eu fiz. Isso será útil para vários tipos de gráficos.
+
+
+# Tipos de Gráficos
+## Gráficos de Dispersão
+Começaremos com um gráfico de dispersão--um dos gráficos mais simples, porém informativos.
+```{r c2, eval=FALSE, message=FALSE, warning=FALSE}
+ggplot(df, aes(
+  x = alienacao, y = participacao,
+  group = associacao
+)) +
+  geom_point(aes(color = associacao))
+```
+## Gráficos de Dispersão
+```{r c2, echo=FALSE, message=FALSE, warning=FALSE}
+```
+
+
+## Gráficos de Dispersão
+Não é incrível. Parece haver muita sobreposição dos pontos. Além disso, seria bom saber as linhas de tendência gerais para cada grupo. Abaixo, `alpha` se refere a quão transparentes os pontos são, `method = "lm"` se refere a como a linha deve ser ajustada, e `se=FALSE` diz para não incluir faixas de erro.
+```{r c3, eval=FALSE, message=FALSE, warning=FALSE}
+ggplot(df, aes(x = alienacao, y = participacao, group = associacao)) +
+  geom_jitter(aes(color = associacao), alpha = .5) +
+  geom_smooth(aes(color = associacao),
+    method = "lm", se = FALSE
+  )
+```
+## Gráficos de Dispersão
+```{r c3, echo=FALSE, message=FALSE, warning=FALSE}
+```
+
+
+## Gráficos de Dispersão
+Está ficando melhor, mas ainda poderíamos usar mais algumas características. Voltaremos a isso nas próximas seções.
+
+## Boxplots
+Box plots são ótimas maneiras de avaliar a variabilidade nos seus dados. Abaixo, criamos um boxplot mas mudamos a variável x de `p1` para que seja a versão fator de alienação.
+```{r c4, eval=FALSE, message=FALSE, warning=FALSE}
+ggplot(df, aes(x = factor(alien2), y = participacao)) +
+  geom_boxplot()
+```
+## Boxplots
+```{r c4, echo=FALSE, message=FALSE, warning=FALSE}
+```
+
+## Boxplots
+Este gráfico é, na melhor das hipóteses, medíocre. Mas há mais que podemos fazer.
+```{r c5, eval=FALSE, message=FALSE, warning=FALSE}
+ggplot(df, aes(x = factor(alien2), y = jitter(participacao, 100))) +
+  geom_jitter(alpha = .1, color = "chartreuse4") +
+  geom_boxplot(alpha = .75, color = "dodgerblue4")
+```
+## Boxplots
+```{r c5, echo=FALSE, message=FALSE, warning=FALSE}
+```
+
+## Boxplots
+Isso agora fornece os pontos de dados brutos (com jitter) também para destacar o ruído e o número de observações em cada grupo.
+
+
+## Gráficos de Barras
+Gráficos de barras são ótimas maneiras de ver médias e desvios padrão para grupos.
+```{r c6, eval=FALSE, message=FALSE, warning=FALSE}
+ggplot(dados_resumo, aes(
+  x = alien2, y = participacao,
+  group = associacao
+)) +
+  geom_bar(aes(fill = associacao),
+    stat = "identity",
+    position = "dodge"
+  )
+```
+## Gráficos de Barras
+```{r c6, echo=FALSE, message=FALSE, warning=FALSE}
+```
+
+## Gráficos de Barras
+Usamos `stat = "identity"` para basear na média (padrão é `count`), e `position = "dodge"` faz com que as barras fiquem lado a lado ao invés de empilhadas. Vamos também adicionar barras de erro.
+
+## Gráficos de Barras
+```{r c7, eval=FALSE, message=FALSE, warning=FALSE}
+p <- position_dodge(width = .9)
+ggplot(dados_resumo, aes(
+  x = alien2, y = participacao,
+  group = associacao
+)) +
+  geom_bar(aes(fill = associacao),
+    stat = "identity",
+    position = p,
+    alpha = .8
+  ) +
+  geom_errorbar(
+    aes(
+      ymin = participacao - s_ep, ymax = participacao + s_ep,
+      color = associacao
+    ),
+    position = p,
+    width = .3
+  )
+```
+## Gráficos de Barras
+```{r c7, echo=FALSE, message=FALSE, warning=FALSE}
+```
+
+## Gráficos de Barras
+Há muito aí, mas muito é o que você já viu antes. Por exemplo, usamos `alpha` no `geom_bar()` para dizer para ser levemente transparente para podermos ver melhor as barras de erro. Usamos a função `position_dodge()` para especificar exatamente quanto dodge queríamos. Dessa forma, podemos alinhar as barras de erro e as barras. Se apenas usarmos `position = "dodge"` temos menos flexibilidade e controle. 
+
+Muito mais pode ser feito para limpar isso, que mostraremos em seções posteriores.
+
+## Gráficos de Linha
+Gráficos de linha são particularmente bons para mostrar tendências e relações. Abaixo usamos para destacar a relação entre alienação, participação e associação.
+```{r c8, eval=FALSE, message=FALSE, warning=FALSE}
+ggplot(dados_resumo, aes(
+  x = alien2, y = participacao,
+  group = associacao
+)) +
+  geom_line(aes(color = associacao))
+```
+## Gráficos de Linha
+```{r c8, echo=FALSE, message=FALSE, warning=FALSE}
+```
+
+## Gráficos de Linha
+Bom começo, mas vamos adicionar algumas características.
+```{r c9, eval=FALSE, message=FALSE, warning=FALSE}
+pos <- position_dodge(width = .1)
+ggplot(dados_resumo, aes(
+  x = alien2, y = participacao,
+  group = associacao,
+  color = associacao
+)) +
+  geom_line(position = pos) +
+  geom_point(position = pos) +
+  geom_errorbar(
+    aes(
+      ymin = participacao - s_ep,
+      ymax = participacao + s_ep
+    ),
+    width = .1,
+    position = pos
+  )
+```
+## Gráficos de Linha
+```{r c9, echo=FALSE, message=FALSE, warning=FALSE}
+```
+
+Isso parece um pouco melhor. Daqui, vamos para esquemas de cores para deixar os gráficos um pouco melhores.
+
+# Esquemas de Cores
+## Esquemas de Cores
+
+Começaremos usando o gráfico de dispersão que fizemos acima, mas mudaremos as cores um pouco usando `scale_color_manual()`.
+```{r cs2, eval=FALSE, message=FALSE, warning=FALSE}
+ggplot(df, aes(x = alienacao, y = participacao, group = associacao)) +
+  geom_jitter(aes(color = associacao), alpha = .5) +
+  geom_smooth(aes(color = associacao),
+    method = "lm", se = FALSE
+  ) +
+  scale_color_manual(values = c(
+    "dodgerblue4",
+    "chartreuse4"
+  ))
+```
+## Esquemas de Cores
+Começaremos usando o gráfico de dispersão que fizemos acima, mas mudaremos as cores um pouco usando `scale_color_manual()`.
+```{r cs2, echo=FALSE, message=FALSE, warning=FALSE}
+```
+
+## Esquemas de Cores
+> Não se perca muito na seleção de cores, mas pode adicionar um toque legal a qualquer gráfico. As nuances do design de gráficos podem ser revigorantes, mas também consomem tempo, então seja inteligente sobre quanto tempo gasta usando isso.
+
+A seguir, vamos ajustar o gráfico de barras. Também adicionaremos algumas cores aqui, mas vamos diferenciar entre "color" e "fill". 
+
+1. Fill preenche o objeto com cor. Isso é útil para coisas que são mais do que simplesmente uma linha ou um ponto.
+2. Color colore o objeto. Isso delineia os itens que também podem ser preenchidos e colore linhas e pontos.
+
+## Esquemas de Cores
+
+```{r cs1, eval=FALSE, message=FALSE, warning=FALSE}
+p <- position_dodge(width = .9)
+ggplot(dados_resumo, aes(
+  x = alien2, y = participacao,
+  group = associacao
+)) +
+  geom_bar(aes(fill = associacao, color = associacao),
+    stat = "identity",
+    position = p,
+    alpha = .8
+  ) +
+  geom_errorbar(
+    aes(
+      ymin = participacao - s_ep,
+      ymax = participacao + s_ep,
+      color = associacao
+    ),
+    position = p,
+    width = .3
+  ) +
+  scale_color_manual(values = c(
+    "dodgerblue4",
+    "chartreuse4"
+  )) +
+  scale_fill_manual(values = c("aliceblue", "beige"))
+```
+## Esquemas de Cores
+```{r cs1, echo=FALSE, message=FALSE, warning=FALSE}
+```
+
+## Esquemas de Cores
+Apenas para você saber:
+
+- aliceblue é um azul claro
+- beige é um verde claro
+- dodgerblue4 é um azul escuro
+- chartreuse4 é um verde escuro
+
+Então as cores de `fill` são claras e as cores de `color` são escuras neste exemplo. Você, claro, pode fazer o que quiser em termos de cores. Sou fã deste estilo, então vamos mantê-lo por ora.
+
+Essas mesmas funções podem ser usadas nos outros gráficos também. Sinta-se livre para experimentar. Quanto ao livro, vamos passar para a próxima seção: Temas.
+
+# Temas
+## Temas
+
+Usando o gráfico que acabamos de fazer--o gráfico de barras--vamos mostrar como as opções de tema funcionam. Existem vários temas embutidos que mudam muitos aspectos do gráfico (ex: `theme_bw()`, `theme_classic()`, `theme_minimal()`). Há muito mais se você baixar o pacote `ggthemes`. De forma bastante simples, você pode criar gráficos similares aos de jornais e revistas.
+
+## Temas
+Primeiro, vamos salvar o gráfico para simplesmente mostrar as diferentes opções de tema.
+
+```{r, results="hide", message=FALSE, warning=FALSE}
+p <- position_dodge(width = .9)
+p1 <- ggplot(dados_resumo, aes(
+  x = alien2, y = participacao,
+  group = associacao
+)) +
+  geom_bar(aes(fill = associacao, color = associacao),
+    stat = "identity",
+    position = p,
+    alpha = .8
+  ) +
+  geom_errorbar(
+    aes(
+      ymin = participacao - s_ep, ymax = participacao + s_ep,
+      color = associacao
+    ),
+    position = p,
+    width = .3
+  ) +
+  scale_color_manual(values = c(
+    "dodgerblue4",
+    "chartreuse4"
+  )) +
+  scale_fill_manual(values = c("aliceblue", "beige"))
+```
+
+## Tema Preto e Branco
+
+```{r, message=FALSE, warning=FALSE}
+p1 +
+  theme_bw()
+```
+
+## Tema Clássico
+
+```{r, message=FALSE, warning=FALSE}
+p1 +
+  theme_classic()
+```
+
+## Tema Minimalista
+
+```{r, message=FALSE, warning=FALSE}
+p1 +
+  theme_minimal()
+```
+
+
+## Tema Economist (de `ggthemes`)
+
+```{r, message=FALSE, warning=FALSE}
+library(ggthemes)
+p1 +
+  theme_economist()
+```
+
+## Tema FiveThirtyEight (de `ggthemes`)
+
+```{r, message=FALSE, warning=FALSE}
+p1 +
+  theme_fivethirtyeight()
+```
+
+## Tema Tufte (de `ggthemes`)
+
+```{r, message=FALSE, warning=FALSE}
+p1 +
+  theme_tufte()
+```
+
+## Seu Próprio Tema
+
+Há muito mais, mas você entendeu a ideia. Além dos temas embutidos, você pode usar a função `theme()` e fazer seus próprios ajustes. Há *muitas* opções, então vamos apenas introduzir a ideia.
+
+```{r t1, eval=FALSE, message=FALSE, warning=FALSE}
+p1 +
+  theme(
+    legend.position = "bottom",
+    legend.background = element_rect(color = "lightgrey"),
+    panel.background = element_rect(
+      fill = "grey99",
+      color = "grey70"
+    ),
+    text = element_text(family = "Times")
+  )
+```
+## Seu Próprio Tema
+```{r t1, echo=FALSE, message=FALSE, warning=FALSE}
+```
+
+
+Há muito mais opções, mas essencialmente se há algo que você quer mudar, provavelmente pode.
+
+# Rótulos e Títulos
+## Rótulos e Títulos
+
+Usando nosso último gráfico, também vamos querer adicionar bons rótulos e/ou títulos.
+
+```{r l1, eval=FALSE, message=FALSE, warning=FALSE}
+p1 +
+  theme(
+    legend.position = "bottom",
+    legend.background = element_rect(color = "lightgrey"),
+    panel.background = element_rect(
+      fill = "grey99",
+      color = "grey70"
+    ),
+    text = element_text(family = "Times")
+  ) +
+  labs(
+    y = "Participação Cívica (índice)",
+    x = "Alienação Social (Alta = Alta Alienação)",
+    title = "Comparação da Participação Cívica",
+    subtitle = "por Alienação e Associação Comunitária"
+  )
+```
+## Rótulos e Títulos
+```{r l1, echo=FALSE, message=FALSE, warning=FALSE}
+```
+
+# Facetamento
+## Facetamento
+
+Facetamento é muito útil quando tentamos comparar mais de três variáveis por vez ou você não pode usar cor ou sombreamento. É frequentemente útil e bonito. Facetamento divide os dados baseado em alguma variável de agrupamento (ex: associacao) para destacar diferenças na relação.
+```{r f1, eval=FALSE, message=FALSE, warning=FALSE}
+p1 +
+  theme(
+    legend.position = "bottom",
+    legend.background = element_rect(color = "lightgrey"),
+    panel.background = element_rect(
+      fill = "grey99",
+      color = "grey70"
+    ),
+    text = element_text(family = "Times")
+  ) +
+  labs(
+    y = "Participação Cívica (índice)",
+    x = "Alienação Social (Alta = Alta Alienação)",
+    title = "Comparação da Participação Cívica",
+    subtitle = "por Alienação e Associação Comunitária"
+  ) +
+  facet_grid(~associacao)
+```
+## Facetamento
+```{r f1, echo=FALSE,message=FALSE, warning=FALSE}
+```
+
+Você pode facetar por mais de uma variável e criará painéis separados para cada combinação das variáveis de facetamento.
+
+# Conclusões
+## Conclusões
+
+Esta foi uma demonstração rápida, mas mais profunda, de plotagem com `ggplot2`. Há muito mais que você pode fazer. 
+
+No entanto, no final, explorar e comunicar os dados através de gráficos é simplesmente algo que você precisa praticar. Com o tempo, você pode *a priori* visualizar os tipos de gráficos que destacarão coisas nos seus dados, as maneiras que pode ajustá-los, e como precisa manipular seus dados para deixá-los prontos para plotagem. 
+
+Seja paciente e se divirta tentando coisas. Na minha experiência, quase sempre que penso, "O R pode fazer isso?", ele pode, então tente fazer coisas legais e provavelmente descobrirá que pode.

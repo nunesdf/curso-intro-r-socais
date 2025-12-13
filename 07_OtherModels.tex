@@ -1,0 +1,995 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+  11pt,
+  ignorenonframetext,
+]{beamer}
+\newif\ifbibliography
+\usepackage{pgfpages}
+\setbeamertemplate{caption}[numbered]
+\setbeamertemplate{caption label separator}{: }
+\setbeamercolor{caption name}{fg=normal text.fg}
+\beamertemplatenavigationsymbolsempty
+% remove section numbering
+\setbeamertemplate{part page}{
+  \centering
+  \begin{beamercolorbox}[sep=16pt,center]{part title}
+    \usebeamerfont{part title}\insertpart\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{section page}{
+  \centering
+  \begin{beamercolorbox}[sep=12pt,center]{section title}
+    \usebeamerfont{section title}\insertsection\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{subsection page}{
+  \centering
+  \begin{beamercolorbox}[sep=8pt,center]{subsection title}
+    \usebeamerfont{subsection title}\insertsubsection\par
+  \end{beamercolorbox}
+}
+% Prevent slide breaks in the middle of a paragraph
+\widowpenalties 1 10000
+\raggedbottom
+\AtBeginPart{
+  \frame{\partpage}
+}
+\AtBeginSection{
+  \ifbibliography
+  \else
+    \frame{\sectionpage}
+  \fi
+}
+\AtBeginSubsection{
+  \frame{\subsectionpage}
+}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\usetheme[]{metropolis}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Capítulo 7: Outras Técnicas de Modelagem},
+  pdfauthor={Daniel Nunes},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Capítulo 7: Outras Técnicas de Modelagem}
+\author{Daniel Nunes}
+\date{Dezembro 2025}
+\institute{Universidade de Brasília}
+
+\begin{document}
+\frame{\titlepage}
+
+\begin{frame}[allowframebreaks]
+  \setcounter{tocdepth}{3}
+  \tableofcontents
+\end{frame}
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+\section{Introdução}\label{introduuxe7uxe3o}
+
+\begin{frame}{Boa Citação}
+\protect\phantomsection\label{boa-citauxe7uxe3o}
+\large
+
+\begin{quote}
+``Simplicidade é a sofisticação suprema.''
+
+--- Leonardo da Vinci
+\end{quote}
+\end{frame}
+
+\begin{frame}{Introdução}
+\protect\phantomsection\label{introduuxe7uxe3o-1}
+Cobriremos, mesmo que brevemente, técnicas de modelagem que são
+especialmente úteis para tornar relações complexas mais fáceis de
+interpretar.
+
+Vamos focar em:
+
+\begin{enumerate}
+\tightlist
+\item
+  modelagem de mediação e moderação,
+\item
+  métodos relacionados à modelagem de equações estruturais (SEM), e
+\item
+  métodos aplicáveis ao nosso campo vindos do machine learning.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Introdução}
+\protect\phantomsection\label{introduuxe7uxe3o-2}
+\begin{block}{Um Aparte}
+\protect\phantomsection\label{um-aparte}
+Embora machine learning possa parecer muito diferente de mediação e SEM,
+cada um tem vantagens que podem ajudar em diferentes situações.
+
+\begin{itemize}
+\tightlist
+\item
+  Por exemplo, SEM é útil quando sabemos que há um alto grau de erro de
+  medida ou nossos dados têm múltiplos indicadores para cada construto.
+\item
+  Por outro lado, regressão regularizada e random forests--duas formas
+  populares de machine learning--são ótimas para explorar padrões e
+  relações quando há centenas ou milhares de variáveis que podem prever
+  um resultado.
+\end{itemize}
+\end{block}
+\end{frame}
+
+\section{Modelagem de Mediação}\label{modelagem-de-mediauxe7uxe3o}
+
+\begin{frame}[fragile]{Modelagem de Mediação}
+\protect\phantomsection\label{modelagem-de-mediauxe7uxe3o-1}
+A modelagem de mediação pode ser feita via vários pacotes.
+
+Framework SEM: + \texttt{lavaan} (significa ``latent variable
+analysis'')\footnote<.->[frame]{O pacote \texttt{lavaan} tem algumas
+  ótimas vinhetas em \url{http://lavaan.ugent.be/} para ajudar com os
+  outros tipos de modelos que pode manejar.}. Embora tecnicamente ainda
+seja uma versão ``beta'', funciona muito bem especialmente para modelos
+mais simples.
+
+Outros bons: + \texttt{mediation} + \texttt{RMediation}
+\end{frame}
+
+\begin{frame}{Modelagem de Mediação}
+\protect\phantomsection\label{modelagem-de-mediauxe7uxe3o-2}
+Modelamos o seguinte modelo de mediação: \[
+alienacao = \beta_0 + \beta_1 classe\_social + \epsilon_1
+\]
+
+\[
+participacao_{civica} = \lambda_0 + \lambda_1 classe\_social + \lambda_2 alienacao + \epsilon_2
+\]
+
+Em essência, acreditamos que a classe social aumenta a alienação que por
+sua vez diminui a participação cívica.
+\end{frame}
+
+\begin{frame}[fragile]{Modelagem de Mediação}
+\protect\phantomsection\label{modelagem-de-mediauxe7uxe3o-3}
+\footnotesize
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(lavaan)}
+\NormalTok{df}\SpecialCharTok{$}\NormalTok{partic\_esc }\OtherTok{\textless{}{-}}\NormalTok{ df}\SpecialCharTok{$}\NormalTok{participacao }\SpecialCharTok{/} \DecValTok{10} \DocumentationTok{\#\# reescalando}
+
+\DocumentationTok{\#\# Nosso modelo}
+\NormalTok{model1 }\OtherTok{\textless{}{-}} \StringTok{"}
+\StringTok{  alienacao \textasciitilde{} associacao}
+\StringTok{  partic\_esc \textasciitilde{} alienacao + associacao}
+\StringTok{"}
+\DocumentationTok{\#\# função sem para rodar o modelo}
+\NormalTok{fit }\OtherTok{\textless{}{-}} \FunctionTok{sem}\NormalTok{(model1, }\AttributeTok{data =}\NormalTok{ df)}
+\FunctionTok{summary}\NormalTok{(fit)}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}[fragile]{Modelagem de Mediação}
+\protect\phantomsection\label{modelagem-de-mediauxe7uxe3o-4}
+\tiny
+
+\begin{verbatim}
+## lavaan 0.6-20 ended normally after 8 iterations
+## 
+##   Estimator                                         ML
+##   Optimization method                           NLMINB
+##   Number of model parameters                         5
+## 
+##   Number of observations                           500
+## 
+## Model Test User Model:
+##                                                       
+##   Test statistic                                 0.000
+##   Degrees of freedom                                 0
+## 
+## Parameter Estimates:
+## 
+##   Standard errors                             Standard
+##   Information                                 Expected
+##   Information saturated (h1) model          Structured
+## 
+## Regressions:
+##                    Estimate  Std.Err  z-value  P(>|z|)
+##   alienacao ~                                         
+##     associacao        0.237    0.710    0.333    0.739
+##   partic_esc ~                                        
+##     alienacao         0.011    0.016    0.682    0.495
+##     associacao       -0.392    0.260   -1.507    0.132
+## 
+## Variances:
+##                    Estimate  Std.Err  z-value  P(>|z|)
+##    .alienacao        62.535    3.955   15.811    0.000
+##    .partic_esc        8.368    0.529   15.811    0.000
+\end{verbatim}
+\end{frame}
+
+\begin{frame}{Modelagem de Mediação}
+\protect\phantomsection\label{modelagem-de-mediauxe7uxe3o-5}
+Da saída vemos se associação prediz alienação e se alienação prediz
+participação. Também pode haver um efeito direto de associação na
+participação mesmo após controlar por alienação. Podemos especificar
+ainda mais o modelo para que ele nos dê o efeito indireto e direto
+testados.
+\end{frame}
+
+\begin{frame}[fragile]{Modelagem de Mediação}
+\protect\phantomsection\label{modelagem-de-mediauxe7uxe3o-6}
+\footnotesize
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DocumentationTok{\#\# Nosso modelo}
+\NormalTok{model2 }\OtherTok{\textless{}{-}} \StringTok{"}
+\StringTok{  alienacao \textasciitilde{} a*associacao}
+\StringTok{  partic\_esc \textasciitilde{} b*alienacao + c*associacao}
+
+\StringTok{  indireto := a*b}
+\StringTok{  total := c + a*b}
+\StringTok{"}
+\DocumentationTok{\#\# função sem para rodar o modelo}
+\NormalTok{fit2 }\OtherTok{\textless{}{-}} \FunctionTok{sem}\NormalTok{(model2, }\AttributeTok{data =}\NormalTok{ df)}
+\FunctionTok{summary}\NormalTok{(fit2)}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}[fragile]{Modelagem de Mediação}
+\protect\phantomsection\label{modelagem-de-mediauxe7uxe3o-7}
+\tiny
+
+\begin{verbatim}
+## lavaan 0.6-20 ended normally after 8 iterations
+## 
+##   Estimator                                         ML
+##   Optimization method                           NLMINB
+##   Number of model parameters                         5
+## 
+##   Number of observations                           500
+## 
+## Model Test User Model:
+##                                                       
+##   Test statistic                                 0.000
+##   Degrees of freedom                                 0
+## 
+## Parameter Estimates:
+## 
+##   Standard errors                             Standard
+##   Information                                 Expected
+##   Information saturated (h1) model          Structured
+## 
+## Regressions:
+##                    Estimate  Std.Err  z-value  P(>|z|)
+##   alienacao ~                                         
+##     associacao (a)    0.237    0.710    0.333    0.739
+##   partic_esc ~                                        
+##     alienacao  (b)    0.011    0.016    0.682    0.495
+##     associacao (c)   -0.392    0.260   -1.507    0.132
+## 
+## Variances:
+##                    Estimate  Std.Err  z-value  P(>|z|)
+##    .alienacao        62.535    3.955   15.811    0.000
+##    .partic_esc        8.368    0.529   15.811    0.000
+## 
+## Defined Parameters:
+##                    Estimate  Std.Err  z-value  P(>|z|)
+##     indireto          0.003    0.009    0.299    0.765
+##     total            -0.389    0.260   -1.496    0.135
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Modelagem de Mediação}
+\protect\phantomsection\label{modelagem-de-mediauxe7uxe3o-8}
+Definimos algumas coisas no modelo.
+
+\begin{enumerate}
+\tightlist
+\item
+  Demos aos coeficientes rótulos de \texttt{a}, \texttt{b} e \texttt{c}.
+\item
+  Fazer isso nos permite definir os efeitos \texttt{indireto} e
+  \texttt{total}. Aqui vemos o efeito indireto, embora pequeno, pode ser
+  significativo ou não. O efeito total é maior (não surpreendente).
+\end{enumerate}
+
+Também note que podemos fazer as equações de regressão terem outras
+covariáveis também se precisarmos (ou seja, controlar por idade ou
+gênero) assim como fazemos em regressão regular.
+\end{frame}
+
+\begin{frame}[fragile]{Modelagem de Mediação}
+\protect\phantomsection\label{modelagem-de-mediauxe7uxe3o-9}
+\footnotesize
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DocumentationTok{\#\# Nosso modelo}
+\NormalTok{model2}\FloatTok{.1} \OtherTok{\textless{}{-}} \StringTok{"}
+\StringTok{  alienacao \textasciitilde{} associacao + idade}
+\StringTok{  partic\_esc \textasciitilde{} alienacao + associacao + idade}
+\StringTok{"}
+\DocumentationTok{\#\# função sem para rodar o modelo}
+\NormalTok{fit2}\FloatTok{.1} \OtherTok{\textless{}{-}} \FunctionTok{sem}\NormalTok{(model2}\FloatTok{.1}\NormalTok{, }\AttributeTok{data =}\NormalTok{ df)}
+\FunctionTok{summary}\NormalTok{(fit2}\FloatTok{.1}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}[fragile]{Modelagem de Mediação}
+\protect\phantomsection\label{modelagem-de-mediauxe7uxe3o-10}
+\tiny
+
+\begin{verbatim}
+## lavaan 0.6-20 ended normally after 1 iteration
+## 
+##   Estimator                                         ML
+##   Optimization method                           NLMINB
+##   Number of model parameters                         7
+## 
+##   Number of observations                           500
+## 
+## Model Test User Model:
+##                                                       
+##   Test statistic                                 0.000
+##   Degrees of freedom                                 0
+## 
+## Parameter Estimates:
+## 
+##   Standard errors                             Standard
+##   Information                                 Expected
+##   Information saturated (h1) model          Structured
+## 
+## Regressions:
+##                    Estimate  Std.Err  z-value  P(>|z|)
+##   alienacao ~                                         
+##     associacao        0.230    0.709    0.325    0.746
+##     idade             0.024    0.020    1.202    0.229
+##   partic_esc ~                                        
+##     alienacao         0.012    0.016    0.740    0.459
+##     associacao       -0.390    0.260   -1.501    0.133
+##     idade            -0.008    0.007   -1.090    0.276
+## 
+## Variances:
+##                    Estimate  Std.Err  z-value  P(>|z|)
+##    .alienacao        62.355    3.944   15.811    0.000
+##    .partic_esc        8.349    0.528   15.811    0.000
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Modelagem de Mediação}
+\protect\phantomsection\label{modelagem-de-mediauxe7uxe3o-11}
+Embora não mostremos aqui, também podemos fazer moderação
+(``interações'') como parte do modelo de mediação.
+
+Isso é melhor feito através de pacotes diferentes do \texttt{lavaan}.
+\end{frame}
+
+\section{Modelagem de Equações
+Estruturais}\label{modelagem-de-equauxe7uxf5es-estruturais}
+
+\begin{frame}[fragile]{Modelagem de Equações Estruturais}
+\protect\phantomsection\label{modelagem-de-equauxe7uxf5es-estruturais-1}
+Ao invés de somar nossa variável de alienação, podemos usar SEM para
+rodar o modelo de mediação de cima, mas usar a variável latente de
+alienação. \footnotesize
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DocumentationTok{\#\# Criando itens de alienação simulados}
+\NormalTok{df}\SpecialCharTok{$}\NormalTok{alien1 }\OtherTok{\textless{}{-}} \FunctionTok{round}\NormalTok{(df}\SpecialCharTok{$}\NormalTok{alienacao }\SpecialCharTok{/} \DecValTok{3} \SpecialCharTok{+} \FunctionTok{rnorm}\NormalTok{(}\FunctionTok{nrow}\NormalTok{(df), }\DecValTok{0}\NormalTok{, }\DecValTok{2}\NormalTok{))}
+\NormalTok{df}\SpecialCharTok{$}\NormalTok{alien2 }\OtherTok{\textless{}{-}} \FunctionTok{round}\NormalTok{(df}\SpecialCharTok{$}\NormalTok{alienacao }\SpecialCharTok{/} \DecValTok{3} \SpecialCharTok{+} \FunctionTok{rnorm}\NormalTok{(}\FunctionTok{nrow}\NormalTok{(df), }\DecValTok{0}\NormalTok{, }\DecValTok{2}\NormalTok{))}
+\NormalTok{df}\SpecialCharTok{$}\NormalTok{alien3 }\OtherTok{\textless{}{-}} \FunctionTok{round}\NormalTok{(df}\SpecialCharTok{$}\NormalTok{alienacao }\SpecialCharTok{/} \DecValTok{3} \SpecialCharTok{+} \FunctionTok{rnorm}\NormalTok{(}\FunctionTok{nrow}\NormalTok{(df), }\DecValTok{0}\NormalTok{, }\DecValTok{2}\NormalTok{))}
+
+\DocumentationTok{\#\# Nosso modelo}
+\NormalTok{model3 }\OtherTok{\textless{}{-}} \StringTok{"}
+\StringTok{  aliena =\textasciitilde{} alien1 + alien2 + alien3}
+\StringTok{  aliena \textasciitilde{} a*associacao}
+\StringTok{  partic\_esc \textasciitilde{} b*aliena + c*associacao}
+
+\StringTok{  indireto := a*b}
+\StringTok{  total := c + a*b}
+\StringTok{"}
+\DocumentationTok{\#\# função sem para rodar o modelo}
+\NormalTok{fit3 }\OtherTok{\textless{}{-}} \FunctionTok{sem}\NormalTok{(model3, }\AttributeTok{data =}\NormalTok{ df)}
+\FunctionTok{summary}\NormalTok{(fit3)}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}[fragile]{Modelagem de Equações Estruturais}
+\protect\phantomsection\label{modelagem-de-equauxe7uxf5es-estruturais-2}
+\tiny
+
+\begin{verbatim}
+## lavaan 0.6-20 ended normally after 40 iterations
+## 
+##   Estimator                                         ML
+##   Optimization method                           NLMINB
+##   Number of model parameters                        10
+## 
+##   Number of observations                           500
+## 
+## Model Test User Model:
+##                                                       
+##   Test statistic                                 8.201
+##   Degrees of freedom                                 4
+##   P-value (Chi-square)                           0.084
+## 
+## Parameter Estimates:
+## 
+##   Standard errors                             Standard
+##   Information                                 Expected
+##   Information saturated (h1) model          Structured
+## 
+## Latent Variables:
+##                    Estimate  Std.Err  z-value  P(>|z|)
+##   aliena =~                                           
+##     alien1            1.000                           
+##     alien2            1.016    0.058   17.376    0.000
+##     alien3            1.009    0.058   17.364    0.000
+## 
+## Regressions:
+##                    Estimate  Std.Err  z-value  P(>|z|)
+##   aliena ~                                            
+##     associacao (a)    0.032    0.263    0.122    0.903
+##   partic_esc ~                                        
+##     aliena     (b)    0.009    0.052    0.168    0.867
+##     associacao (c)   -0.389    0.260   -1.497    0.134
+## 
+## Variances:
+##                    Estimate  Std.Err  z-value  P(>|z|)
+##    .alien1            3.722    0.385    9.658    0.000
+##    .alien2            4.166    0.411   10.141    0.000
+##    .alien3            4.136    0.406   10.191    0.000
+##    .partic_esc        8.376    0.530   15.811    0.000
+##    .aliena            7.293    0.723   10.085    0.000
+## 
+## Defined Parameters:
+##                    Estimate  Std.Err  z-value  P(>|z|)
+##     indireto          0.000    0.003    0.098    0.922
+##     total            -0.389    0.260   -1.496    0.135
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Modelagem de Equações Estruturais}
+\protect\phantomsection\label{modelagem-de-equauxe7uxf5es-estruturais-3}
+Definimos \texttt{aliena} como uma variável latente usando
+\texttt{=\textasciitilde{}}.
+
+\begin{block}{Ajuste do Modelo}
+\protect\phantomsection\label{ajuste-do-modelo}
+Embora o modelo possa ou não ajustar bem os dados--cheque o
+``\texttt{P-value\ (Chi-square)}''--é informativo para demonstração.
+Provavelmente precisaríamos descobrir como o modelo de medida
+(\texttt{aliena\ =\textasciitilde{}\ alien1\ +\ alien2\ +\ alien3})
+realmente se ajusta antes de colocá-lo em um modelo de mediação. Podemos
+fazer isso via:
+\end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Modelagem de Equações Estruturais}
+\protect\phantomsection\label{modelagem-de-equauxe7uxf5es-estruturais-4}
+\scriptsize
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{model4 }\OtherTok{\textless{}{-}} \StringTok{"}
+\StringTok{  aliena =\textasciitilde{} alien1 + alien2 + alien3}
+\StringTok{"}
+\NormalTok{fit4 }\OtherTok{\textless{}{-}} \FunctionTok{cfa}\NormalTok{(model4, }\AttributeTok{data =}\NormalTok{ df)}
+\FunctionTok{summary}\NormalTok{(fit4)}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}[fragile]{Modelagem de Equações Estruturais}
+\protect\phantomsection\label{modelagem-de-equauxe7uxf5es-estruturais-5}
+\tiny
+
+\begin{verbatim}
+## lavaan 0.6-20 ended normally after 26 iterations
+## 
+##   Estimator                                         ML
+##   Optimization method                           NLMINB
+##   Number of model parameters                         6
+## 
+##   Number of observations                           500
+## 
+## Model Test User Model:
+##                                                       
+##   Test statistic                                 0.000
+##   Degrees of freedom                                 0
+## 
+## Parameter Estimates:
+## 
+##   Standard errors                             Standard
+##   Information                                 Expected
+##   Information saturated (h1) model          Structured
+## 
+## Latent Variables:
+##                    Estimate  Std.Err  z-value  P(>|z|)
+##   aliena =~                                           
+##     alien1            1.000                           
+##     alien2            1.016    0.058   17.376    0.000
+##     alien3            1.008    0.058   17.366    0.000
+## 
+## Variances:
+##                    Estimate  Std.Err  z-value  P(>|z|)
+##    .alien1            3.717    0.385    9.647    0.000
+##    .alien2            4.170    0.411   10.151    0.000
+##    .alien3            4.137    0.406   10.192    0.000
+##     aliena            7.298    0.723   10.089    0.000
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Modelagem de Equações Estruturais}
+\protect\phantomsection\label{modelagem-de-equauxe7uxf5es-estruturais-6}
+Pode haver falta de ajuste no modelo de medida.
+
+\begin{itemize}
+\tightlist
+\item
+  É possível que esses itens de alienação possam estar medindo mais de
+  um fator.
+\item
+  Poderíamos explorar isso usando análise fatorial exploratória.
+\item
+  Não demonstramos isso aqui, mas saiba que é possível fazer em
+  \texttt{R} com alguns outros pacotes.
+\end{itemize}
+\end{frame}
+
+\section{Técnicas de Machine
+Learning}\label{tuxe9cnicas-de-machine-learning}
+
+\begin{frame}{Técnicas de Machine Learning}
+\protect\phantomsection\label{tuxe9cnicas-de-machine-learning-1}
+Vamos brevemente introduzir algumas técnicas de machine learning que
+podem ser de interesse para pesquisadores. Vamos rapidamente introduzir
+e demonstrar:
+
+\begin{enumerate}
+\tightlist
+\item
+  Ridge, Lasso e Elastic Net
+\item
+  Random Forests
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[fragile]{Ridge, Lasso e Elastic Net}
+\protect\phantomsection\label{ridge-lasso-e-elastic-net}
+Use o fantástico pacote \texttt{glmnet}.
+
+\begin{itemize}
+\tightlist
+\item
+  Usando a função \texttt{cv.glmnet()} podemos rodar o ridge
+  (\(alpha = 0\)), lasso (\(alpha = 1\) que é o padrão), e elastic net
+  (\(0 \leq alpha \leq 1\)).
+\item
+  Acontece que elastic net é a combinação dos métodos ridge e lasso e
+  quanto mais próximo \texttt{alpha} estiver de 1, mais ele age como
+  lasso e quanto mais próximo de 0, mais age como ridge.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ridge, Lasso e Elastic Net}
+\protect\phantomsection\label{ridge-lasso-e-elastic-net-1}
+\begin{block}{Lasso e Elastic Net}
+\protect\phantomsection\label{lasso-e-elastic-net}
+\begin{itemize}
+\tightlist
+\item
+  seleção de variáveis
+\item
+  grande número de preditores
+\item
+  boa predição
+\end{itemize}
+\end{block}
+
+\begin{block}{Ridge}
+\protect\phantomsection\label{ridge}
+\begin{itemize}
+\tightlist
+\item
+  lida com multicolinearidade
+\item
+  grande número de preditores
+\item
+  boa predição
+\end{itemize}
+
+Para aprender mais veja ``Introduction to Statistical Learning'' de
+Daniela Witten, Gareth James, Robert Tibshirani, e Trevor Hastie. Um PDF
+gratuito está disponível no site deles.
+\end{block}
+\end{frame}
+
+\begin{frame}[fragile]{glmnet}
+\protect\phantomsection\label{glmnet}
+Para usar o pacote, ele quer os dados em uma forma muito específica.
+
+\begin{enumerate}
+\tightlist
+\item
+  Precisamos remover qualquer ausência. Usamos \texttt{na.omit()} para
+  isso.
+\item
+  Pegamos todos os preditores (sem o resultado) e colocamos em um objeto
+  de matriz de dados. Incluímos apenas alguns para a demonstração, mas
+  você pode incluir \emph{muitos} preditores. Nomeamos o nosso
+  \texttt{X}.
+\item
+  \texttt{Y} (um vetor) é nosso resultado.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[fragile]{Ridge, Lasso e Elastic Net}
+\protect\phantomsection\label{ridge-lasso-e-elastic-net-2}
+\begin{block}{Preparar os Dados}
+\protect\phantomsection\label{preparar-os-dados}
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{df2 }\OtherTok{\textless{}{-}}\NormalTok{ df }\SpecialCharTok{\%\textgreater{}\%}
+\NormalTok{  dplyr}\SpecialCharTok{::}\FunctionTok{select}\NormalTok{(idade, escolaridade, raca, tamfam, alienacao, associacao, partic\_esc) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{na.omit}\NormalTok{()}
+\NormalTok{X }\OtherTok{\textless{}{-}}\NormalTok{ df2 }\SpecialCharTok{\%\textgreater{}\%}
+\NormalTok{  dplyr}\SpecialCharTok{::}\FunctionTok{select}\NormalTok{(}\SpecialCharTok{{-}}\NormalTok{partic\_esc) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{data.matrix}\NormalTok{()}
+\NormalTok{Y }\OtherTok{\textless{}{-}}\NormalTok{ df2}\SpecialCharTok{$}\NormalTok{partic\_esc}
+\end{Highlighting}
+\end{Shaded}
+\end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Ridge, Lasso e Elastic Net}
+\protect\phantomsection\label{ridge-lasso-e-elastic-net-3}
+Use a função \texttt{cv.glmnet()} para ajustar os diferentes modelos.
+
+\begin{itemize}
+\tightlist
+\item
+  O ``cv'' se refere a validação cruzada\footnote<.->[frame]{Validação
+    cruzada é uma maneira comum de reduzir overfitting e garantir que
+    seu modelo seja generalizável. Geralmente, você divide seus dados em
+    conjuntos de treino e teste. Recomendamos usá-la o mais
+    frequentemente possível, especialmente com esses métodos, mas também
+    para garantir que seus outros modelos sejam precisos em novos dados
+    também.}, que não discutimos aqui, mas é um tópico importante para
+  se familiarizar. Abaixo ajustamos um modelo ridge, um lasso e um
+  elastic net.
+\item
+  O modelo elastic net usa mais da penalidade lasso porque o
+  \texttt{alpha} está mais próximo de 1 do que de 0.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(glmnet)}
+
+\NormalTok{fit\_ridge }\OtherTok{\textless{}{-}} \FunctionTok{cv.glmnet}\NormalTok{(X, Y, }\AttributeTok{alpha =} \DecValTok{0}\NormalTok{)}
+\NormalTok{fit\_lasso }\OtherTok{\textless{}{-}} \FunctionTok{cv.glmnet}\NormalTok{(X, Y, }\AttributeTok{alpha =} \DecValTok{1}\NormalTok{)}
+\NormalTok{fit\_enet }\OtherTok{\textless{}{-}} \FunctionTok{cv.glmnet}\NormalTok{(X, Y, }\AttributeTok{alpha =}\NormalTok{ .}\DecValTok{8}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}[fragile]{Ridge, Lasso e Elastic Net}
+\protect\phantomsection\label{ridge-lasso-e-elastic-net-4}
+Selecionar um parâmetro de ajuste apropriado é melhor feito com
+gráficos.
+
+\begin{itemize}
+\tightlist
+\item
+  Esses gráficos mostram onde valores apropriados de \texttt{lambda}
+  estão baseados no erro quadrático médio da predição de validação
+  cruzada.
+\item
+  As linhas verticais pontilhadas mostram uma faixa razoável de valores
+  de lambda que podem ser usados.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Ridge, Lasso e Elastic Net}
+\protect\phantomsection\label{ridge-lasso-e-elastic-net-5}
+\begin{block}{Por exemplo}
+\protect\phantomsection\label{por-exemplo}
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot}\NormalTok{(fit\_enet)}
+\end{Highlighting}
+\end{Shaded}
+\end{block}
+\end{frame}
+
+\begin{frame}{Ridge, Lasso e Elastic Net}
+\protect\phantomsection\label{ridge-lasso-e-elastic-net-6}
+\pandocbounded{\includegraphics[keepaspectratio]{07_OtherModels_files/figure-beamer/unnamed-chunk-15-1.pdf}}
+\end{frame}
+
+\begin{frame}[fragile]{Ridge, Lasso e Elastic Net}
+\protect\phantomsection\label{ridge-lasso-e-elastic-net-7}
+Podemos obter os coeficientes em um \texttt{lambda} razoável.
+
+\begin{itemize}
+\tightlist
+\item
+  Especificamente, usamos a ``regra 1-SE'' (perto do lado direito das
+  linhas verticais pontilhadas nos gráficos acima) por
+  \texttt{s\ =\ "lambda.1se"}.
+\item
+  Você pode dizer diretamente qual valor de \texttt{lambda} gostaria,
+  mas esta é uma simples regra prática.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{coef}\NormalTok{(fit\_ridge, }\AttributeTok{s =} \StringTok{"lambda.1se"}\NormalTok{)}
+\FunctionTok{coef}\NormalTok{(fit\_lasso, }\AttributeTok{s =} \StringTok{"lambda.1se"}\NormalTok{)}
+\FunctionTok{coef}\NormalTok{(fit\_enet, }\AttributeTok{s =} \StringTok{"lambda.1se"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}[fragile]{Ridge, Lasso e Elastic Net}
+\protect\phantomsection\label{ridge-lasso-e-elastic-net-8}
+\tiny
+
+\begin{verbatim}
+## 7 x 1 sparse Matrix of class "dgCMatrix"
+##                 lambda.1se
+## (Intercept)   4.993400e+00
+## idade        -8.008862e-39
+## escolaridade -7.912088e-38
+## raca          1.122554e-37
+## tamfam       -1.332225e-38
+## alienacao     1.090019e-38
+## associacao   -3.928344e-37
+\end{verbatim}
+
+\begin{verbatim}
+## 7 x 1 sparse Matrix of class "dgCMatrix"
+##              lambda.1se
+## (Intercept)      4.9934
+## idade            .     
+## escolaridade     .     
+## raca             .     
+## tamfam           .     
+## alienacao        .     
+## associacao       .
+\end{verbatim}
+
+\begin{verbatim}
+## 7 x 1 sparse Matrix of class "dgCMatrix"
+##              lambda.1se
+## (Intercept)      4.9934
+## idade            .     
+## escolaridade     .     
+## raca             .     
+## tamfam           .     
+## alienacao        .     
+## associacao       .
+\end{verbatim}
+\end{frame}
+
+\begin{frame}{Ridge, Lasso e Elastic Net}
+\protect\phantomsection\label{ridge-lasso-e-elastic-net-9}
+Embora introduzamos brevemente esses métodos de regressão, eles são
+realmente muito importantes. Recomendamos fortemente aprender mais sobre
+eles.
+\end{frame}
+
+\begin{frame}{Random Forests}
+\protect\phantomsection\label{random-forests}
+Random forests é outro método de machine learning que pode fazer
+predição fantástica.
+
+É construído de uma maneira muito diferente dos métodos que discutimos
+até agora. Não é construído em um esquema de modelagem linear; ao invés
+disso, é construído em árvores de classificação e regressão (CART).
+
+Novamente, ``Introduction to Statistical Learning'' é um ótimo recurso
+para aprender mais.
+\end{frame}
+
+\begin{frame}[fragile]{Random Forests}
+\protect\phantomsection\label{random-forests-1}
+Use o pacote \texttt{randomForest}.
+
+\begin{itemize}
+\tightlist
+\item
+  Especificamos o modelo pela fórmula
+  \texttt{partic\_esc\ \textasciitilde{}\ .} que significa que queremos
+  \texttt{partic\_esc} como resultado e todas as outras variáveis como
+  preditores.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(randomForest)}
+
+\NormalTok{fit\_rf }\OtherTok{\textless{}{-}} \FunctionTok{randomForest}\NormalTok{(partic\_esc }\SpecialCharTok{\textasciitilde{}}\NormalTok{ ., }\AttributeTok{data =}\NormalTok{ df2)}
+\NormalTok{fit\_rf}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}[fragile]{Random Forests}
+\protect\phantomsection\label{random-forests-2}
+\tiny
+
+\begin{verbatim}
+## randomForest 4.7-1.2
+\end{verbatim}
+
+\begin{verbatim}
+## Type rfNews() to see new features/changes/bug fixes.
+\end{verbatim}
+
+\begin{verbatim}
+## 
+## Attaching package: 'randomForest'
+\end{verbatim}
+
+\begin{verbatim}
+## The following object is masked from 'package:dplyr':
+## 
+##     combine
+\end{verbatim}
+
+\begin{verbatim}
+## The following object is masked from 'package:ggplot2':
+## 
+##     margin
+\end{verbatim}
+
+\begin{verbatim}
+## 
+## Call:
+##  randomForest(formula = partic_esc ~ ., data = df2) 
+##                Type of random forest: regression
+##                      Number of trees: 500
+## No. of variables tried at each split: 2
+## 
+##           Mean of squared residuals: 9.653229
+##                     % Var explained: -14.73
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Random Forests}
+\protect\phantomsection\label{random-forests-3}
+Podemos descobrir quais variáveis foram importantes no modelo via:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{)) }\DocumentationTok{\#\# volta para um gráfico por página}
+\FunctionTok{varImpPlot}\NormalTok{(fit\_rf)}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}{Random Forests}
+\protect\phantomsection\label{random-forests-4}
+\pandocbounded{\includegraphics[keepaspectratio]{07_OtherModels_files/figure-beamer/unnamed-chunk-21-1.pdf}}
+\end{frame}
+
+\begin{frame}{Random Forests}
+\protect\phantomsection\label{random-forests-5}
+Podemos ver quais variáveis são as mais importantes no modelo random
+forests. A idade e alienação frequentemente aparecem como importantes
+preditores de participação cívica.
+\end{frame}
+
+\section{Conclusões}\label{conclusuxf5es}
+
+\begin{frame}[fragile]{Conclusões}
+\protect\phantomsection\label{conclusuxf5es-1}
+Embora tenhamos discutido esses métodos apenas brevemente, isso não
+significa que são menos importantes. Pelo contrário, são métodos
+estatísticos essenciais de nível avançado. Esta breve introdução
+esperançosamente ajudou você a saber o que o \texttt{R} é capaz de fazer
+em uma ampla gama de métodos.
+\end{frame}
+
+\end{document}

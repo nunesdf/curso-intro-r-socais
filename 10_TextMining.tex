@@ -1,0 +1,581 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+  10pt,
+  ignorenonframetext,
+]{beamer}
+\newif\ifbibliography
+\usepackage{pgfpages}
+\setbeamertemplate{caption}[numbered]
+\setbeamertemplate{caption label separator}{: }
+\setbeamercolor{caption name}{fg=normal text.fg}
+\beamertemplatenavigationsymbolsempty
+% remove section numbering
+\setbeamertemplate{part page}{
+  \centering
+  \begin{beamercolorbox}[sep=16pt,center]{part title}
+    \usebeamerfont{part title}\insertpart\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{section page}{
+  \centering
+  \begin{beamercolorbox}[sep=12pt,center]{section title}
+    \usebeamerfont{section title}\insertsection\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{subsection page}{
+  \centering
+  \begin{beamercolorbox}[sep=8pt,center]{subsection title}
+    \usebeamerfont{subsection title}\insertsubsection\par
+  \end{beamercolorbox}
+}
+% Prevent slide breaks in the middle of a paragraph
+\widowpenalties 1 10000
+\raggedbottom
+\AtBeginPart{
+  \frame{\partpage}
+}
+\AtBeginSection{
+  \ifbibliography
+  \else
+    \frame{\sectionpage}
+  \fi
+}
+\AtBeginSubsection{
+  \frame{\subsectionpage}
+}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\usetheme[]{metropolis}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Capítulo 10: Introdução ao Text Mining},
+  pdfauthor={Daniel Nunes},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Capítulo 10: Introdução ao Text Mining}
+\author{Daniel Nunes}
+\date{2024}
+\institute{Universidade de Brasília}
+
+\begin{document}
+\frame{\titlepage}
+
+\begin{frame}[allowframebreaks]
+  \setcounter{tocdepth}{3}
+  \tableofcontents
+\end{frame}
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+\section{Introdução}\label{introduuxe7uxe3o}
+
+\begin{frame}{O Que é Text Mining?}
+\protect\phantomsection\label{o-que-uxe9-text-mining}
+\textbf{Text Mining} (Mineração de Texto) é o processo de extrair
+informações e padrões de \textbf{textos não estruturados}.
+
+Na sociologia, podemos usar para analisar:
+
+\begin{itemize}[<+->]
+\tightlist
+\item
+  Discursos políticos
+\item
+  Entrevistas
+\item
+  Publicações em redes sociais
+\item
+  Documentos históricos
+\item
+  Notícias de jornal
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Por Que Aprender Text Mining?}
+\protect\phantomsection\label{por-que-aprender-text-mining}
+\centering
+\Large
+
+\textbf{62,5\% da turma} quer aprender sobre processamento de linguagem
+natural!
+
+\normalsize
+
+\vspace{12pt}
+
+Neste módulo introdutório, vamos:
+
+\begin{enumerate}
+\tightlist
+\item
+  Aprender conceitos básicos
+\item
+  Fazer análise de frequência de palavras
+\item
+  Criar nuvens de palavras
+\item
+  \textbf{Não} entrar em machine learning complexo
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[fragile]{Pacotes Necessários}
+\protect\phantomsection\label{pacotes-necessuxe1rios}
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{install.packages}\NormalTok{(}\StringTok{"tidytext"}\NormalTok{)}
+\FunctionTok{install.packages}\NormalTok{(}\StringTok{"wordcloud"}\NormalTok{)}
+\FunctionTok{install.packages}\NormalTok{(}\StringTok{"tm"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(tidyverse)}
+\FunctionTok{library}\NormalTok{(tidytext)}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\section{Conceitos Básicos}\label{conceitos-buxe1sicos}
+
+\begin{frame}[fragile]{Tokenização}
+\protect\phantomsection\label{tokenizauxe7uxe3o}
+\textbf{Tokenização} é o processo de dividir um texto em unidades
+menores (tokens), geralmente palavras.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Exemplo: um trecho de discurso sobre segurança pública}
+\NormalTok{texto }\OtherTok{\textless{}{-}} \FunctionTok{tibble}\NormalTok{(}
+    \AttributeTok{linha =} \DecValTok{1}\SpecialCharTok{:}\DecValTok{3}\NormalTok{,}
+    \AttributeTok{texto =} \FunctionTok{c}\NormalTok{(}
+        \StringTok{"A violência urbana é um problema que afeta toda a sociedade brasileira."}\NormalTok{,}
+        \StringTok{"Precisamos de políticas públicas efetivas para combater a criminalidade."}\NormalTok{,}
+        \StringTok{"A segurança pública deve ser prioridade do governo federal e estadual."}
+\NormalTok{    )}
+\NormalTok{)}
+\NormalTok{texto}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+# A tibble: 3 x 2
+  linha texto                                                                   
+  <int> <chr>                                                                   
+1     1 A violência urbana é um problema que afeta toda a sociedade brasileira. 
+2     2 Precisamos de políticas públicas efetivas para combater a criminalidade.
+3     3 A segurança pública deve ser prioridade do governo federal e estadual.  
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Tokenizando o Texto}
+\protect\phantomsection\label{tokenizando-o-texto}
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{tokens }\OtherTok{\textless{}{-}}\NormalTok{ texto }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{unnest\_tokens}\NormalTok{(palavra, texto)}
+
+\FunctionTok{head}\NormalTok{(tokens, }\DecValTok{10}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+# A tibble: 10 x 2
+   linha palavra  
+   <int> <chr>    
+ 1     1 a        
+ 2     1 violência
+ 3     1 urbana   
+ 4     1 é        
+ 5     1 um       
+ 6     1 problema 
+ 7     1 que      
+ 8     1 afeta    
+ 9     1 toda     
+10     1 a        
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Contagem de Palavras}
+\protect\phantomsection\label{contagem-de-palavras}
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{tokens }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{count}\NormalTok{(palavra, }\AttributeTok{sort =} \ConstantTok{TRUE}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{head}\NormalTok{(}\DecValTok{10}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+# A tibble: 10 x 2
+   palavra           n
+   <chr>         <int>
+ 1 a                 4
+ 2 afeta             1
+ 3 brasileira        1
+ 4 combater          1
+ 5 criminalidade     1
+ 6 de                1
+ 7 deve              1
+ 8 do                1
+ 9 e                 1
+10 efetivas          1
+\end{verbatim}
+\end{frame}
+
+\section{Stop Words}\label{stop-words}
+
+\begin{frame}[fragile]{O Problema das Stop Words}
+\protect\phantomsection\label{o-problema-das-stop-words}
+Palavras como ``a'', ``o'', ``de'', ``que'' são muito frequentes mas não
+carregam significado analítico. São chamadas de \textbf{stop words}.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Stop words em português}
+\NormalTok{stopwords\_pt }\OtherTok{\textless{}{-}} \FunctionTok{tibble}\NormalTok{(}
+    \AttributeTok{palavra =} \FunctionTok{c}\NormalTok{(}
+        \StringTok{"a"}\NormalTok{, }\StringTok{"o"}\NormalTok{, }\StringTok{"e"}\NormalTok{, }\StringTok{"de"}\NormalTok{, }\StringTok{"que"}\NormalTok{, }\StringTok{"do"}\NormalTok{, }\StringTok{"da"}\NormalTok{, }\StringTok{"em"}\NormalTok{, }\StringTok{"um"}\NormalTok{, }\StringTok{"uma"}\NormalTok{,}
+        \StringTok{"para"}\NormalTok{, }\StringTok{"é"}\NormalTok{, }\StringTok{"com"}\NormalTok{, }\StringTok{"não"}\NormalTok{, }\StringTok{"os"}\NormalTok{, }\StringTok{"as"}\NormalTok{, }\StringTok{"dos"}\NormalTok{, }\StringTok{"das"}\NormalTok{, }\StringTok{"se"}\NormalTok{,}
+        \StringTok{"na"}\NormalTok{, }\StringTok{"por"}\NormalTok{, }\StringTok{"mais"}\NormalTok{, }\StringTok{"ser"}\NormalTok{, }\StringTok{"ao"}\NormalTok{, }\StringTok{"são"}\NormalTok{, }\StringTok{"foi"}\NormalTok{, }\StringTok{"sua"}\NormalTok{, }\StringTok{"seu"}
+\NormalTok{    )}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}[fragile]{Removendo Stop Words}
+\protect\phantomsection\label{removendo-stop-words}
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{tokens\_limpos }\OtherTok{\textless{}{-}}\NormalTok{ tokens }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{anti\_join}\NormalTok{(stopwords\_pt, }\AttributeTok{by =} \StringTok{"palavra"}\NormalTok{)}
+
+\NormalTok{tokens\_limpos }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{count}\NormalTok{(palavra, }\AttributeTok{sort =} \ConstantTok{TRUE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+# A tibble: 20 x 2
+   palavra           n
+   <chr>         <int>
+ 1 afeta             1
+ 2 brasileira        1
+ 3 combater          1
+ 4 criminalidade     1
+ 5 deve              1
+ 6 efetivas          1
+ 7 estadual          1
+ 8 federal           1
+ 9 governo           1
+10 políticas         1
+11 precisamos        1
+12 prioridade        1
+13 problema          1
+14 pública           1
+15 públicas          1
+16 segurança         1
+17 sociedade         1
+18 toda              1
+19 urbana            1
+20 violência         1
+\end{verbatim}
+\end{frame}
+
+\section{Exemplo Prático}\label{exemplo-pruxe1tico}
+
+\begin{frame}[fragile]{Analisando Discursos sobre Violência}
+\protect\phantomsection\label{analisando-discursos-sobre-violuxeancia}
+Vamos criar um corpus maior simulando textos sobre violência e
+segurança:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{glimpse}\NormalTok{(discursos)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Rows: 10
+Columns: 2
+$ id    <int> 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+$ texto <chr> "A violência no Brasil atinge níveis alarmantes e precisamos de ~
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Processando o Corpus}
+\protect\phantomsection\label{processando-o-corpus}
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{corpus\_tokens }\OtherTok{\textless{}{-}}\NormalTok{ discursos }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{unnest\_tokens}\NormalTok{(palavra, texto) }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{anti\_join}\NormalTok{(stopwords\_pt, }\AttributeTok{by =} \StringTok{"palavra"}\NormalTok{)}
+
+\NormalTok{palavras\_freq }\OtherTok{\textless{}{-}}\NormalTok{ corpus\_tokens }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{count}\NormalTok{(palavra, }\AttributeTok{sort =} \ConstantTok{TRUE}\NormalTok{)}
+
+\FunctionTok{head}\NormalTok{(palavras\_freq, }\DecValTok{15}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+# A tibble: 15 x 2
+   palavra         n
+   <chr>       <int>
+ 1 violência       4
+ 2 segurança       3
+ 3 nas             2
+ 4 população       2
+ 5 precisamos      2
+ 6 pública         2
+ 7 alarmantes      1
+ 8 alimenta        1
+ 9 apenas          1
+10 atinge          1
+11 autoridades     1
+12 ação            1
+13 brasil          1
+14 brasileiro      1
+15 carcerário      1
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Visualizando as Palavras Mais Frequentes}
+\protect\phantomsection\label{visualizando-as-palavras-mais-frequentes}
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{palavras\_freq }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{filter}\NormalTok{(n }\SpecialCharTok{\textgreater{}=} \DecValTok{2}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{ggplot}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =} \FunctionTok{reorder}\NormalTok{(palavra, n), }\AttributeTok{y =}\NormalTok{ n, }\AttributeTok{fill =}\NormalTok{ n)) }\SpecialCharTok{+}
+    \FunctionTok{geom\_col}\NormalTok{() }\SpecialCharTok{+}
+    \FunctionTok{coord\_flip}\NormalTok{() }\SpecialCharTok{+}
+    \FunctionTok{labs}\NormalTok{(}
+        \AttributeTok{title =} \StringTok{"Palavras Mais Frequentes nos Discursos"}\NormalTok{,}
+        \AttributeTok{x =} \StringTok{"Palavra"}\NormalTok{, }\AttributeTok{y =} \StringTok{"Frequência"}
+\NormalTok{    ) }\SpecialCharTok{+}
+    \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{10_TextMining_files/figure-beamer/unnamed-chunk-11-1.pdf}}
+\end{frame}
+
+\section{Nuvem de Palavras}\label{nuvem-de-palavras}
+
+\begin{frame}[fragile]{Criando uma Nuvem de Palavras}
+\protect\phantomsection\label{criando-uma-nuvem-de-palavras}
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(wordcloud)}
+
+\NormalTok{palavras\_freq }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{with}\NormalTok{(}\FunctionTok{wordcloud}\NormalTok{(palavra, n,}
+        \AttributeTok{max.words =} \DecValTok{50}\NormalTok{,}
+        \AttributeTok{random.order =} \ConstantTok{FALSE}\NormalTok{,}
+        \AttributeTok{colors =} \FunctionTok{brewer.pal}\NormalTok{(}\DecValTok{8}\NormalTok{, }\StringTok{"Dark2"}\NormalTok{)}
+\NormalTok{    ))}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{10_TextMining_files/figure-beamer/unnamed-chunk-12-1.pdf}}
+\end{frame}
+
+\begin{frame}{Interpretação Sociológica}
+\protect\phantomsection\label{interpretauxe7uxe3o-socioluxf3gica}
+Ao olhar para a nuvem de palavras, pergunte:
+
+\begin{enumerate}[<+->]
+\tightlist
+\item
+  Quais \textbf{temas} emergem com mais frequência?
+\item
+  Existem \textbf{ausências} notáveis (o que \emph{não} é mencionado)?
+\item
+  Como esses termos se relacionam com \textbf{teorias sociológicas}?
+\end{enumerate}
+\end{frame}
+
+\section{Seu Desafio}\label{seu-desafio}
+
+\begin{frame}[fragile]{Exercício}
+\protect\phantomsection\label{exercuxedcio}
+Tente analisar um conjunto de textos sobre um tema de seu interesse:
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Colete textos} (discursos, tweets, notícias)
+\item
+  \textbf{Tokenize} usando \texttt{unnest\_tokens()}
+\item
+  \textbf{Remova stop words} com \texttt{anti\_join()}
+\item
+  \textbf{Visualize} frequências e nuvens de palavras
+\item
+  \textbf{Interprete} os resultados sociologicamente
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Próximos Passos (Avançado)}
+\protect\phantomsection\label{pruxf3ximos-passos-avanuxe7ado}
+Para quem quiser ir além:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Análise de sentimento}: Classificar textos como
+  positivos/negativos
+\item
+  \textbf{n-grams}: Analisar pares ou trios de palavras
+\item
+  \textbf{Topic modeling}: Descobrir tópicos automaticamente (LDA)
+\item
+  \textbf{Word embeddings}: Representações vetoriais de palavras
+\end{itemize}
+
+\textbf{Esses temas avançados requerem mais estudo e não serão cobertos
+neste curso introdutório.}
+\end{frame}
+
+\section{Conclusões}\label{conclusuxf5es}
+
+\begin{frame}{O Que Aprendemos}
+\protect\phantomsection\label{o-que-aprendemos}
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Text mining} permite analisar grandes volumes de texto
+\item
+  \textbf{Tokenização} divide textos em palavras
+\item
+  \textbf{Stop words} precisam ser removidas para análise significativa
+\item
+  \textbf{Frequências} e \textbf{nuvens de palavras} revelam padrões
+\end{enumerate}
+
+\vspace{12pt}
+
+\begin{quote}
+Text mining é uma ferramenta poderosa para sociólogos que trabalham com
+dados qualitativos em larga escala!
+\end{quote}
+\end{frame}
+
+\begin{frame}[fragile]{Recursos Adicionais}
+\protect\phantomsection\label{recursos-adicionais}
+\begin{itemize}
+\tightlist
+\item
+  \href{https://www.tidytextmining.com/}{Text Mining with R} - Livro
+  online gratuito
+\item
+  Pacote \texttt{quanteda} para análises mais avançadas
+\item
+  Corpus de discursos: Dados Abertos da Câmara
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\centering
+\Large
+
+\textbf{Obrigado!}
+
+\normalsize
+
+Dúvidas? Procure o professor após a aula.
+\end{frame}
+
+\end{document}

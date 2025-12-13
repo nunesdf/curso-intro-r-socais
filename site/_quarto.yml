@@ -1,0 +1,105 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "Introdução ao R para Ciências Sociais"
+  description: "Curso introdutório de R voltado para cientistas sociais, com exemplos práticos aplicados à sociologia brasileira."
+  
+  navbar:
+    background: primary
+    search: true
+    left:
+      - text: "Início"
+        href: index.qmd
+      - text: "Módulos"
+        menu:
+          - text: "Visão Geral"
+            href: modulos/index.qmd
+          - text: "---"
+          - text: "Parte I: Fundamentos"
+          - text: "1. O Básico do R"
+            href: modulos/01-basico.qmd
+          - text: "2. Tidyverse"
+            href: modulos/02-tidyverse.qmd
+          - text: "3. Compreendendo Dados"
+            href: modulos/03-compreensao.qmd
+          - text: "---"
+          - text: "Parte II: Análises"
+          - text: "4. Análises Básicas"
+            href: modulos/04-analises.qmd
+          - text: "5. Modelos Lineares Generalizados"
+            href: modulos/05-glm.qmd
+          - text: "6. Modelos Multinível"
+            href: modulos/06-multinivel.qmd
+          - text: "7. Outras Técnicas"
+            href: modulos/07-outras-tecnicas.qmd
+          - text: "---"
+          - text: "Parte III: Avançado"
+          - text: "8. Funções"
+            href: modulos/08-funcoes.qmd
+          - text: "9. Visualização Avançada"
+            href: modulos/09-visualizacao.qmd
+          - text: "10. Text Mining"
+            href: modulos/10-textmining.qmd
+      - text: "Demonstrações"
+        href: demonstracoes/index.qmd
+      - text: "Recursos"
+        menu:
+          - text: "🚀 Início Rápido"
+            href: recursos/inicio-rapido.qmd
+          - text: "🔧 Setup Completo"
+            href: recursos/setup-completo.qmd
+          - text: "---"
+          - text: "Downloads"
+            href: recursos/downloads.qmd
+          - text: "Exercícios"
+            href: recursos/exercicios.qmd
+          - text: "Glossário"
+            href: recursos/glossario.qmd
+          - text: "FAQ"
+            href: recursos/faq.qmd
+          - text: "Links Úteis"
+            href: recursos/links.qmd
+      - text: "Sobre"
+        href: sobre.qmd
+    
+    right:
+      - icon: github
+        href: https://github.com/leomartinsjf/intro-r-ciencias-sociais
+  
+  page-footer:
+    center: |
+      Universidade de Brasília | Dezembro 2025<br>
+      Licença [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    css: styles.css
+    toc: true
+    toc-depth: 3
+    code-fold: false
+    code-tools: true
+    code-copy: true
+    highlight-style: github
+    smooth-scroll: true
+
+execute:
+  echo: true
+  warning: false
+  message: false
+  cache: true
+  freeze: auto
+
+knitr:
+  opts_chunk:
+    comment: "#>"
+    fig.align: center
+    fig.width: 7
+    fig.height: 5
+    out.width: "90%"
+
+lang: pt-BR

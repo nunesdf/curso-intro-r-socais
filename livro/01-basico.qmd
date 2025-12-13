@@ -1,0 +1,3 @@
+# O Básico {#sec-basico}
+
+{{< include ../_shared/capitulos/01-basico.qmd >}}

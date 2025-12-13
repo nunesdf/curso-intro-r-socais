@@ -1,0 +1,185 @@
+---
+title: "Tópicos Diversos"
+author: "Daniel Nunes"
+date: "Dezembro 2025"
+institute: "Universidade de Brasília"
+fontsize: 10pt
+output:
+  beamer_presentation:
+    theme: "metropolis"
+    latex_engine: xelatex
+    toc: true
+    fig_width: 4
+    fig_height: 3
+    fig_caption: true
+    df_print: default
+    keep_tex: true
+    incremental: false
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Introdução
+## Boa Citação
+
+> "Todos os jovens descolados usam R."
+>
+> --- Anônimo
+
+## Introdução
+Precisamos cobrir alguns tópicos adicionais, bem como revisar alguns tópicos:
+
+1. Loops (Exemplos Mais Concretos)
+2. RMarkdown
+3. Encontrando Pacotes Relevantes
+4. Resumo de Modelagem
+5. Quiz Final
+
+# Loops
+## Loops
+
+Esta é uma ferramenta muito importante para usar na limpeza de dados.
+
+\vspace{25pt}
+
+##### Exemplo: Você tem `999` como placeholder em todo o seu conjunto de dados. Como você pode rapidamente mudar esses para `NA`?
+
+## Loops
+Aqui está uma maneira:
+```{r, eval=FALSE}
+library(furniture)
+df[] <- lapply(df, washer, 999)
+```
+
+E outra:
+```{r, eval=FALSE}
+df[] <- lapply(df, function(x) ifelse(x == 999, NA, x))
+```
+
+\vspace{20pt}
+
+Nota: o `[]` depois do `df` força o `lapply()` a manter em um data.frame :)
+
+## Loops
+##### Outro exemplo: Você precisa recodificar a 5ª, 10ª, e 20ª até 30ª variáveis. Como você pode fazer isso com um loop?
+
+## Loops
+Aqui está uma maneira:
+```{r, eval=FALSE}
+library(forcats)
+df[, c(5,10,20:30)] <- lapply(df[, c(5,10,20:30)], fct_recode, 1 = "5", 2 = "4", 4 = "2", 5 = "1")
+```
+
+E outra:
+```{r, eval=FALSE}
+library(forcats)
+for (i in c(5,10,20:30)){
+  df[, i] = fct_recode(df[, i], 1 = "5", 2 = "4", 4 = "2", 5 = "1")
+}
+```
+
+# RMarkdown
+## RMarkdown
+
+Muito a fazer! Mas foque no básico :)
+
+1. A chave para a coisa toda é que você pode usar texto regular e código `R` juntos.
+2. Os `R chunks` são muito flexíveis para que você geralmente consiga os resultados do jeito que quer.
+3. Markdown é uma linguagem de marcação, mas não é WYSIWYG.[^1] Porém, você sempre pode renderizar para ver como está ficando.
+4. Pratique com ele. Experimente coisas.
+
+[^1]: What You See Is What You Get (O Que Você Vê É O Que Você Obtém)
+
+## RMarkdown
+O texto pode ser qualquer texto que você normalmente colocaria em um documento.
+
+Os chunks de código podem ser qualquer código `R` funcionando.
+
+Confira os links a seguir para mais informações: 
+
+1. [RStudio e RMarkdown](http://rmarkdown.rstudio.com/lesson-1.html)
+2. [Bom Tutorial no Youtube](https://www.youtube.com/watch?v=DNS7i2m4sB0)
+3. [Outro Tutorial Bom e Mais Detalhado](https://www.youtube.com/watch?v=cWJzjHh_3kk)
+
+# Encontrando Pacotes Relevantes
+## Encontrando Pacotes Relevantes
+
+Muito disso resulta de duas coisas:
+
+1. Experiência: você encontra pacotes que gosta e confia ao longo do tempo
+2. Google: Os principais resultados no Google frequentemente são bons (pelo menos bem usados).
+
+## Encontrando o Alpha de Cronbach
+
+Exemplo de como encontrar um pacote para o alpha de Cronbach.
+
+# Resumo de Modelagem
+## Resumo de Modelagem
+
+Queria fornecer a você um resumo rápido de pacotes e funções necessários para diferentes tipos de modelo. 
+
+```{r, echo=FALSE}
+modelos = cbind("Modelo" = c("Teste t", "ANOVA", "Linear", "Logística", "Poisson", "GEE", "Efeitos Mistos (MLM)", "SEM"),
+               "Pacote" = c("", "", "", "", "", "gee ou geepack", "lme4", "lavaan"),
+               "Função" = c("t.test()", "aov()", "lm()", "glm() com 'binomial'", "glm() com 'poisson'", "gee() ou geeglm()", "lmer()", "sem() ou cfa()"))
+knitr::kable(modelos)
+```
+
+
+
+# Quiz Final
+## Quiz Final
+
+Vamos ver se você está confortável com os seguintes cenários/linhas de código.
+
+## 1. Manipulação de Dados
+
+Você quer fazer três coisas:
+
+1. Criar uma variável binária de alienação baseada no nível da variável contínua de alienação (acima de um valor de 15),
+2. Filtrar aqueles que têm baixa alienação (nível 0 da nova variável de alienação),
+3. Encontrar a média, desvio padrão e amplitude da variável de participação por sexo.
+
+## 2. Remodelar Isso
+
+Seus dados estão em formato largo. É um conjunto de dados longitudinal, com duas observações por indivíduo. Quais passos você toma para remodelá-lo em formato longo?
+
+## 3. Visualizar Isso
+
+Seus dados estão novamente em formato largo. É longitudinal, com duas observações por indivíduo.
+
+Você quer criar:
+
+1. Um gráfico de dispersão comparando alienação e participação na onda um,
+2. Um gráfico de linha mostrando as médias de participação por sexo em cada ponto de tempo,
+3. Alguém te manda o seguinte código e você quer saber o que ele faz.
+
+```{r, eval=FALSE}
+ggplot(df, aes(x = Sexo, y = Participacao, color = Sexo)) +
+  geom_boxplot() +
+  scale_color_manual(values = c("red", "nao_vermelho")) +
+  theme(legend.position = "bottom")
+```
+
+
+## 4. Mostre Suas Habilidades (i.e. Modelagem)
+
+Se você tem dados de medidas repetidas, em qual formato seus dados precisam estar para analisá-los com RM-ANOVA ou Efeitos Mistos?
+
+## 5. RMarkdown
+
+Como você cria um novo arquivo `rmarkdown`?
+
+Em `rmarkdown`, como você pode inserir sintaxe r inline?
+
+
+# Considerações Finais
+## Obrigado!
+
+Obrigado por participar. Espero que este tenha sido um ótimo começo para você usar `R` ao longo da sua carreira. 
+
+Me avise se eu puder ajudar no futuro com coisas relacionadas a `R` ou estatística.
+
+

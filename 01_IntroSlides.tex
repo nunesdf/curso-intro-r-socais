@@ -1,0 +1,804 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+  ignorenonframetext,
+]{beamer}
+\newif\ifbibliography
+\usepackage{pgfpages}
+\setbeamertemplate{caption}[numbered]
+\setbeamertemplate{caption label separator}{: }
+\setbeamercolor{caption name}{fg=normal text.fg}
+\beamertemplatenavigationsymbolsempty
+% remove section numbering
+\setbeamertemplate{part page}{
+  \centering
+  \begin{beamercolorbox}[sep=16pt,center]{part title}
+    \usebeamerfont{part title}\insertpart\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{section page}{
+  \centering
+  \begin{beamercolorbox}[sep=12pt,center]{section title}
+    \usebeamerfont{section title}\insertsection\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{subsection page}{
+  \centering
+  \begin{beamercolorbox}[sep=8pt,center]{subsection title}
+    \usebeamerfont{subsection title}\insertsubsection\par
+  \end{beamercolorbox}
+}
+% Prevent slide breaks in the middle of a paragraph
+\widowpenalties 1 10000
+\raggedbottom
+\AtBeginPart{
+  \frame{\partpage}
+}
+\AtBeginSection{
+  \ifbibliography
+  \else
+    \frame{\sectionpage}
+  \fi
+}
+\AtBeginSubsection{
+  \frame{\subsectionpage}
+}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\usetheme[]{metropolis}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Capítulo 1: O Básico},
+  pdfauthor={Daniel Nunes},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Capítulo 1: O Básico}
+\author{Daniel Nunes}
+\date{Dezembro 2025}
+\institute{Universidade de Brasília}
+
+\begin{document}
+\frame{\titlepage}
+
+\begin{frame}[allowframebreaks]
+  \setcounter{tocdepth}{3}
+  \tableofcontents
+\end{frame}
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+\section{Introdução}\label{introduuxe7uxe3o}
+
+\begin{frame}
+\centerline{\includegraphics[height=1.5in]{Figures/Rlogo.png} \text{  \LARGE e    }
+\includegraphics[height=1.5in]{Figures/RStudio_logo.png}}
+
+\vspace{6pt}
+\centering
+
+Este curso usará R e RStudio para mostrar como o R pode tornar vários
+aspectos da sua pesquisa mais simples, mais reproduzíveis e mais
+replicáveis.
+\end{frame}
+
+\begin{frame}{RStudio}
+\protect\phantomsection\label{rstudio}
+\centerline{\includegraphics[height=2.75in]{Figures/FourPanes.png}}
+\end{frame}
+
+\begin{frame}{Tipos de Dados, Objetos e Mais}
+\protect\phantomsection\label{tipos-de-dados-objetos-e-mais}
+Neste capítulo vamos discutir:
+
+\begin{itemize}[<+->]
+\tightlist
+\item
+  tipos de dados e objetos,
+\item
+  importação de dados, e
+\item
+  salvamento de dados.
+\end{itemize}
+
+\emph{Esses aspectos do R, embora talvez mundanos, são importantes para:
+1) Manipulação de dados, 2) Modelagem, e 3) Saída de resultados.}
+\end{frame}
+
+\section{Objetos}\label{objetos}
+
+\begin{frame}{Objetos Físicos}
+\protect\phantomsection\label{objetos-fuxedsicos}
+\textbf{Por Exemplo:}
+
+\vspace{6pt}
+\centerline{\includegraphics[height=2in]{Figures/table_forest.jpg}}
+
+\begin{itemize}
+\tightlist
+\item
+  Uma mesa é ótima para comer, escrever e razoável para sentar.
+\item
+  Mas é péssima para te levar de São Paulo a Salvador.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Objetos Virtuais}
+\protect\phantomsection\label{objetos-virtuais}
+Da mesma forma, objetos em \texttt{R} são úteis para algumas coisas e
+não para outras. Objetos são como interagimos com os dados, os
+analisamos e geramos saídas.
+
+Vamos discutir os objetos mais importantes para trabalhar com dados:
+
+\begin{itemize}[<+->]
+\tightlist
+\item
+  Vetores
+\item
+  Data Frames
+\item
+  Listas
+\end{itemize}
+\end{frame}
+
+\section{Tipos de Dados: Vetores}\label{tipos-de-dados-vetores}
+
+\begin{frame}[fragile]{\texttt{numeric}}
+\protect\phantomsection\label{numeric}
+\texttt{numeric} é um vetor com números.\footnote<.->[frame]{a função
+  \texttt{c()} ``cola'' os números (ou qualquer coisa entre parênteses)
+  juntos} Pode ser números inteiros (ou seja, \texttt{integer}) ou
+qualquer número real (ou seja, \texttt{double}). Abaixo temos um
+\texttt{double}.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{x }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\FloatTok{10.1}\NormalTok{, }\FloatTok{2.1}\NormalTok{, }\FloatTok{4.6}\NormalTok{, }\FloatTok{2.3}\NormalTok{, }\FloatTok{8.9}\NormalTok{)}
+\NormalTok{x}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 10.1  2.1  4.6  2.3  8.9
+\end{verbatim}
+
+Aqui, x é o chamado ``apontador'' deste vetor. Então, ao digitar o nome
+do objeto, podemos ver seu conteúdo.
+\end{frame}
+
+\begin{frame}[fragile]{\texttt{character}}
+\protect\phantomsection\label{character}
+Um vetor \texttt{character} é essencialmente apenas letras ou palavras.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{ch }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}
+  \StringTok{"Acho isso ótimo."}\NormalTok{,}
+  \StringTok{"Eu sugeriria que você aprendesse R."}\NormalTok{,}
+  \StringTok{"Você parece bem inteligente."}
+\NormalTok{)}
+\NormalTok{ch}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] "Acho isso ótimo."                    "Eu sugeriria que você aprendesse R."
+[3] "Você parece bem inteligente."       
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{\texttt{factor}}
+\protect\phantomsection\label{factor}
+Um \texttt{factor} é um vetor especial em \texttt{R} para variáveis
+categóricas. Na verdade, é armazenado como números, mas podemos dar
+rótulos.\footnote<.->[frame]{Note que antes de usarmos a função
+  \texttt{factor()}, o objeto classe era apenas \texttt{numeric}. Uma
+  vez que dissemos que era um ``factor'', o \texttt{R} o trata como
+  categórico.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{classe }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{3}\NormalTok{, }\DecValTok{2}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{2}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{3}\NormalTok{, }\DecValTok{4}\NormalTok{, }\DecValTok{2}\NormalTok{)}
+\NormalTok{classe }\OtherTok{\textless{}{-}} \FunctionTok{factor}\NormalTok{(classe,}
+  \AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}
+    \StringTok{"baixa"}\NormalTok{, }\StringTok{"media\_baixa"}\NormalTok{,}
+    \StringTok{"media\_alta"}\NormalTok{, }\StringTok{"alta"}
+\NormalTok{  )}
+\NormalTok{)}
+\NormalTok{classe}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+ [1] baixa       media_alta  media_baixa baixa       baixa       media_baixa
+ [7] baixa       media_alta  alta        media_baixa
+Levels: baixa media_baixa media_alta alta
+\end{verbatim}
+\end{frame}
+
+\section{Tipos de Dados: Data Frames e
+Listas}\label{tipos-de-dados-data-frames-e-listas}
+
+\begin{frame}[fragile]{Data Frames}
+\protect\phantomsection\label{data-frames}
+O \texttt{data.frame} é o tipo de dados mais importante para a maioria
+dos projetos.\footnote<.->[frame]{Podemos fazer bastante coisa com o
+  \texttt{data.frame} que chamamos de \texttt{df}. (Novamente,
+  poderíamos ter chamado de qualquer coisa, embora eu recomende nomes
+  curtos.)}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{df }\OtherTok{\textless{}{-}} \FunctionTok{data.frame}\NormalTok{(}
+  \StringTok{"A"} \OtherTok{=} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{2}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{4}\NormalTok{, }\DecValTok{3}\NormalTok{),}
+  \StringTok{"B"} \OtherTok{=} \FunctionTok{c}\NormalTok{(}\FloatTok{1.4}\NormalTok{, }\FloatTok{2.1}\NormalTok{, }\FloatTok{4.6}\NormalTok{, }\FloatTok{2.0}\NormalTok{, }\FloatTok{8.2}\NormalTok{),}
+  \StringTok{"C"} \OtherTok{=} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{)}
+\NormalTok{)}
+\NormalTok{df}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+  A   B C
+1 1 1.4 0
+2 2 2.1 0
+3 1 4.6 1
+4 4 2.0 1
+5 3 8.2 1
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Data Frames}
+\protect\phantomsection\label{data-frames-1}
+Se ``A'' e ``C'' são fatores, podemos dizer ao \texttt{R} assim:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{df}\SpecialCharTok{$}\NormalTok{A }\OtherTok{\textless{}{-}} \FunctionTok{factor}\NormalTok{(df}\SpecialCharTok{$}\NormalTok{A, }\AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}
+  \StringTok{"nivel1"}\NormalTok{, }\StringTok{"nivel2"}\NormalTok{,}
+  \StringTok{"nivel3"}\NormalTok{, }\StringTok{"nivel4"}
+\NormalTok{))}
+\NormalTok{df}\SpecialCharTok{$}\NormalTok{C }\OtherTok{\textless{}{-}} \FunctionTok{factor}\NormalTok{(df}\SpecialCharTok{$}\NormalTok{C, }\AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Masculino"}\NormalTok{, }\StringTok{"Feminino"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+No código acima, o \texttt{\$} acessa o \texttt{df} para pegar uma
+variável (ou seja, coluna).
+\end{frame}
+
+\begin{frame}[fragile]{Data Frames}
+\protect\phantomsection\label{data-frames-2}
+O código a seguir faz exatamente a mesma coisa:\footnote<.->[frame]{Existem
+  diferenças muito pequenas, mas realmente não são importantes aqui.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{df[[}\StringTok{"A"}\NormalTok{]] }\OtherTok{\textless{}{-}} \FunctionTok{factor}\NormalTok{(df}\SpecialCharTok{$}\NormalTok{A, }\AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}
+  \StringTok{"nivel1"}\NormalTok{, }\StringTok{"nivel2"}\NormalTok{,}
+  \StringTok{"nivel3"}\NormalTok{, }\StringTok{"nivel4"}
+\NormalTok{))}
+\NormalTok{df[[}\StringTok{"C"}\NormalTok{]] }\OtherTok{\textless{}{-}} \FunctionTok{factor}\NormalTok{(df}\SpecialCharTok{$}\NormalTok{C, }\AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Masculino"}\NormalTok{, }\StringTok{"Feminino"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+e também o seguinte:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{df[, }\StringTok{"A"}\NormalTok{] }\OtherTok{\textless{}{-}} \FunctionTok{factor}\NormalTok{(df}\SpecialCharTok{$}\NormalTok{A, }\AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}
+  \StringTok{"nivel1"}\NormalTok{, }\StringTok{"nivel2"}\NormalTok{,}
+  \StringTok{"nivel3"}\NormalTok{, }\StringTok{"nivel4"}
+\NormalTok{))}
+\NormalTok{df[, }\StringTok{"C"}\NormalTok{] }\OtherTok{\textless{}{-}} \FunctionTok{factor}\NormalTok{(df}\SpecialCharTok{$}\NormalTok{C, }\AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Masculino"}\NormalTok{, }\StringTok{"Feminino"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}[fragile]{Data Frames}
+\protect\phantomsection\label{data-frames-3}
+No slide anterior:
+
+\begin{itemize}[<+->]
+\tightlist
+\item
+  \texttt{df{[}{[}"A"{]}{]}} pega a variável \texttt{A} assim como
+  \texttt{df\$A}. O último exemplo mostra que podemos pegar tanto
+  colunas quanto linhas.
+\item
+  Em \texttt{df{[},\ "C"{]}} temos um espaço antes da vírgula. Funciona
+  assim: \texttt{df{[}linhas,\ colunas{]}}.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{df[}\DecValTok{1}\SpecialCharTok{:}\DecValTok{3}\NormalTok{, }\StringTok{"A"}\NormalTok{]}
+\NormalTok{df[}\DecValTok{1}\SpecialCharTok{:}\DecValTok{3}\NormalTok{, }\DecValTok{1}\NormalTok{]}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}[<+->]
+\tightlist
+\item
+  Ambas as linhas do código acima pegam as linhas 1 a 3 e a coluna
+  ``A''.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Data Frames}
+\protect\phantomsection\label{data-frames-4}
+Finalmente, podemos combinar a função \texttt{c()} para pegar diferentes
+linhas e colunas. Para pegar as linhas 1 e 5 e as colunas ``B'' e ``C''
+você pode fazer o seguinte:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{df[}\FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{5}\NormalTok{), }\FunctionTok{c}\NormalTok{(}\StringTok{"B"}\NormalTok{, }\StringTok{"C"}\NormalTok{)]}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}[fragile]{Algumas Funções para Data Frames}
+\protect\phantomsection\label{algumas-funuxe7uxf5es-para-data-frames}
+\emph{Obter os nomes das variáveis:}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{names}\NormalTok{(df)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] "A" "B" "C"
+\end{verbatim}
+
+\emph{Saber que tipo de variável é:}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{class}\NormalTok{(df}\SpecialCharTok{$}\NormalTok{A)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] "factor"
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Algumas Funções para Data Frames}
+\protect\phantomsection\label{algumas-funuxe7uxf5es-para-data-frames-1}
+\emph{Obter estatísticas resumidas rápidas para cada variável:}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{summary}\NormalTok{(df)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+      A           B                C    
+ nivel1:2   Min.   :1.40   Masculino:2  
+ nivel2:1   1st Qu.:2.00   Feminino :3  
+ nivel3:1   Median :2.10                
+ nivel4:1   Mean   :3.66                
+            3rd Qu.:4.60                
+            Max.   :8.20                
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Algumas Funções para Data Frames}
+\protect\phantomsection\label{algumas-funuxe7uxf5es-para-data-frames-2}
+\emph{Obter as primeiras 10 linhas dos seus dados:}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{head}\NormalTok{(df, }\AttributeTok{n =} \DecValTok{10}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+       A   B         C
+1 nivel1 1.4 Masculino
+2 nivel2 2.1 Masculino
+3 nivel1 4.6  Feminino
+4 nivel4 2.0  Feminino
+5 nivel3 8.2  Feminino
+\end{verbatim}
+\end{frame}
+
+\section{Importando Dados}\label{importando-dados}
+
+\begin{frame}[fragile]{Importe, Não Digite}
+\protect\phantomsection\label{importe-nuxe3o-digite}
+Na maioria das vezes você vai querer importar dados para o \texttt{R} ao
+invés de digitá-los manualmente linha por linha, variável por variável.
+
+Existem algumas formas embutidas para importar muitos tipos de dados
+delimitados\footnote<.->[frame]{O delimitador é o que separa os pedaços
+  de dados.} (ex: delimitado por vírgula--também chamado CSV, delimitado
+por tabulação, delimitado por espaço). Outros
+\textbf{pacotes}\footnote<.->[frame]{Um pacote é uma extensão do
+  \texttt{R} que te dá mais funções--habilidades--para trabalhar com
+  dados. Qualquer pessoa pode escrever um pacote, embora para colocá-lo
+  no Comprehensive R Archive Network (CRAN) ele precisa ser verificado
+  em grande medida. Na verdade, após alguma prática, você poderia
+  escrever um pacote para ajudar a fazer seu trabalho mais facilmente.}
+foram desenvolvidos para ajudar com isso também.
+\end{frame}
+
+\begin{frame}{Nota Importante sobre Importação}
+\protect\phantomsection\label{nota-importante-sobre-importauxe7uxe3o}
+Quando você importa dados para o R, ele não faz nada com o arquivo de
+dados (a menos que você peça). Então, você pode brincar com ele no R,
+mudar sua forma, fazer subconjuntos, e o que mais quiser sem destruir ou
+mesmo modificar os dados originais.
+
+Note que os slides que discutem \textbf{salvando dados} mostram como
+você pode sobrescrever (não recomendado) ou salvar arquivos de dados
+adicionais.
+\end{frame}
+
+\begin{frame}[fragile]{Importando Dados}
+\protect\phantomsection\label{importando-dados-1}
+O primeiro, se for um arquivo de dados do \texttt{R} na forma
+\texttt{.rda} ou \texttt{.RData}, simplesmente use:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{load}\NormalTok{(}\StringTok{"arquivo.rda"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+Note que você não atribui isso a um nome como \texttt{df}. Ao invés
+disso, ele carrega quaisquer objetos R que foram salvos nele.
+\end{frame}
+
+\begin{frame}[fragile]{Arquivos Delimitados}
+\protect\phantomsection\label{arquivos-delimitados}
+A maioria dos arquivos delimitados são salvos como \texttt{.csv},
+\texttt{.txt} ou \texttt{.dat}. Desde que você saiba o delimitador, este
+processo é fácil.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DocumentationTok{\#\# para csv}
+\NormalTok{df }\OtherTok{\textless{}{-}} \FunctionTok{read.table}\NormalTok{(}\StringTok{"arquivo.csv"}\NormalTok{, }\AttributeTok{sep =} \StringTok{","}\NormalTok{, }\AttributeTok{header =} \ConstantTok{TRUE}\NormalTok{)}
+\DocumentationTok{\#\# para delimitado por tabulação}
+\NormalTok{df }\OtherTok{\textless{}{-}} \FunctionTok{read.table}\NormalTok{(}\StringTok{"arquivo.txt"}\NormalTok{, }\AttributeTok{sep =} \StringTok{"}\SpecialCharTok{\textbackslash{}t}\StringTok{"}\NormalTok{, }\AttributeTok{header =} \ConstantTok{TRUE}\NormalTok{)}
+\DocumentationTok{\#\# para delimitado por espaço}
+\NormalTok{df }\OtherTok{\textless{}{-}} \FunctionTok{read.table}\NormalTok{(}\StringTok{"arquivo.txt"}\NormalTok{, }\AttributeTok{sep =} \StringTok{" "}\NormalTok{, }\AttributeTok{header =} \ConstantTok{TRUE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+O argumento \texttt{sep} diz à função qual tipo de delimitador os dados
+têm e \texttt{header} diz ao \texttt{R} se a primeira linha contém os
+nomes das variáveis.
+
+\small
+
+Note que no final das linhas você vê que eu deixei um
+\textbf{comentário} usando \texttt{\#}. Qualquer coisa após um
+\texttt{\#} não é lida pelo computador; é apenas para nós humanos.
+\end{frame}
+
+\begin{frame}[fragile]{Outros Formatos de Dados}
+\protect\phantomsection\label{outros-formatos-de-dados}
+Dados de outros softwares estatísticos como SAS, SPSS ou Stata também
+são fáceis de colocar no \texttt{R}. Vamos usar dois pacotes poderosos:
+
+\begin{enumerate}
+\tightlist
+\item
+  \texttt{haven}
+\item
+  \texttt{foreign}
+\end{enumerate}
+
+Para instalar, simplesmente execute:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{install.packages}\NormalTok{(}\StringTok{"nome\_do\_pacote"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+Isso só precisa ser executado uma vez em um computador. Então, para
+usá-lo em uma única sessão do \texttt{R} (isto é, desde quando você abre
+o \texttt{R} até quando você o fecha) execute:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(nome\_do\_pacote)}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}[fragile]{Outros Formatos de Dados}
+\protect\phantomsection\label{outros-formatos-de-dados-1}
+Usando esses pacotes, vou mostrar maneiras simples de trazer seus dados
+de outros formatos.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(haven)}
+\DocumentationTok{\#\# para dados do Stata}
+\NormalTok{df }\OtherTok{\textless{}{-}} \FunctionTok{read\_dta}\NormalTok{(}\StringTok{"arquivo.dta"}\NormalTok{)}
+\DocumentationTok{\#\# para dados do SPSS}
+\NormalTok{df }\OtherTok{\textless{}{-}} \FunctionTok{read\_spss}\NormalTok{(}\StringTok{"arquivo.sav"}\NormalTok{)}
+\DocumentationTok{\#\# para este tipo de arquivo SAS}
+\NormalTok{df }\OtherTok{\textless{}{-}} \FunctionTok{read\_sas}\NormalTok{(}\StringTok{"arquivo.sas7bdat"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(foreign)}
+\DocumentationTok{\#\# para arquivos de exportação SAS}
+\NormalTok{df }\OtherTok{\textless{}{-}} \FunctionTok{read.xport}\NormalTok{(}\StringTok{"arquivo.xpt"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}{Dados e Dúvidas}
+\protect\phantomsection\label{dados-e-duxfavidas}
+Se você tem outro tipo de arquivo de dados para importar, ajudas online
+encontradas em sites como www.stackoverflow.com e www.r-bloggers.com
+frequentemente têm a solução.
+\end{frame}
+
+\section{Salvando Dados}\label{salvando-dados}
+
+\begin{frame}[fragile]{Salvando Dados}
+\protect\phantomsection\label{salvando-dados-1}
+Finalmente, existem muitas maneiras de salvar dados. A maioria das
+funções \texttt{read...} tem uma função \texttt{write...}
+correspondente.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DocumentationTok{\#\# para criar um arquivo de dados CSV}
+\FunctionTok{write.table}\NormalTok{(df, }\AttributeTok{file =} \StringTok{"arquivo.csv"}\NormalTok{, }\AttributeTok{sep =} \StringTok{","}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}[fragile]{Salvando Dados}
+\protect\phantomsection\label{salvando-dados-2}
+O \texttt{R} automaticamente salva dados ausentes como \texttt{NA} já
+que é isso que ele é no \texttt{R}. Mas frequentemente quando escrevemos
+um arquivo CSV, podemos querer que seja em branco ou algum outro valor.
+Se esse for o caso, podemos adicionar outro argumento
+\texttt{na\ =\ "\ "} após o argumento sep.
+\end{frame}
+
+\begin{frame}[fragile]{Menu de Ajuda no R}
+\protect\phantomsection\label{menu-de-ajuda-no-r}
+Se você tiver dúvidas sobre os argumentos específicos que uma certa
+função tem, você pode simplesmente executar:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{?nome\_da\_funcao}
+\end{Highlighting}
+\end{Shaded}
+
+Então, se você estava curioso sobre os diferentes argumentos em
+\texttt{write.table} simplesmente execute: \texttt{?write.table}. No
+painel com os arquivos, gráficos, pacotes, etc., um documento aparecerá
+para te dar mais informações.
+\end{frame}
+
+\section{Conclusões}\label{conclusuxf5es}
+
+\begin{frame}[fragile]{R é feito para você}
+\protect\phantomsection\label{r-uxe9-feito-para-vocuxea}
+\begin{itemize}
+\tightlist
+\item
+  O \texttt{R} é projetado para ser flexível e fazer praticamente
+  qualquer coisa com dados que você precisará fazer como pesquisador.
+\item
+  Com este capítulo dominado, você agora pode ler código básico em
+  \texttt{R}, importar e salvar seus dados.
+\item
+  O próximo capítulo introduzirá o ``tidyverse'' de métodos que podem te
+  ajudar a juntar, remodelar, resumir, agrupar e muito mais.
+\end{itemize}
+\end{frame}
+
+\section{Erros Comuns (e como
+resolvê-los)}\label{erros-comuns-e-como-resolvuxea-los}
+
+\begin{frame}[fragile]{Os 5 Erros Mais Frequentes}
+\protect\phantomsection\label{os-5-erros-mais-frequentes}
+Como 100\% da turma está começando agora, é \textbf{normal} cometer
+erros! Aqui estão os mais comuns:
+
+\begin{enumerate}[<+->]
+\tightlist
+\item
+  \texttt{Error:\ object\ \textquotesingle{}x\textquotesingle{}\ not\ found}
+  - você não criou o objeto ainda
+\item
+  \texttt{Error:\ unexpected\ \textquotesingle{})\textquotesingle{}\ in\ "..."}
+  - parênteses desbalanceados
+\item
+  \texttt{Error:\ could\ not\ find\ function} - pacote não carregado
+\item
+  \texttt{Error\ in\ file(file,\ "rt")} - arquivo não encontrado
+\item
+  Nada acontece - você esqueceu de executar o código!
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[fragile]{Erro 1: Objeto Não Encontrado}
+\protect\phantomsection\label{erro-1-objeto-nuxe3o-encontrado}
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Isso vai dar erro porque \textquotesingle{}y\textquotesingle{} não existe}
+\FunctionTok{print}\NormalTok{(y)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Error: object 'y' not found
+\end{verbatim}
+
+\textbf{Solução:} Verifique se você executou a linha que cria o objeto
+antes de usá-lo.
+\end{frame}
+
+\begin{frame}[fragile]{Erro 2: Parênteses Desbalanceados}
+\protect\phantomsection\label{erro-2-paruxeanteses-desbalanceados}
+\begin{verbatim}
+# ERRADO - falta fechar parênteses
+c(1, 2, 3
+
+# CERTO  
+c(1, 2, 3)
+\end{verbatim}
+
+\textbf{Dica:} O RStudio destaca parênteses correspondentes. Se um
+parêntese ficar vermelho, está faltando o par!
+\end{frame}
+
+\begin{frame}[fragile]{Erro 3: Pacote Não Carregado}
+\protect\phantomsection\label{erro-3-pacote-nuxe3o-carregado}
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Isso dá erro se o pacote não foi carregado}
+\CommentTok{\# read\_csv("arquivo.csv")}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Solução:} Sempre carregue o pacote com \texttt{library()} antes
+de usar suas funções.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(readr) }\CommentTok{\# Carrega o pacote primeiro}
+\FunctionTok{read\_csv}\NormalTok{(}\StringTok{"arquivo.csv"}\NormalTok{) }\CommentTok{\# Agora funciona!}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}[fragile]{Erro 4: Arquivo Não Encontrado}
+\protect\phantomsection\label{erro-4-arquivo-nuxe3o-encontrado}
+Este erro acontece quando o R não consegue encontrar o arquivo no
+caminho especificado.
+
+\textbf{Soluções:}
+
+\begin{enumerate}
+\tightlist
+\item
+  Use \texttt{getwd()} para ver em qual pasta o R está olhando
+\item
+  Use \texttt{setwd("caminho/para/pasta")} para mudar a pasta
+\item
+  Ou use o caminho completo do arquivo
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{getwd}\NormalTok{() }\CommentTok{\# Mostra a pasta atual}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}[fragile]{Dica de Ouro: Console vs.~Script}
+\protect\phantomsection\label{dica-de-ouro-console-vs.-script}
+\centering
+\Large
+
+\textbf{Console:} Execute código rapidamente (não salva)
+
+\textbf{Script (.R ou .Rmd):} Salve seu trabalho!
+
+\normalsize
+
+\vspace{12pt}
+
+Sempre escreva seu código em um script e execute com \texttt{Ctrl+Enter}
+(Windows/Linux) ou \texttt{Cmd+Enter} (Mac).
+\end{frame}
+
+\begin{frame}
+\centerline{\includegraphics[height=3.9in]{Figures/Navajo_arch.jpg}}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,347 @@
+---
+title: "Capítulo 6: Modelagem Multinível"
+author: "Daniel Nunes"
+date: "Dezembro 2025"
+institute: "Universidade de Brasília"
+fontsize: 11pt
+output:
+  beamer_presentation:
+    theme: "metropolis"
+    latex_engine: xelatex
+    toc: true
+    fig_width: 4.5
+    fig_height: 3.5
+    fig_caption: true
+    df_print: default
+    keep_tex: true
+    incremental: false
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r, echo=FALSE, warning=FALSE, message=FALSE}
+## Executar mas não mostrar
+## Preparando dados sociológicos simulados
+library(furniture)
+library(tidyverse)
+
+set.seed(123)
+n <- 500
+
+df <- data.frame(
+  id = 1:n,
+  idade = sample(18:80, n, replace = TRUE),
+  raca = sample(c(1, 2, 3, 4, 5), n, replace = TRUE, prob = c(0.45, 0.10, 0.35, 0.08, 0.02)),
+  renda = round(runif(n, 500, 15000), 0),
+  alienacao = sample(0:27, n, replace = TRUE),
+  participacao = sample(0:100, n, replace = TRUE),
+  associacao = sample(c(0, 1), n, replace = TRUE),
+  tamfam = sample(1:8, n, replace = TRUE),
+  bairro = sample(1:30, n, replace = TRUE)
+)
+
+df <- df %>%
+  mutate(raca = factor(raca,
+    labels = c(
+      "Branca", "Preta",
+      "Parda", "Amarela", "Indigena"
+    )
+  )) %>%
+  mutate(associacao = factor(associacao,
+    labels = c("Sem Associacao", "Com Associacao")
+  )) %>%
+  mutate(alien2 = factor(ifelse(alienacao >= 15, 1,
+    ifelse(alienacao < 15, 0, NA)
+  ))) %>%
+  filter(complete.cases(associacao) & complete.cases(alien2))
+```
+
+
+# Introdução
+
+## Boa Citação
+
+> "Simplicidade não precede complexidade, mas a segue."
+>
+> --- Alan Perlis
+
+## Introdução
+
+Dados multinível são mais complexos e não atendem aos pressupostos de modelos lineares ou lineares generalizados regulares. Mas com os esquemas de modelagem corretos, os resultados podem ser muito interpretáveis e acionáveis. 
+
+Duas formas poderosas de modelagem multinível são:
+
+1. Equações de Estimação Generalizadas (GEE)
+2. Efeitos mistos (ME; ou seja, modelagem linear hierárquica, modelagem multinível)
+
+## GEE e ME
+
+Similaridades:
+
+- ambos tentam controlar a falta de independência dentro de clusters, embora façam isso de maneiras diferentes.
+- construídos sobre regressão linear, o que os torna flexíveis e poderosos para encontrar relações nos dados.
+
+## GEE e ME
+
+Diferenças:
+
+- A interpretação é um pouco diferente entre os dois. 
+   - GEE é um modelo de média populacional (ex: marginal) enquanto ME é específico ao sujeito. Em outras palavras, *GEE é o efeito médio* enquanto *ME é o efeito encontrado na pessoa média*. 
+   - Em um modelo linear, esses coeficientes são os mesmos, mas quando usamos diferentes formas como logística ou poisson, esses podem ser bem diferentes (embora na minha experiência geralmente contem uma história similar). - Modelos ME são muito mais complexos que os modelos GEE e podem ter problemas de convergência comparados ao GEE. 
+- Isso também significa que GEEs são geralmente ajustados muito mais rapidamente. 
+
+## GEE e ME
+
+Ainda assim, a escolha da técnica de modelagem deve ser orientada pelas suas hipóteses e não totalmente dependente da velocidade da computação.
+
+## Preparar os Dados
+
+Para ambas as técnicas de modelagem, queremos nossos dados em formato longo. 
+
+- O que isso implica é que cada linha é uma observação. 
+- O que isso realmente significa sobre os dados depende dos dados. 
+   - Por exemplo, se você tem medidas repetidas, então frequentemente os dados são armazenados em formato largo---uma linha é um indivíduo. 
+   - Para tornar isso longo, queremos que cada ponto de tempo dentro de uma pessoa seja uma linha---um único indivíduo pode ter múltiplas linhas, mas cada linha é uma observação única.
+
+Os dados da pesquisa estão em formato longo já que estamos trabalhando dentro de clusters de bairros nesses dados. Então, cada linha é uma observação e cada cluster tem múltiplas linhas. 
+
+## Preparar os Dados
+
+\large
+
+Note que embora essas análises sejam dentro de clusters de bairros em vez de dentro de sujeitos (ou seja, medidas repetidas), os passos gerais serão exatamente os mesmos.
+
+
+## Lembrete
+
+\large
+
+Este não é um curso de modelagem multinível. Para este curso, vamos apenas demonstrar exemplos básicos.
+
+
+# Equações de Estimação Generalizadas
+## GEE
+
+Há dois pacotes, intimamente relacionados, que nos permitem realizar modelagem GEE
+
+1. `gee` e 
+2. `geepack`. 
+
+Estes têm algumas ótimas características e tornam a execução de um modelo bastante complexo bem simples. 
+
+No entanto, por melhores que sejam, há algumas limitações irritantes.
+
+## GEE
+
+GEEs, em geral, querem algumas informações de você. 
+
+1. O resultado e os preditores
+2. Uma estrutura de correlação 
+3. Uma variável que são os IDs dos clusters. 
+4. A família (ou seja, o tipo de distribuição).
+
+*Como isso não é longitudinal, mas sim agrupado dentro de bairros, assumiremos para esta análise uma estrutura de correlação não estruturada. É a mais flexível e temos poder suficiente para ela aqui.*
+
+## GEE
+
+Para o `geepack` funcionar, precisamos filtrar os valores ausentes para as variáveis que estarão no modelo.
+```{r, message=FALSE, warning=FALSE}
+df2 <- df %>%
+  filter(complete.cases(alienacao, tamfam, participacao, raca, associacao))
+```
+
+## GEE
+
+Vamos construir o modelo com ambos os pacotes (apenas para demonstração). 
+
+## GEE
+
+```{r, message=FALSE, warning=FALSE, eval=FALSE}
+library(gee)
+fit_gee <- gee(alienacao ~ associacao + tamfam + participacao + raca,
+  data = df2,
+  id = df2$bairro,
+  corstr = "exchangeable"
+)
+summary(fit_gee)$coef
+
+library(geepack)
+fit_geeglm <- geeglm(alienacao ~ associacao + tamfam + participacao + raca,
+  data = df2,
+  id = df2$bairro,
+  corstr = "exchangeable"
+)
+summary(fit_geeglm)
+```
+
+## GEE
+
+\tiny
+
+```{r, message=FALSE, warning=FALSE, echo=FALSE}
+library(gee)
+fit_gee <- gee(alienacao ~ associacao + tamfam + participacao + raca,
+  data = df2,
+  id = df2$bairro,
+  corstr = "exchangeable"
+)
+summary(fit_gee)$coef
+```
+
+## GEE
+
+\tiny
+
+```{r, message=FALSE, warning=FALSE, echo=FALSE}
+library(geepack)
+fit_geeglm <- geeglm(alienacao ~ associacao + tamfam + participacao + raca,
+  data = df2,
+  id = df2$bairro,
+  corstr = "exchangeable"
+)
+summary(fit_geeglm)
+```
+
+## GEE
+
+O pacote `gee` não fornece diretamente valores-p, mas fornece os escores z, que podem ser usados para encontrar os valores-p. 
+
+O `geepack` fornece os valores-p da maneira que você verá nas funções `lm()` e `glm()`.
+
+Esses modelos são interpretados assim como o GLM regular. Ele ajustou para as correlações dentro dos clusters e fornece erros padrão e valores-p válidos.
+
+# Efeitos Mistos
+## Efeitos Mistos
+
+É chamado "efeitos mistos" porque incluímos tanto efeitos fixos quanto aleatórios no modelo simultaneamente. 
+
+- Efeitos aleatórios são aqueles que não nos importamos necessariamente com os valores específicos, mas queremos controlar e/ou estimar a variância. 
+- Efeitos fixos são aqueles que estamos acostumados a estimar em modelos lineares e GLMs. 
+
+## Efeitos Mistos
+
+Estes são um pouco mais claros com um exemplo. 
+
+- Faremos o mesmo modelo geral que fizemos com o GEE, mas usaremos ME. 
+- Use o pacote `lme4`
+
+\footnotesize
+```{r, message=FALSE, warning=FALSE, eval=FALSE}
+library(lme4)
+fit_me <- lmer(alienacao ~ associacao + tamfam + participacao + raca + (1 | bairro),
+  data = df2,
+  REML = FALSE
+)
+summary(fit_me)
+```
+
+## Efeitos Mistos
+\tiny
+```{r, message=FALSE, warning=FALSE,echo=FALSE}
+library(lme4)
+fit_me <- lmer(alienacao ~ associacao + tamfam + participacao + raca + (1 | bairro),
+  data = df2,
+  REML = FALSE
+)
+summary(fit_me)
+```
+
+## Efeitos Mistos
+
+Não há valores-p fornecidos aqui. Isso porque graus de liberdade não são bem definidos no framework ME. 
+
+Uma boa maneira de testar pode ser através da função `anova()`, comparando modelos. Vamos comparar um modelo com e sem `associacao` para ver se o modelo é significativamente melhor com ela.
+
+## Efeitos Mistos
+\footnotesize
+```{r, message=FALSE, warning=FALSE}
+fit_me1 <- lmer(alienacao ~ tamfam + participacao + raca + (1 | bairro),
+  data = df2,
+  REML = FALSE
+)
+
+anova(fit_me, fit_me1)
+```
+
+## Efeitos Mistos
+
+Esta comparação sugere fortemente que `associacao` é um preditor significativo ($\chi^2 = $ valor calculado, p < .05 se significativo). Podemos fazer isso com efeitos fixos e aleatórios, como abaixo:
+
+\footnotesize
+```{r, message=FALSE, warning=FALSE}
+fit_me2 <- lmer(alienacao ~ tamfam + participacao + raca + (1 | bairro),
+  data = df2,
+  REML = TRUE
+)
+fit_me3 <- lmer(alienacao ~ tamfam + participacao + raca + (1 + associacao | bairro),
+  data = df2,
+  REML = TRUE
+)
+```
+
+## Efeitos Mistos
+
+\footnotesize
+
+```{r}
+anova(fit_me2, fit_me3, refit = FALSE)
+```
+
+Aqui, incluir slopes aleatórios para associacao parece ser significativo ou não, dependendo dos dados.
+
+## Efeitos Mistos
+
+Modelos lineares de efeitos mistos convergem bem. Você verá que as conclusões e estimativas são muito similares às do GEE. 
+
+Para versões generalizadas de ME, a convergência pode ser mais difícil e delicada. Como veremos abaixo, ele pode reclamar de autovalores grandes e nos dizer para reescalar algumas variáveis.
+
+## Efeitos Mistos Generalizados
+
+\footnotesize
+
+```{r, message=FALSE}
+library(lme4)
+fit_gme <- glmer(alien2 ~ associacao + tamfam + participacao + raca + (1 | bairro),
+  data = df2,
+  family = "binomial"
+)
+```
+
+## Efeitos Mistos Generalizados
+
+### Avisos!
+
+- `participacao` pode ser grande comparada às outras variáveis.
+- Se simplesmente reescalarmos, usando a função `I()` dentro da fórmula do modelo, podemos reescalar por 100. - Aqui, isso pode ser tudo que precisa para convergir.
+
+## Efeitos Mistos Generalizados
+\footnotesize
+```{r, message=FALSE, warning=FALSE,eval=FALSE}
+library(lme4)
+fit_gme <- glmer(alien2 ~ associacao + tamfam + I(participacao / 100) + raca + (1 | bairro),
+  data = df2,
+  family = "binomial"
+)
+summary(fit_gme)
+```
+
+## Efeitos Mistos Generalizados
+\tiny
+
+```{r, message=FALSE, warning=FALSE,echo=FALSE}
+library(lme4)
+fit_gme <- glmer(alien2 ~ associacao + tamfam + I(participacao / 100) + raca + (1 | bairro),
+  data = df2,
+  family = "binomial"
+)
+summary(fit_gme)
+```
+
+# Conclusões
+## Conclusões 
+
+Esta foi uma introdução realmente breve a um campo próspero e grande de análises estatísticas. Estes são os métodos gerais para usar `R` para analisar dados multinível. Nosso próximo capítulo discutirá mais técnicas de modelagem em `R`, incluindo modelagem de mediação, mistura e equações estruturais.
+
+

@@ -1,0 +1,114 @@
+---
+title: "Início Rápido"
+subtitle: "Configure seu ambiente em 5 minutos"
+---
+
+## 🚀 Comece Agora
+
+Siga estes 3 passos para estar pronto para programar em R!
+
+::: {.callout-tip}
+## Precisa de mais detalhes?
+Para instruções específicas por sistema operacional (Windows, Linux, macOS) ou configuração avançada para reproduzir os materiais do curso, consulte nosso [Guia Completo de Setup](setup-completo.qmd).
+:::
+
+---
+
+## Passo 1: Instale o R
+
+::: {.callout-note}
+## Download do R
+Acesse: [cran.r-project.org](https://cran.r-project.org/)
+:::
+
+1. Clique no link para seu sistema operacional (Windows, macOS, Linux)
+2. Baixe a versão mais recente (4.0 ou superior)
+3. Execute o instalador com as opções padrão
+
+---
+
+## Passo 2: Instale o RStudio
+
+::: {.callout-note}
+## Download do RStudio
+Acesse: [posit.co/download/rstudio-desktop](https://posit.co/download/rstudio-desktop/)
+:::
+
+1. Baixe a versão gratuita (RStudio Desktop Free)
+2. Execute o instalador
+3. Abra o RStudio
+
+---
+
+## Passo 3: Teste sua Instalação
+
+Abra o RStudio e cole este código no **Console** (painel inferior esquerdo):
+
+```r
+# Seu primeiro código R!
+print("Olá, mundo!")
+
+# Verificar versão do R
+R.version.string
+
+# Fazer uma conta simples
+2 + 2
+
+# Criar um vetor
+numeros <- c(1, 2, 3, 4, 5)
+mean(numeros)
+```
+
+Se você viu `"Olá, mundo!"` e o resultado `3` para a média, **parabéns!** 🎉
+
+---
+
+## Passo 4: Instale os Pacotes do Curso
+
+Cole e execute no Console:
+
+```r
+# Instalar pacotes essenciais (pode demorar alguns minutos)
+install.packages(c("tidyverse", "readxl", "haven"))
+
+# Verificar se funcionou
+library(tidyverse)
+```
+
+Se aparecer a mensagem de carregamento do tidyverse sem erros, você está pronto!
+
+---
+
+## Próximos Passos
+
+::: {.card-grid}
+
+::: {.card}
+### 📚 Módulo 1
+Comece aprendendo os tipos de dados e objetos básicos do R.
+
+[Ir para O Básico →](../modulos/01-basico.qmd)
+:::
+
+::: {.card}
+### ❓ Problemas?
+Consulte perguntas frequentes e soluções para erros comuns.
+
+[Ver FAQ →](faq.qmd)
+:::
+
+:::
+
+---
+
+## Checklist de Verificação
+
+- [ ] R instalado (versão 4.0+)
+- [ ] RStudio funcionando
+- [ ] `print("Olá, mundo!")` funciona
+- [ ] Pacote `tidyverse` instalado
+
+::: {.callout-tip}
+## Dica
+Marque esta página nos favoritos! Você pode voltar aqui se precisar reinstalar ou verificar algo.
+:::

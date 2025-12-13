@@ -1,0 +1,165 @@
+# Apêndice: Tópicos Diversos {.unnumbered}
+
+Este apêndice cobre tópicos adicionais úteis no dia a dia com R.
+
+## Loops: Mais Exemplos
+
+### Substituindo valores em massa
+
+```{r}
+#| eval: false
+library(furniture)
+
+# Substituir 999 por NA em todo o dataset
+df[] <- lapply(df, washer, 999)
+
+# Alternativa sem pacote
+df[] <- lapply(df, function(x) ifelse(x == 999, NA, x))
+```
+
+::: {.callout-tip}
+## Dica
+
+O `[]` depois do `df` força o `lapply()` a manter o formato data.frame.
+:::
+
+### Recodificando múltiplas variáveis
+
+```{r}
+#| eval: false
+library(forcats)
+
+# Recodificar variáveis específicas
+df[, c(5, 10, 20:30)] <- lapply(
+  df[, c(5, 10, 20:30)], 
+  fct_recode, 
+  "1" = "5", "2" = "4", "4" = "2", "5" = "1"
+)
+```
+
+## RMarkdown: O Essencial
+
+O RMarkdown permite criar documentos reproduzíveis combinando texto e código.
+
+### Pontos-chave
+
+1. **Texto + Código**: Combine narrativa com análises
+2. **Chunks flexíveis**: Controle como o código aparece e executa
+3. **Múltiplos formatos**: Gere HTML, PDF, Word, slides
+
+### Recursos
+
+- [RStudio e RMarkdown](http://rmarkdown.rstudio.com/lesson-1.html)
+- [Tutorial no YouTube](https://www.youtube.com/watch?v=DNS7i2m4sB0)
+
+## Encontrando Pacotes
+
+Duas estratégias principais:
+
+1. **Experiência**: Você encontra pacotes que gosta ao longo do tempo
+2. **Google**: Busque "R [nome da análise]"
+
+### Exemplo: Alpha de Cronbach
+
+```{r}
+#| eval: false
+# Buscar
+??cronbach
+
+# Usar psych
+library(psych)
+alpha(dados_escala)
+```
+
+## Resumo de Modelagem
+
+Referência rápida para escolher função e pacote:
+
+| Modelo | Pacote | Função |
+|--------|--------|--------|
+| Teste t | base | `t.test()` |
+| ANOVA | base | `aov()` |
+| Regressão Linear | base | `lm()` |
+| Logística | base | `glm(family = "binomial")` |
+| Poisson | base | `glm(family = "poisson")` |
+| GEE | geepack | `geeglm()` |
+| Efeitos Mistos | lme4 | `lmer()`, `glmer()` |
+| SEM | lavaan | `sem()`, `cfa()` |
+| Random Forest | randomForest | `randomForest()` |
+| Lasso/Ridge | glmnet | `cv.glmnet()` |
+
+## Quiz de Revisão
+
+### 1. Manipulação de Dados
+
+Você quer:
+
+1. Criar uma variável binária de alienação (> 15)
+2. Filtrar apenas alta alienação
+3. Calcular média de participação por sexo
+
+```{r}
+#| eval: false
+df %>%
+  mutate(alien_bin = ifelse(alienacao > 15, 1, 0)) %>%
+  filter(alien_bin == 1) %>%
+  group_by(sexo) %>%
+  summarize(
+    Media = mean(participacao),
+    DP = sd(participacao),
+    Amplitude = max(participacao) - min(participacao)
+  )
+```
+
+### 2. Remodelagem
+
+Transformar dados longitudinais de **largo para longo**:
+
+```{r}
+#| eval: false
+df_longo <- df_largo %>%
+  pivot_longer(
+    cols = starts_with("renda_"),
+    names_to = "onda",
+    values_to = "renda"
+  )
+```
+
+### 3. Visualização
+
+O que este código produz?
+
+```{r}
+#| eval: false
+ggplot(df, aes(x = Sexo, y = Participacao, color = Sexo)) +
+  geom_boxplot() +
+  scale_color_manual(values = c("red", "blue")) +
+  theme(legend.position = "bottom")
+```
+
+**Resposta**: Um boxplot comparando participação por sexo, com caixas coloridas em vermelho e azul, e legenda na parte inferior.
+
+### 4. Modelagem
+
+Para dados de medidas repetidas, qual formato é necessário?
+
+**Resposta**: Formato **longo** — cada linha é uma observação (pessoa × tempo).
+
+### 5. RMarkdown
+
+Como inserir código R inline?
+
+**Resposta**: Use acento grave + r + espaço + expressao + acento grave (`` ` `` r expressao `` ` ``) no meio do texto.
+
+## Considerações Finais
+
+Obrigado por acompanhar este livro! Espero que tenha sido um ótimo começo para usar R ao longo da sua carreira de pesquisador em ciências sociais.
+
+Lembre-se:
+
+- **Pratique regularmente**: Habilidade em R vem com repetição
+- **Não tenha medo de errar**: Erros são oportunidades de aprendizado
+- **Busque ajuda**: Stack Overflow, R-bloggers, comunidade R-Brasil
+- **Contribua**: Compartilhe seu conhecimento com outros
+
+Boa jornada com R!

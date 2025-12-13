@@ -1,0 +1,383 @@
+::: {.callout-note}
+## Objetivos de Aprendizagem
+
+Ao final deste capítulo, você será capaz de:
+
+- Realizar e interpretar testes t (uma amostra, independentes e pareados)
+- Conduzir análises de variância (ANOVA) one-way e fatorial
+- Ajustar modelos de regressão linear simples e múltipla
+- Verificar pressupostos dos modelos
+- Reportar resultados de forma adequada
+:::
+
+## A Unidade das Análises Básicas
+
+Um insight importante: testes t, ANOVA e regressão linear são essencialmente a **mesma análise** vista de ângulos diferentes. Todos são casos do **Modelo Linear Geral** (GLM).
+
+::: {.callout-tip}
+## Por que isso importa?
+
+Entender essa unificação te dará:
+
+1. Flexibilidade para escolher a ferramenta adequada
+2. Capacidade de interpretar resultados de forma integrada
+3. Base sólida para métodos mais avançados
+:::
+
+```{r}
+#| message: false
+library(tidyverse)
+```
+
+## Teste t
+
+O teste t compara médias. Existem três tipos principais.
+
+### Teste t de uma amostra
+
+Compara a média observada com um valor hipotético:
+
+```{r}
+# Dados de exemplo
+set.seed(123)
+df <- data.frame(
+  renda = rnorm(100, mean = 3500, sd = 1200)
+)
+
+# Teste: a renda média é diferente de R$ 3000?
+t.test(df$renda, mu = 3000)
+```
+
+**Interpretação**: O valor-p < 0.05 indica que a renda média é significativamente diferente de R$ 3000.
+
+### Teste t para amostras independentes
+
+Compara médias de dois grupos distintos:
+
+```{r}
+set.seed(123)
+df <- data.frame(
+  sexo = rep(c("Masculino", "Feminino"), each = 50),
+  renda = c(rnorm(50, 4000, 1000), rnorm(50, 3500, 900))
+)
+
+# Comparar renda entre sexos
+t.test(renda ~ sexo, data = df)
+```
+
+### Teste t pareado
+
+Para medidas repetidas no mesmo indivíduo:
+
+```{r}
+set.seed(123)
+df_pareado <- data.frame(
+  satisfacao_antes = sample(1:7, 30, replace = TRUE),
+  satisfacao_depois = sample(2:8, 30, replace = TRUE)
+)
+
+# Comparar antes e depois
+t.test(df_pareado$satisfacao_antes, df_pareado$satisfacao_depois, 
+       paired = TRUE)
+```
+
+### Extraindo informações do teste
+
+```{r}
+resultado <- t.test(renda ~ sexo, data = df)
+
+# Estatística t
+resultado$statistic
+
+# Valor-p
+resultado$p.value
+
+# Intervalo de confiança
+resultado$conf.int
+
+# Médias por grupo
+resultado$estimate
+```
+
+## Análise de Variância (ANOVA)
+
+ANOVA compara médias de três ou mais grupos.
+
+### ANOVA One-Way
+
+```{r}
+set.seed(123)
+df <- data.frame(
+  regiao = rep(c("Norte", "Nordeste", "Sudeste", "Sul"), each = 50),
+  renda = c(
+    rnorm(50, 2500, 800),  # Norte
+    rnorm(50, 2600, 850),  # Nordeste
+    rnorm(50, 3800, 1200), # Sudeste
+    rnorm(50, 3500, 1000)  # Sul
+  )
+)
+
+# ANOVA one-way
+fit1 <- aov(renda ~ regiao, data = df)
+summary(fit1)
+```
+
+### Comparações Post-Hoc
+
+Quando a ANOVA é significativa, usamos testes post-hoc para identificar quais grupos diferem:
+
+```{r}
+# Teste de Tukey
+TukeyHSD(fit1)
+```
+
+### ANOVA Fatorial (Two-Way)
+
+Quando temos dois fatores:
+
+```{r}
+set.seed(123)
+df <- data.frame(
+  regiao = rep(c("Sudeste", "Nordeste"), each = 100),
+  sexo = rep(c("Masculino", "Feminino"), 100),
+  renda = rnorm(200, 3000, 1000)
+) %>% 
+  mutate(
+    # Criar efeitos
+    renda = case_when(
+      regiao == "Sudeste" ~ renda + 800,
+      TRUE ~ renda
+    ),
+    renda = case_when(
+      sexo == "Masculino" ~ renda + 400,
+      TRUE ~ renda
+    )
+  )
+
+# ANOVA fatorial
+fit2 <- aov(renda ~ regiao * sexo, data = df)
+summary(fit2)
+```
+
+::: {.callout-note}
+## Interpretando a interação
+
+- `regiao:sexo` testa se o efeito da região na renda difere por sexo
+- Se significativo, a diferença de renda entre regiões não é igual para homens e mulheres
+:::
+
+### ANOVA de Medidas Repetidas
+
+Para dados longitudinais:
+
+```{r}
+set.seed(123)
+df_longo <- data.frame(
+  id = rep(1:30, each = 3),
+  tempo = rep(c("T1", "T2", "T3"), 30),
+  satisfacao = c(
+    rnorm(30, 5, 1.5),
+    rnorm(30, 6, 1.5),
+    rnorm(30, 6.5, 1.5)
+  )
+)
+
+# ANOVA de medidas repetidas
+fit3 <- aov(satisfacao ~ tempo + Error(id), data = df_longo)
+summary(fit3)
+```
+
+## Regressão Linear
+
+A regressão linear modela a relação entre uma variável dependente contínua e uma ou mais variáveis independentes.
+
+### Regressão Simples
+
+```{r}
+set.seed(123)
+df <- data.frame(
+  escolaridade = sample(0:16, 150, replace = TRUE),
+  idade = sample(25:65, 150, replace = TRUE),
+  sexo = sample(c("Masculino", "Feminino"), 150, replace = TRUE)
+) %>% 
+  mutate(
+    renda = 1000 + 200 * escolaridade + 50 * idade + 
+            ifelse(sexo == "Masculino", 500, 0) + rnorm(150, 0, 800)
+  )
+
+# Regressão simples
+fit_simples <- lm(renda ~ escolaridade, data = df)
+summary(fit_simples)
+```
+
+**Interpretação**:
+
+- `Intercept`: Renda esperada quando escolaridade = 0
+- `escolaridade`: Para cada ano adicional de escolaridade, a renda aumenta aproximadamente R$ 200
+
+### Regressão Múltipla
+
+```{r}
+fit_multipla <- lm(renda ~ escolaridade + idade + sexo, data = df)
+summary(fit_multipla)
+```
+
+### Modelos com Interação
+
+```{r}
+fit_interacao <- lm(renda ~ escolaridade * sexo, data = df)
+summary(fit_interacao)
+```
+
+::: {.callout-warning}
+## Interpretando interações
+
+Na interação `escolaridade:sexoMasculino`:
+
+- O coeficiente indica **diferença** no efeito da escolaridade entre homens e mulheres
+- Se positivo: o retorno da escolaridade é maior para homens
+- Se negativo: o retorno da escolaridade é maior para mulheres
+:::
+
+### Transformação de Variáveis
+
+Para variáveis com distribuição assimétrica (como renda):
+
+```{r}
+fit_log <- lm(log(renda) ~ escolaridade, data = df)
+summary(fit_log)
+```
+
+**Interpretação**: Cada ano adicional de escolaridade aumenta a renda em aproximadamente X%.
+
+### Mudando Nível de Referência
+
+```{r}
+# Mudar referência de sexo
+df$sexo <- relevel(factor(df$sexo), ref = "Masculino")
+fit_ref <- lm(renda ~ sexo, data = df)
+summary(fit_ref)
+```
+
+## Verificando Pressupostos
+
+### Regressão Linear
+
+```{r}
+#| fig.width: 8
+#| fig.height: 6
+par(mfrow = c(2, 2))
+plot(fit_multipla)
+```
+
+Os gráficos mostram:
+
+1. **Residuals vs Fitted**: Linearidade (dispersão aleatória)
+2. **Q-Q Plot**: Normalidade dos resíduos
+3. **Scale-Location**: Homocedasticidade
+4. **Residuals vs Leverage**: Outliers influentes
+
+### Teste de Homocedasticidade
+
+```{r}
+#| message: false
+library(car)
+leveneTest(renda ~ sexo, data = df)
+```
+
+## Reportando Resultados
+
+### Transformando em Tabela
+
+```{r}
+# Extrair coeficientes
+coefs <- summary(fit_multipla)$coefficients
+round(coefs, 3)
+
+# Como data frame
+resultados <- data.frame(
+  Variavel = rownames(coefs),
+  Coeficiente = coefs[, 1],
+  EP = coefs[, 2],
+  t = coefs[, 3],
+  p = coefs[, 4]
+)
+resultados
+```
+
+### Usando pacote broom
+
+```{r}
+#| message: false
+library(broom)
+
+# Coeficientes organizados
+tidy(fit_multipla)
+
+# Estatísticas do modelo
+glance(fit_multipla)
+```
+
+## Aplicação: Testando Desigualdades
+
+Vamos testar se existe diferença na renda entre vítimas e não-vítimas de violência:
+
+```{r}
+set.seed(456)
+dados_violencia <- data.frame(
+  vitima = sample(c("Sim", "Não"), 200, replace = TRUE, prob = c(0.2, 0.8)),
+  regiao = sample(c("Sudeste", "Nordeste", "Sul"), 200, replace = TRUE),
+  renda = rnorm(200, 3000, 1200)
+) %>% 
+  mutate(
+    # Vítimas tendem a ter menor renda
+    renda = ifelse(vitima == "Sim", renda - 500, renda),
+    renda = ifelse(renda < 0, abs(renda), renda)
+  )
+
+# Teste t: renda difere por vitimização?
+t.test(renda ~ vitima, data = dados_violencia)
+```
+
+```{r}
+# ANOVA: renda varia entre regiões?
+fit_regiao <- aov(renda ~ regiao, data = dados_violencia)
+summary(fit_regiao)
+```
+
+## Exercícios {.unnumbered}
+
+### Exercício 1
+
+Com dados de sua escolha (podem ser simulados):
+
+a) Realize um teste t comparando duas médias
+b) Interprete o resultado em uma frase
+c) Calcule o tamanho do efeito (d de Cohen)
+
+### Exercício 2
+
+Ajuste um modelo de regressão linear prevendo satisfação com a vida a partir de:
+
+- Renda
+- Idade
+- Escolaridade
+
+Interprete os coeficientes.
+
+### Exercício 3
+
+Verifique os pressupostos do modelo do exercício 2. Há alguma violação?
+
+## Resumo do Capítulo {.unnumbered}
+
+Neste capítulo, aprendemos:
+
+- **Teste t**: Compara médias (uma amostra, independentes, pareado)
+- **ANOVA**: Compara médias de 3+ grupos
+- **Regressão linear**: Modela relações entre variáveis contínuas
+- Todos são variações do **Modelo Linear Geral**
+- Verificação de pressupostos é essencial
+- O pacote `broom` facilita a extração de resultados
+
+No próximo capítulo, expandiremos para **Modelos Lineares Generalizados** (GLM), que permitem trabalhar com variáveis dependentes não-normais (binárias, contagens, etc.).

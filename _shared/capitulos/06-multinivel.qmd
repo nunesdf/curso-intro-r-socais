@@ -1,0 +1,244 @@
+::: {.callout-note}
+## Objetivos de Aprendizagem
+
+Ao final deste capítulo, você será capaz de:
+
+- Identificar quando dados têm estrutura multinível/hierárquica
+- Entender a diferença entre GEE e modelos de efeitos mistos
+- Ajustar modelos GEE com `geepack`
+- Ajustar modelos de efeitos mistos com `lme4`
+- Interpretar efeitos fixos e aleatórios
+- Escolher a estrutura de correlação apropriada
+:::
+
+## Por que Modelos Multinível?
+
+Dados sociais frequentemente têm **estrutura hierárquica**:
+
+- Estudantes aninhados em escolas
+- Moradores em bairros
+- Trabalhadores em empresas
+- Medidas repetidas no tempo
+
+A regressão tradicional assume independência entre observações. Quando há clusters, essa suposição é violada.
+
+```{r}
+#| message: false
+library(tidyverse)
+
+set.seed(123)
+n <- 300
+
+df <- data.frame(
+  id = 1:n,
+  raca = sample(1:5, n, replace = TRUE),
+  alienacao = sample(0:27, n, replace = TRUE),
+  participacao = sample(0:100, n, replace = TRUE),
+  associacao = sample(c(0, 1), n, replace = TRUE),
+  tamfam = sample(1:8, n, replace = TRUE),
+  bairro = sample(1:30, n, replace = TRUE)
+) %>% 
+  mutate(
+    raca = factor(raca, labels = c("Branca", "Preta", "Parda", "Amarela", "Indigena")),
+    associacao = factor(associacao, labels = c("Sem Associacao", "Com Associacao")),
+    alien2 = ifelse(alienacao >= 15, 1, 0)
+  )
+```
+
+## Duas Abordagens Principais
+
+### GEE (Generalized Estimating Equations)
+
+- Foca em **efeitos populacionais médios**
+- Robusto a especificação incorreta da correlação
+- Não modela variação entre clusters
+- Interpretação: "Qual é o efeito médio na população?"
+
+### Modelos de Efeitos Mistos (Mixed Effects)
+
+- Modela **variação entre e dentro de clusters**
+- Inclui efeitos fixos E aleatórios
+- Permite previsões cluster-específicas
+- Interpretação: "Qual é o efeito para um indivíduo típico?"
+
+## GEE com `geepack`
+
+### Preparando os dados
+
+```{r}
+#| message: false
+library(geepack)
+
+# Remover valores ausentes
+df2 <- df %>%
+  filter(complete.cases(alienacao, tamfam, participacao, raca, associacao))
+```
+
+### Ajustando o modelo
+
+```{r}
+fit_gee <- geeglm(alienacao ~ associacao + tamfam + participacao + raca,
+                  data = df2,
+                  id = bairro,
+                  corstr = "exchangeable")
+summary(fit_gee)
+```
+
+### Estruturas de Correlação
+
+| Estrutura | Descrição | Quando usar |
+|-----------|-----------|-------------|
+| `independence` | Sem correlação assumida | Baseline/comparação |
+| `exchangeable` | Correlação igual entre pares | Clusters homogêneos |
+| `ar1` | Autorregressiva | Dados longitudinais |
+| `unstructured` | Sem restrição | Pequenos clusters |
+
+::: {.callout-tip}
+## Dica Prática
+
+Comece com `exchangeable` para clusters (como bairros) e `ar1` para dados longitudinais.
+:::
+
+### Interpretação
+
+Os coeficientes são interpretados como em regressão linear padrão:
+
+- `associacaoCom Associacao`: Diferença na alienação entre quem tem e não tem associação
+- Os erros padrão são corrigidos para a estrutura de cluster
+
+## Efeitos Mistos com `lme4`
+
+### Modelo básico
+
+```{r}
+#| message: false
+library(lme4)
+
+fit_me <- lmer(alienacao ~ associacao + tamfam + participacao + raca + (1 | bairro),
+               data = df2,
+               REML = FALSE)
+summary(fit_me)
+```
+
+A notação `(1 | bairro)` especifica um **intercepto aleatório** para cada bairro.
+
+### Entendendo a saída
+
+```{r}
+# Variância entre clusters (bairros)
+VarCorr(fit_me)
+
+# Efeitos fixos
+fixef(fit_me)
+
+# Efeitos aleatórios (por bairro)
+ranef(fit_me)$bairro %>% head()
+```
+
+### Testando significância
+
+O `lme4` não fornece valores-p diretamente. Podemos usar comparação de modelos:
+
+```{r}
+# Modelo sem associação
+fit_me_sem <- lmer(alienacao ~ tamfam + participacao + raca + (1 | bairro),
+                   data = df2,
+                   REML = FALSE)
+
+# Comparar modelos
+anova(fit_me_sem, fit_me)
+```
+
+### Intercepto e inclinação aleatórios
+
+Para permitir que o efeito de uma variável varie por cluster:
+
+```{r}
+#| eval: false
+# Intercepto E inclinação aleatórios para participação
+fit_me2 <- lmer(alienacao ~ participacao + (1 + participacao | bairro),
+                data = df2)
+```
+
+## Efeitos Mistos Generalizados
+
+Para variáveis dependentes não-normais, use `glmer()`:
+
+```{r}
+#| message: false
+fit_glmer <- glmer(alien2 ~ associacao + tamfam + (1 | bairro),
+                   data = df2,
+                   family = "binomial")
+summary(fit_glmer)
+```
+
+### Convertendo para Odds Ratios
+
+```{r}
+exp(fixef(fit_glmer))
+```
+
+::: {.callout-warning}
+## Convergência
+
+Modelos multinível generalizados podem ter problemas de convergência. Se isso ocorrer:
+
+1. Simplifique a estrutura aleatória
+2. Escale variáveis numéricas (use `scale()`)
+3. Aumente o número de iterações
+:::
+
+## GEE vs. Efeitos Mistos: Quando usar?
+
+| Critério | GEE | Efeitos Mistos |
+|----------|-----|----------------|
+| **Objetivo** | Efeito médio populacional | Efeito condicional ao cluster |
+| **Previsão** | Apenas média | Para clusters específicos |
+| **Dados ausentes** | Requer MCAR | Tolera MAR |
+| **Interpretação** | Mais simples | Mais complexa |
+| **Variância** | Não modela | Modela entre/dentro |
+
+::: {.callout-tip}
+## Regra geral
+
+- **GEE**: Quando o interesse é em efeitos populacionais médios
+- **Efeitos Mistos**: Quando a variação entre clusters é de interesse teórico
+:::
+
+## Exercícios {.unnumbered}
+
+### Exercício 1
+
+Com dados de estudantes aninhados em escolas:
+
+a) Ajuste um modelo de efeitos mistos para desempenho escolar
+b) Inclua intercepto aleatório por escola
+c) Interprete a variância entre escolas
+
+### Exercício 2
+
+Usando os mesmos dados:
+
+a) Ajuste um modelo GEE com estrutura exchangeable
+b) Compare os coeficientes com o modelo de efeitos mistos
+c) Qual abordagem é mais apropriada para sua pergunta de pesquisa?
+
+### Exercício 3
+
+Para dados binários agrupados:
+
+a) Use `glmer()` para modelar a probabilidade de participação
+b) Calcule os odds ratios
+c) Verifique se há problemas de convergência
+
+## Resumo do Capítulo {.unnumbered}
+
+Neste capítulo, aprendemos:
+
+- Dados hierárquicos violam a suposição de independência
+- **GEE** fornece estimativas populacionais robustas usando `geeglm()`
+- **Efeitos Mistos** modelam variação entre/dentro de clusters usando `lmer()`
+- A escolha depende do objetivo de pesquisa
+- `glmer()` estende para variáveis dependentes não-normais
+
+No próximo capítulo, exploraremos **Outras Técnicas de Modelagem**: mediação, equações estruturais e machine learning.

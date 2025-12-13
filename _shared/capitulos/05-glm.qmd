@@ -1,0 +1,292 @@
+::: {.callout-note}
+## Objetivos de Aprendizagem
+
+Ao final deste capítulo, você será capaz de:
+
+- Entender quando usar modelos lineares generalizados (GLMs)
+- Ajustar e interpretar regressão logística (variáveis binárias)
+- Ajustar e interpretar regressão de Poisson (contagens)
+- Usar regressões Gamma, Beta e modelos inflacionados de zeros
+- Escolher a família de distribuição apropriada
+:::
+
+## Além da Regressão Linear
+
+A regressão linear assume que a variável dependente é contínua e normalmente distribuída. Mas e quando temos:
+
+- **Variável binária** (votou/não votou, empregado/desempregado)?
+- **Contagens** (número de crimes, filhos)?
+- **Proporções limitadas** (taxa de evasão escolar)?
+
+Os **Modelos Lineares Generalizados** (GLMs) resolvem esses problemas usando funções de ligação apropriadas.
+
+```{r}
+#| message: false
+library(tidyverse)
+
+# Dados de exemplo
+set.seed(123)
+n <- 300
+
+df <- data.frame(
+  id = 1:n,
+  raca = sample(1:5, n, replace = TRUE),
+  classe = sample(c(0, 1), n, replace = TRUE),
+  idade = sample(18:80, n, replace = TRUE),
+  alienacao = sample(0:27, n, replace = TRUE),
+  participacao = sample(0:100, n, replace = TRUE),
+  associacao = sample(c(0, 1), n, replace = TRUE),
+  tamfam = sample(1:8, n, replace = TRUE),
+  regiao = sample(1:5, n, replace = TRUE)
+) %>% 
+  mutate(
+    raca = factor(raca, labels = c("Branca", "Preta", "Parda", "Amarela", "Indigena")),
+    classe = factor(classe, labels = c("Sem Associacao", "Com Associacao")),
+    votou = sample(c(0, 1), n, replace = TRUE),
+    associacao = factor(associacao, labels = c("Nao", "Sim"))
+  )
+```
+
+## Regressão Logística
+
+Para variáveis dependentes **binárias** (0/1, sim/não).
+
+### O Modelo
+
+A regressão logística modela a probabilidade de um evento ocorrer:
+
+$$
+logit(Y) = \ln\left(\frac{P(Y=1)}{1-P(Y=1)}\right) = \beta_0 + \beta_1 X_1 + ...
+$$
+
+### Preparando os dados
+
+```{r}
+# Criar variável binária de alienação social
+df <- df %>%
+  mutate(
+    alienacao_alta = ifelse(alienacao >= 15, 1, 0)
+  )
+
+# Verificar distribuição
+table(df$alienacao_alta)
+```
+
+### Ajustando o modelo
+
+```{r}
+fit_logit <- glm(alienacao_alta ~ associacao + raca + tamfam,
+                 data = df,
+                 family = "binomial")
+summary(fit_logit)
+```
+
+### Interpretação: Razões de Chances
+
+Os coeficientes estão na escala log-odds. Para interpretar, convertemos para **razões de chances** (odds ratios):
+
+```{r}
+# Razões de chances
+exp(coef(fit_logit))
+
+# Com intervalos de confiança
+exp(confint(fit_logit))
+```
+
+::: {.callout-tip}
+## Interpretando Odds Ratios
+
+- OR = 1: Sem efeito
+- OR > 1: Aumenta a chance do evento
+- OR < 1: Diminui a chance do evento
+
+Por exemplo, OR = 1.5 significa 50% mais chance.
+:::
+
+### Probit como alternativa
+
+```{r}
+fit_probit <- glm(alienacao_alta ~ associacao + raca + tamfam,
+                  data = df,
+                  family = binomial(link = "probit"))
+summary(fit_probit)
+```
+
+## Regressão de Poisson
+
+Para variáveis de **contagem** (0, 1, 2, 3, ...).
+
+### Quando usar
+
+- Número de filhos
+- Número de crimes em uma área
+- Quantidade de atividades cívicas
+
+### O Modelo
+
+```{r}
+fit_poisson <- glm(participacao ~ associacao + raca + idade,
+                   data = df,
+                   family = "poisson")
+summary(fit_poisson)
+```
+
+### Interpretação
+
+Os coeficientes representam mudanças no log da contagem esperada. Para interpretar:
+
+```{r}
+# Taxa de incidência (Incidence Rate Ratios)
+exp(coef(fit_poisson))
+```
+
+::: {.callout-warning}
+## Overdispersion
+
+Se a variância for muito maior que a média (overdispersion), considere usar **quasi-Poisson** ou **Binomial Negativa**.
+
+```{r}
+# Verificar overdispersion
+# Variância/Média > 1 indica overdispersion
+var(df$participacao) / mean(df$participacao)
+```
+:::
+
+### Binomial Negativa
+
+Quando há overdispersion:
+
+```{r}
+#| message: false
+library(MASS)
+
+fit_nb <- glm.nb(participacao ~ associacao + raca,
+                 data = df)
+summary(fit_nb)
+```
+
+## Regressão Gamma
+
+Para variáveis contínuas **positivas** com distribuição assimétrica (como renda ou tempo).
+
+```{r}
+# Ajustar para garantir valores positivos
+df$renda <- abs(rnorm(n, 3000, 1500)) + 100
+
+fit_gamma <- glm(renda ~ associacao + raca + idade,
+                 data = df,
+                 family = Gamma(link = "log"))
+summary(fit_gamma)
+```
+
+## Modelos de Duas Partes (Hurdle)
+
+Para dados com **excesso de zeros** (zero-inflated):
+
+```{r}
+#| message: false
+library(pscl)
+
+# Criar variável com muitos zeros
+df$participacao_z <- ifelse(sample(1:10, n, replace = TRUE) > 3, 
+                            df$participacao, 0)
+
+fit_hurdle <- hurdle(participacao_z ~ associacao + raca,
+                     data = df)
+summary(fit_hurdle)
+```
+
+::: {.callout-note}
+## Modelos Hurdle vs. Zero-Inflated
+
+- **Hurdle**: Zeros vêm de um processo diferente (decidiu participar ou não)
+- **Zero-Inflated**: Zeros estruturais misturados com zeros do processo de contagem
+:::
+
+## Regressão Beta
+
+Para variáveis que são **proporções** ou estão limitadas entre 0 e 1.
+
+```{r}
+#| message: false
+library(betareg)
+
+# Criar proporção
+df$prop_tempo_trabalho <- (df$participacao + 1) / 102  # Entre 0 e 1
+
+fit_beta <- betareg(prop_tempo_trabalho ~ associacao + raca,
+                    data = df)
+summary(fit_beta)
+```
+
+## Escolhendo a Família Apropriada
+
+| Tipo de Variável | Família | Função de Ligação |
+|------------------|---------|-------------------|
+| Contínua (normal) | `gaussian` | identity |
+| Binária (0/1) | `binomial` | logit ou probit |
+| Contagem | `poisson` | log |
+| Contagem (overdispersion) | `quasipoisson` ou NB | log |
+| Contínua positiva assimétrica | `Gamma` | log |
+| Proporção (0 < y < 1) | Beta | logit |
+| Contagem com muitos zeros | Hurdle/ZIP | log |
+
+## Verificando Ajuste do Modelo
+
+### Deviance e AIC
+
+```{r}
+# Comparar modelos
+AIC(fit_logit)
+BIC(fit_logit)
+
+# Deviance
+deviance(fit_logit)
+```
+
+### Pseudo R²
+
+```{r}
+#| message: false
+library(pscl)
+
+# Pseudo R² de McFadden
+pR2(fit_logit)
+```
+
+## Exercícios {.unnumbered}
+
+### Exercício 1
+
+Com dados de uma pesquisa eleitoral (simule se necessário):
+
+a) Modele a probabilidade de votar usando regressão logística
+b) Inclua como preditores: idade, escolaridade e renda
+c) Calcule e interprete as odds ratios
+
+### Exercício 2
+
+Usando contagem de participação em atividades cívicas:
+
+a) Ajuste um modelo de Poisson
+b) Verifique se há overdispersion
+c) Se necessário, ajuste uma binomial negativa e compare
+
+### Exercício 3
+
+Crie uma variável de proporção (por exemplo, proporção da renda gasta em moradia) e ajuste um modelo de regressão Beta.
+
+## Resumo do Capítulo {.unnumbered}
+
+Neste capítulo, aprendemos:
+
+- **Regressão logística**: Para variáveis binárias, interpretamos odds ratios
+- **Regressão de Poisson**: Para contagens, interpretamos razões de taxas
+- **Binomial Negativa**: Para contagens com overdispersion
+- **Gamma**: Para variáveis contínuas positivas assimétricas
+- **Beta**: Para proporções entre 0 e 1
+- **Hurdle/ZIP**: Para dados com excesso de zeros
+
+A escolha da família depende da **natureza da sua variável dependente**.
+
+No próximo capítulo, abordaremos **Modelos Multinível** para dados com estrutura hierárquica ou de cluster.

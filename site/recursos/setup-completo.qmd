@@ -1,0 +1,561 @@
+---
+title: "Setup Completo do R"
+subtitle: "Guia detalhado de instalação para Windows, Linux e macOS"
+---
+
+Este guia oferece instruções detalhadas para instalar e configurar o R em qualquer sistema operacional, além de uma seção avançada para quem deseja reproduzir completamente os materiais deste curso.
+
+::: {.callout-tip}
+## Começando agora?
+Se você quer apenas começar a programar rapidamente, veja nosso [Início Rápido](inicio-rapido.qmd) — leva apenas 5 minutos!
+:::
+
+---
+
+# Parte I: Instalação do R e RStudio
+
+## Windows {#sec-windows}
+
+### Instalando o R
+
+1. Acesse [cran.r-project.org](https://cran.r-project.org/)
+2. Clique em **Download R for Windows**
+3. Clique em **base** → **Download R x.x.x for Windows**
+4. Execute o instalador `.exe`
+
+::: {.callout-note}
+## Opções de Instalação
+- Aceite as opções padrão
+- Escolha instalação de **64-bit** (recomendado para computadores modernos)
+- Marque "Save version number in registry" para facilitar atualizações
+:::
+
+### Instalando Rtools (Essencial para Windows)
+
+O **Rtools** é necessário para compilar pacotes com código C/C++:
+
+1. Acesse [cran.r-project.org/bin/windows/Rtools](https://cran.r-project.org/bin/windows/Rtools/)
+2. Baixe a versão compatível com seu R (Rtools44 para R 4.4.x)
+3. Execute o instalador
+
+::: {.callout-warning}
+## Importante
+Marque a opção "Add rtools to system PATH" durante a instalação!
+:::
+
+### Instalando o RStudio
+
+1. Acesse [posit.co/download/rstudio-desktop](https://posit.co/download/rstudio-desktop/)
+2. Baixe **RStudio Desktop Free**
+3. Execute o instalador
+
+### Dicas para Windows
+
+- **Evite espaços no caminho**: Instale em `C:\R` em vez de `C:\Program Files\R`
+- **Antivírus**: Adicione a pasta do R às exceções se notar lentidão
+- **Windows Defender**: Pode bloquear compilação de pacotes; adicione exceção para Rtools
+
+### Problemas Comuns no Windows
+
+| Problema | Solução |
+|----------|---------|
+| "Rtools not found" | Reinstale Rtools marcando "Add to PATH" |
+| Erro de codificação UTF-8 | `Sys.setlocale("LC_ALL", "Portuguese_Brazil.utf8")` |
+| Pacote não compila | Verifique se Rtools está no PATH: `Sys.which("make")` |
+| RStudio não abre | Reinstale após desinstalar completamente |
+
+---
+
+## Linux {#sec-linux}
+
+### Debian/Ubuntu
+
+```bash
+# Atualizar sistema
+sudo apt update && sudo apt upgrade -y
+
+# Instalar dependências
+sudo apt install -y software-properties-common dirmngr
+
+# Adicionar repositório CRAN (Ubuntu 22.04 / Debian 12)
+wget -qO- https://cloud.r-project.org/bin/linux/ubuntu/marutter_pubkey.asc | sudo tee /etc/apt/trusted.gpg.d/cran.asc
+sudo add-apt-repository "deb https://cloud.r-project.org/bin/linux/ubuntu $(lsb_release -cs)-cran40/"
+
+# Instalar R
+sudo apt update
+sudo apt install -y r-base r-base-dev
+
+# Dependências comuns para pacotes
+sudo apt install -y libcurl4-openssl-dev libssl-dev libxml2-dev \
+  libfontconfig1-dev libharfbuzz-dev libfribidi-dev \
+  libfreetype6-dev libpng-dev libtiff5-dev libjpeg-dev \
+  libgdal-dev libgeos-dev libproj-dev  # Para pacotes de mapas
+```
+
+### Fedora/RHEL
+
+```bash
+# Instalar R
+sudo dnf install -y R
+
+# Ferramentas de desenvolvimento
+sudo dnf install -y R-devel
+
+# Dependências comuns
+sudo dnf install -y libcurl-devel openssl-devel libxml2-devel \
+  fontconfig-devel harfbuzz-devel fribidi-devel \
+  freetype-devel libpng-devel libtiff-devel libjpeg-turbo-devel \
+  gdal-devel geos-devel proj-devel
+```
+
+### Arch Linux
+
+```bash
+# Instalar R
+sudo pacman -S r
+
+# Dependências comuns
+sudo pacman -S gcc-fortran tk curl openssl libxml2 \
+  fontconfig harfbuzz fribidi freetype2 libpng libtiff libjpeg \
+  gdal geos proj
+```
+
+### Instalando RStudio no Linux
+
+**Debian/Ubuntu:**
+```bash
+# Baixar e instalar (ajuste a versão)
+wget https://download1.rstudio.org/electron/jammy/amd64/rstudio-2023.12.1-402-amd64.deb
+sudo dpkg -i rstudio-*.deb
+sudo apt -f install  # Corrigir dependências
+```
+
+**Fedora:**
+```bash
+wget https://download1.rstudio.org/electron/centos8/x86_64/rstudio-2023.12.1-402-x86_64.rpm
+sudo dnf install -y rstudio-*.rpm
+```
+
+### Dicas para Linux
+
+- **Permissões**: Use `sudo R` apenas para instalar pacotes globalmente
+- **Diretório de pacotes pessoal**: Crie `~/R/library` para evitar usar sudo
+- **Variáveis de ambiente**: Adicione ao `~/.bashrc`:
+
+```bash
+export R_LIBS_USER="$HOME/R/library"
+mkdir -p $R_LIBS_USER
+```
+
+---
+
+## macOS {#sec-macos}
+
+### Opção 1: Instalador Oficial (Recomendado)
+
+1. Acesse [cran.r-project.org](https://cran.r-project.org/)
+2. Clique em **Download R for macOS**
+3. Escolha a versão correta:
+   - **Apple Silicon (M1/M2/M3)**: `R-x.x.x-arm64.pkg`
+   - **Intel**: `R-x.x.x-x86_64.pkg`
+4. Execute o instalador
+
+::: {.callout-important}
+## Chips Apple Silicon (M1/M2/M3)
+Certifique-se de baixar a versão **arm64**! A versão Intel funciona via Rosetta, mas é mais lenta.
+:::
+
+### Opção 2: Homebrew
+
+```bash
+# Instalar Homebrew (se ainda não tiver)
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+# Instalar R
+brew install r
+
+# Instalar RStudio
+brew install --cask rstudio
+```
+
+### Xcode Command Line Tools
+
+Necessário para compilar pacotes:
+
+```bash
+xcode-select --install
+```
+
+### Instalando RStudio no macOS
+
+1. Acesse [posit.co/download/rstudio-desktop](https://posit.co/download/rstudio-desktop/)
+2. Baixe a versão para macOS
+3. Arraste para a pasta Aplicativos
+
+### Dicas para macOS
+
+- **Gatekeeper**: Se o macOS bloquear, vá em Preferências do Sistema → Segurança
+- **XQuartz**: Instale para gráficos X11: `brew install --cask xquartz`
+- **Fonts**: Instale fontes para gráficos: `brew tap homebrew/cask-fonts && brew install --cask font-fira-code`
+
+### Problemas Comuns no macOS
+
+| Problema | Solução |
+|----------|---------|
+| "cannot be opened because the developer cannot be verified" | Clique direito → Abrir |
+| Pacotes não compilam | Execute `xcode-select --install` |
+| Erro com bibliotecas do sistema | Instale via Homebrew |
+| Lentidão em M1/M2 | Verifique se está usando versão arm64 |
+
+---
+
+# Parte II: Configuração do RStudio
+
+## Opções Essenciais
+
+Acesse **Tools → Global Options** e configure:
+
+### General
+
+- ❌ **Desmarque** "Restore .RData into workspace at startup"
+- ❌ **Desmarque** "Save workspace to .RData on exit" → Escolha "Never"
+- ✅ Marque "Wrap around when navigating to previous/next tab"
+
+::: {.callout-warning}
+## Por que desabilitar .RData?
+Salvar/carregar `.RData` automaticamente pode mascarar erros e dificultar a reprodutibilidade. Sempre comece com um ambiente limpo!
+:::
+
+### Code → Editing
+
+- ✅ "Insert spaces for Tab" (2 ou 4 espaços)
+- ✅ "Auto-indent code after paste"
+- ✅ "Highlight selected line"
+- ✅ "Show margin" (80 caracteres)
+
+### Code → Display
+
+- ✅ "Show line numbers"
+- ✅ "Highlight R function calls"
+- ✅ "Rainbow parentheses"
+
+### Appearance
+
+- **Theme**: Escolha um tema agradável (Modern, Tomorrow Night, Dracula)
+- **Font**: Fira Code ou JetBrains Mono (com ligatures)
+- **Font size**: 12-14pt
+
+### Pane Layout
+
+Organize os painéis conforme sua preferência:
+
+- **Source** (esquerda superior): Seus scripts
+- **Console** (esquerda inferior): Execução
+- **Environment/History** (direita superior): Objetos
+- **Files/Plots/Packages/Help** (direita inferior): Recursos
+
+## Atalhos Úteis
+
+| Ação | Windows/Linux | macOS |
+|------|---------------|-------|
+| Executar linha/seleção | Ctrl+Enter | Cmd+Enter |
+| Inserir pipe `%>%` | Ctrl+Shift+M | Cmd+Shift+M |
+| Inserir assign `<-` | Alt+- | Option+- |
+| Comentar linhas | Ctrl+Shift+C | Cmd+Shift+C |
+| Ir para função | Ctrl+. | Cmd+. |
+| Novo script | Ctrl+Shift+N | Cmd+Shift+N |
+| Buscar em arquivos | Ctrl+Shift+F | Cmd+Shift+F |
+
+---
+
+# Parte III: Pacotes Essenciais
+
+## Pacotes do Curso
+
+Execute no Console para instalar os pacotes usados neste curso:
+
+```r
+# Pacotes essenciais
+install.packages(c(
+  # Tidyverse - manipulação de dados
+  "tidyverse",   # dplyr, ggplot2, tidyr, readr, purrr...
+  
+  # Importação de dados
+  "haven",       # SPSS, Stata, SAS
+  "readxl",      # Excel
+  "rio",         # Importação universal
+  
+  # Análise estatística
+  "lme4",        # Modelos multinível
+  "lavaan",      # SEM/CFA
+  "survey",      # Dados amostrais complexos
+  "effectsize",  # Tamanhos de efeito
+  "performance", # Diagnósticos de modelos
+  
+  # Visualização
+  "ggthemes",    # Temas para ggplot2
+  "patchwork",   # Combinar gráficos
+  "scales",      # Formatação de eixos
+  
+  # Tabelas
+  "gt",          # Tabelas bonitas
+  "gtsummary",   # Tabelas de estatísticas
+  "modelsummary" # Tabelas de regressão
+))
+```
+
+## Pacotes para Mapas e Dados Espaciais
+
+```r
+install.packages(c(
+  "sf",          # Dados espaciais
+  "geobr",       # Mapas do Brasil (IBGE)
+  "tmap"         # Mapas temáticos
+))
+```
+
+## Pacotes para Text Mining
+
+```r
+install.packages(c(
+  "quanteda",           # Framework de text mining
+  "quanteda.textplots", # Visualizações
+  "tidytext",           # Text mining com tidyverse
+  "wordcloud2"          # Nuvens de palavras
+))
+```
+
+## Verificar Instalação
+
+```r
+# Teste se os pacotes carregam corretamente
+library(tidyverse)
+library(haven)
+
+# Ver versões instaladas
+sessionInfo()
+```
+
+---
+
+# Parte IV: Reproduzindo a Codebase (Avançado) {#sec-avancado}
+
+Esta seção é para quem deseja não apenas acompanhar os exercícios, mas reproduzir completamente os materiais do curso: slides, livro e site.
+
+## Pré-requisitos
+
+Além do R e RStudio, você precisará de:
+
+1. **Git** - Controle de versão
+2. **Quarto** - Sistema de publicação
+3. **LaTeX** - Para gerar PDFs
+
+## 1. Instalando Git
+
+::: {.panel-tabset}
+
+### Windows
+Baixe em [git-scm.com](https://git-scm.com/download/win) e execute o instalador.
+
+### Linux
+```bash
+# Debian/Ubuntu
+sudo apt install git
+
+# Fedora
+sudo dnf install git
+```
+
+### macOS
+```bash
+# Já vem com Xcode Command Line Tools, ou:
+brew install git
+```
+
+:::
+
+## 2. Instalando Quarto
+
+Quarto é o sistema usado para gerar o livro e o site do curso.
+
+::: {.panel-tabset}
+
+### Windows
+Baixe em [quarto.org/docs/download](https://quarto.org/docs/download/) e execute o instalador.
+
+### Linux
+```bash
+wget https://github.com/quarto-dev/quarto-cli/releases/download/v1.4.554/quarto-1.4.554-linux-amd64.deb
+sudo dpkg -i quarto-*.deb
+```
+
+### macOS
+```bash
+brew install quarto
+```
+
+:::
+
+Verifique a instalação:
+
+```bash
+quarto check
+```
+
+## 3. Instalando LaTeX (TinyTeX)
+
+O TinyTeX é uma distribuição LaTeX leve, ideal para R:
+
+```r
+# Instalar via R
+install.packages("tinytex")
+tinytex::install_tinytex()
+```
+
+::: {.callout-note}
+## Alternativa: TeX Live Completo
+Se preferir uma instalação LaTeX completa:
+
+- **Windows**: [miktex.org](https://miktex.org/)
+- **macOS**: `brew install --cask mactex`
+- **Linux**: `sudo apt install texlive-full`
+:::
+
+### Pacotes LaTeX Necessários
+
+Os slides usam o tema Beamer **Metropolis**, que requer fontes específicas:
+
+```r
+# Instalar pacotes LaTeX necessários
+tinytex::tlmgr_install(c(
+  "beamer",
+  "beamertheme-metropolis",
+  "pgfopts",
+  "fira",
+  "fontaxes"
+))
+```
+
+## 4. Clonando o Repositório
+
+```bash
+git clone https://github.com/leomartinsjf/intro-r-ciencias-sociais.git
+cd intro-r-ciencias-sociais
+```
+
+## 5. Instalando Dependências do Projeto
+
+Abra o projeto no RStudio (`Intro_R_Slides.Rproj`) e execute:
+
+```r
+# Instalar todos os pacotes necessários
+install.packages(c(
+  # Pacotes do curso (ver seção anterior)
+  "tidyverse", "haven", "readxl", "lme4", "lavaan",
+  
+  # Geração de documentos
+  "rmarkdown", "knitr", "bookdown",
+  
+  # Visualizações especiais das demonstrações
+  "gganimate", "gifski", "av",  # Animações
+  "shiny", "shinydashboard",     # Dashboard
+  "igraph", "ggraph",            # Redes
+  "geobr", "sf"                  # Mapas
+))
+```
+
+## 6. Renderizando os Materiais
+
+### Slides (R Markdown → PDF)
+
+Os slides usam Beamer com o tema Metropolis:
+
+```r
+# Renderizar um slide específico
+rmarkdown::render("01_IntroSlides.Rmd")
+
+# Renderizar todos os slides
+arquivos_rmd <- list.files(pattern = "^\\d{2}_.*\\.Rmd$")
+purrr::walk(arquivos_rmd, rmarkdown::render)
+```
+
+::: {.callout-warning}
+## Erro com Metropolis?
+Se houver erro relacionado ao tema, certifique-se de que as fontes Fira estão instaladas:
+
+```r
+tinytex::tlmgr_install("fira")
+```
+:::
+
+### Livro Quarto
+
+```bash
+cd livro
+quarto render
+```
+
+O livro será gerado em `livro/_book/` nos formatos HTML e PDF.
+
+### Site Quarto
+
+```bash
+cd site
+quarto render
+```
+
+O site será gerado em `site/_site/`. Para pré-visualizar:
+
+```bash
+quarto preview
+```
+
+## 7. Executando as Demonstrações
+
+As demonstrações na pasta `demonstracoes/` são projetos independentes:
+
+```r
+# Mapa animado de violência
+source("demonstracoes/01_mapa_violencia.R")
+
+# Dashboard Shiny
+shiny::runApp("demonstracoes/02_dashboard_social/")
+
+# Rede de deputados
+source("demonstracoes/03_rede_deputados.R")
+
+# Word cloud de discursos
+source("demonstracoes/04_wordcloud_discursos.R")
+
+# Simulação de desigualdade
+source("demonstracoes/05_simulacao_desigualdade.R")
+```
+
+::: {.callout-note}
+## Dependências Extras
+Algumas demonstrações requerem dados externos ou APIs. Consulte o README.md de cada projeto.
+:::
+
+---
+
+# Verificação Final
+
+Use este checklist para confirmar que tudo está funcionando:
+
+- [ ] R instalado (versão 4.0+): `R.version.string`
+- [ ] RStudio abre sem erros
+- [ ] Rtools/Xcode funcionando: `pkgbuild::has_build_tools()`
+- [ ] Tidyverse instalado: `library(tidyverse)`
+- [ ] Quarto instalado: `quarto --version` no terminal
+- [ ] TinyTeX instalado: `tinytex::is_tinytex()`
+- [ ] Git configurado: `git --version`
+
+---
+
+# Recursos Adicionais
+
+- [Documentação Oficial do R](https://cran.r-project.org/manuals.html)
+- [Cheatsheets do RStudio](https://posit.co/resources/cheatsheets/)
+- [Comunidade R-Brasil (Telegram)](https://t.me/raboratories)
+- [Stack Overflow em Português](https://pt.stackoverflow.com/questions/tagged/r)
+- [R-bloggers](https://www.r-bloggers.com/)

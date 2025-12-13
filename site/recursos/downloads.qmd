@@ -1,0 +1,76 @@
+---
+title: "Downloads"
+subtitle: "Materiais do curso para download"
+---
+
+## Slides do Curso (PDF)
+
+Download dos slides de cada módulo em formato PDF para estudo offline ou impressão.
+
+### Parte I: Fundamentos
+
+| Módulo | Descrição | Download |
+|--------|-----------|----------|
+| 01 | O Básico do R | [📥 01_IntroSlides.pdf](../../01_IntroSlides.pdf) |
+| 02 | Tidyverse | [📥 02_Tidyverse.pdf](../../02_Tidyverse.pdf) |
+| 03 | Compreendendo Dados | [📥 03_UnderstandData.pdf](../../03_UnderstandData.pdf) |
+
+### Parte II: Análises Estatísticas
+
+| Módulo | Descrição | Download |
+|--------|-----------|----------|
+| 04 | Análises Básicas | [📥 04_BasicAnalyses.pdf](../../04_BasicAnalyses.pdf) |
+| 05 | Modelos Lineares Generalizados | [📥 05_GeneralizedLinearModels.pdf](../../05_GeneralizedLinearModels.pdf) |
+| 06 | Modelos Multinível | [📥 06_MultilevelModels.pdf](../../06_MultilevelModels.pdf) |
+| 07 | Outras Técnicas | [📥 07_OtherModels.pdf](../../07_OtherModels.pdf) |
+
+### Parte III: Tópicos Avançados
+
+| Módulo | Descrição | Download |
+|--------|-----------|----------|
+| 08 | Funções | [📥 08_Functions.pdf](../../08_Functions.pdf) |
+| 09 | Visualização Avançada | [📥 09_AdvancedPlotting.pdf](../../09_AdvancedPlotting.pdf) |
+| 10 | Text Mining | [📥 10_TextMining.pdf](../../10_TextMining.pdf) |
+
+---
+
+## Livro Completo
+
+O conteúdo do curso também está disponível em formato de livro:
+
+[📥 Introdução ao R para Ciências Sociais (PDF)](../../livro/_book/Introdução-ao-R-para-Ciências-Sociais.pdf)
+
+---
+
+## Scripts de Prática
+
+| Arquivo | Descrição |
+|---------|-----------|
+| [Practice.Rmd](../../Practice.Rmd) | Exercícios práticos gerais |
+| [Review_Section1.R](../../Review_Section1.R) | Revisão da Seção 1 |
+| [Review_Section2.R](../../Review_Section2.R) | Revisão da Seção 2 |
+
+---
+
+## Demonstrações
+
+Scripts completos das demonstrações impressionantes:
+
+| Projeto | Arquivo |
+|---------|---------|
+| Mapa Animado | [01_mapa_violencia.R](../../demonstracoes/01_mapa_violencia.R) |
+| Dashboard Shiny | [02_dashboard_social/](../../demonstracoes/02_dashboard_social) |
+| Rede Deputados | [03_rede_deputados.R](../../demonstracoes/03_rede_deputados.R) |
+| Word Cloud | [04_wordcloud_discursos.R](../../demonstracoes/04_wordcloud_discursos.R) |
+| Simulação | [05_simulacao_desigualdade.R](../../demonstracoes/05_simulacao_desigualdade.R) |
+
+---
+
+## Repositório Completo
+
+Clone o repositório para ter acesso a todos os materiais:
+
+```bash
+git clone https://github.com/leomartinsjf/intro-r-ciencias-sociais.git
+```
+

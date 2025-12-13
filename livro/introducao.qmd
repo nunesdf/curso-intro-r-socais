@@ -1,0 +1,161 @@
+# Introdução {.unnumbered}
+
+## O que é R?
+
+**R** é uma linguagem de programação e ambiente computacional desenvolvido especificamente para análise estatística e visualização de dados. Criado por Ross Ihaka e Robert Gentleman na Universidade de Auckland nos anos 1990, o R tornou-se uma das ferramentas mais populares para análise de dados no mundo acadêmico e profissional.
+
+### Características principais
+
+- **Gratuito e código aberto**: Qualquer pessoa pode usar, modificar e distribuir
+- **Multiplataforma**: Funciona em Windows, Mac e Linux
+- **Extensível**: Mais de 19.000 pacotes disponíveis no CRAN
+- **Comunidade ativa**: Milhões de usuários contribuindo globalmente
+
+## Por que aprender R?
+
+### Para pesquisadores em ciências sociais
+
+O R oferece vantagens específicas para sociólogos e cientistas sociais:
+
+1. **Reprodutibilidade**: Seus scripts documentam exatamente o que foi feito, permitindo que outros (e você mesmo no futuro) repliquem a análise.
+
+2. **Transparência metodológica**: Ao compartilhar seu código, você expõe suas decisões analíticas para escrutínio dos pares.
+
+3. **Flexibilidade**: Desde tabelas descritivas simples até modelagem de equações estruturais complexas.
+
+4. **Visualização**: O pacote `ggplot2` permite criar gráficos de qualidade para publicação.
+
+5. **Análise de texto**: Pacotes como `tidytext` e `quanteda` permitem análise textual de documentos, entrevistas e redes sociais.
+
+### Comparação com outras ferramentas
+
+| Característica | R | SPSS | Stata |
+|----------------|---|------|-------|
+| Custo | Gratuito | Pago | Pago |
+| Código aberto | ✓ | ✗ | ✗ |
+| Extensibilidade | Alta | Baixa | Média |
+| Curva de aprendizado | Moderada | Baixa | Moderada |
+| Gráficos | Excelente | Básico | Bom |
+| Métodos avançados | Excelente | Limitado | Bom |
+
+## RStudio: Seu ambiente de trabalho
+
+Embora o R possa ser usado diretamente, recomendamos fortemente o uso do **RStudio**, um ambiente de desenvolvimento integrado (IDE) que torna o trabalho com R muito mais produtivo.
+
+### Painéis do RStudio
+
+Ao abrir o RStudio, você verá quatro painéis principais:
+
+1. **Editor de Scripts** (superior esquerdo): Onde você escreve e salva seu código
+2. **Console** (inferior esquerdo): Onde o R executa comandos e mostra resultados
+3. **Ambiente/Histórico** (superior direito): Mostra objetos criados e comandos anteriores
+4. **Arquivos/Gráficos/Ajuda** (inferior direito): Navegação, visualizações e documentação
+
+## Instalação
+
+### Passo 1: Instalar o R
+
+1. Acesse [https://cran.r-project.org/](https://cran.r-project.org/)
+2. Clique no link correspondente ao seu sistema operacional
+3. Baixe e instale a versão mais recente
+
+### Passo 2: Instalar o RStudio
+
+1. Acesse [https://posit.co/download/rstudio-desktop/](https://posit.co/download/rstudio-desktop/)
+2. Baixe a versão gratuita (RStudio Desktop)
+3. Instale seguindo as instruções
+
+::: {.callout-tip}
+## Dica
+Sempre instale o R primeiro, depois o RStudio. O RStudio precisa encontrar uma instalação do R para funcionar.
+:::
+
+## Primeiros passos
+
+Após instalar, abra o RStudio e experimente digitar no Console:
+
+```{r}
+# Seu primeiro comando em R!
+print("Olá, Sociologia!")
+```
+
+Parabéns! Você acabou de executar seu primeiro código em R.
+
+```{r}
+# Operações matemáticas básicas
+2 + 2
+10 / 3
+5^2
+```
+
+## Estrutura deste livro
+
+### Parte I: Fundamentos (Capítulos 1-3)
+
+Você aprenderá:
+
+- Como o R organiza dados em objetos
+- Como importar seus próprios dados
+- Como manipular dados com o tidyverse
+- Como explorar e descrever seus dados
+
+### Parte II: Análises Estatísticas (Capítulos 4-7)
+
+Você aprenderá:
+
+- Testes de hipóteses (t, ANOVA)
+- Regressão linear e logística
+- Modelos lineares generalizados
+- Modelos multinível
+- Mediação e equações estruturais
+
+### Parte III: Tópicos Avançados (Capítulos 8-10)
+
+Você aprenderá:
+
+- Criar suas próprias funções
+- Visualizações avançadas com ggplot2
+- Análise de texto (text mining)
+
+## Convenções de código
+
+Ao longo do livro, o código R aparece em blocos formatados:
+
+```{r}
+#| eval: false
+# Isso é um comentário - o R ignora tudo após #
+x <- 5        # Atribuição de valor
+mean(x)       # Chamada de função
+```
+
+O símbolo `<-` é o operador de atribuição em R (lê-se "recebe"). Você também pode usar `=`, mas `<-` é a convenção preferida.
+
+## Obtendo ajuda
+
+Quando tiver dúvidas sobre uma função, use:
+
+```{r}
+#| eval: false
+?mean          # Abre a documentação da função mean
+help(mean)     # Equivalente
+```
+
+Para buscas mais amplas:
+
+```{r}
+#| eval: false
+??regression   # Busca por "regression" em toda a documentação
+```
+
+::: {.callout-note}
+## Recursos online
+
+- [Stack Overflow](https://stackoverflow.com/questions/tagged/r) - Perguntas e respostas
+- [R-bloggers](https://www.r-bloggers.com/) - Tutoriais e dicas
+- [Tidyverse](https://www.tidyverse.org/) - Documentação oficial
+- [R for Data Science](https://r4ds.had.co.nz/) - Livro online gratuito
+:::
+
+---
+
+Agora que você tem uma visão geral, vamos começar! No próximo capítulo, aprenderemos sobre os tipos de dados e objetos fundamentais do R.

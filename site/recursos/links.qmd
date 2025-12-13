@@ -1,0 +1,127 @@
+---
+title: "Links Úteis"
+subtitle: "Recursos externos para continuar aprendendo"
+---
+
+## Livros Online Gratuitos
+
+### Em Português
+
+- [**Ciência de Dados em R**](https://livro.curso-r.com/) - Curso-R
+  Livro completo cobrindo desde o básico até tópicos avançados.
+
+- [**R para Ciência de Dados**](https://cienciadedatos.github.io/pt-r4ds/) - Tradução do R4DS
+  Tradução do famoso livro de Hadley Wickham.
+
+### Em Inglês
+
+- [**R for Data Science (2e)**](https://r4ds.hadley.nz/) - Hadley Wickham
+  O livro fundamental para aprender tidyverse.
+
+- [**Advanced R**](https://adv-r.hadley.nz/) - Hadley Wickham
+  Para quando você quiser ir além do básico.
+
+- [**R Graphics Cookbook**](https://r-graphics.org/) - Winston Chang
+  Receitas práticas para visualização de dados.
+
+- [**Hands-On Programming with R**](https://rstudio-education.github.io/hopr/)
+  Excelente para aprender programação em R.
+
+---
+
+## Cursos Online
+
+### Gratuitos
+
+- [**Curso-R**](https://www.curso-r.com/) - Cursos em português
+- [**Coursera - R Programming**](https://www.coursera.org/learn/r-programming) - Johns Hopkins
+- [**DataCamp**](https://www.datacamp.com/courses/free-introduction-to-r) - Intro gratuita
+
+### Pagos
+
+- [**posit::conf**](https://posit.co/conference/) - Workshop intensivo
+- [**RStudio Primers**](https://rstudio.cloud/learn/primers) - Tutoriais interativos
+
+---
+
+## Datasets Brasileiros
+
+### Dados Oficiais
+
+| Fonte | Descrição | Link |
+|-------|-----------|------|
+| **IBGE** | Censos, PNAD, pesquisas | [sidra.ibge.gov.br](https://sidra.ibge.gov.br/) |
+| **DATASUS** | Dados de saúde | [datasus.saude.gov.br](https://datasus.saude.gov.br/) |
+| **Atlas da Violência** | Indicadores de violência | [ipea.gov.br/atlasviolencia](https://www.ipea.gov.br/atlasviolencia/) |
+| **INEP** | Dados educacionais | [inep.gov.br](https://www.gov.br/inep/) |
+| **TSE** | Dados eleitorais | [tse.jus.br/eleicoes/estatisticas](https://www.tse.jus.br/eleicoes/estatisticas) |
+
+### Pacotes R para Dados Brasileiros
+
+```r
+# Dados geográficos do Brasil
+install.packages("geobr")
+
+# PIB dos municípios
+install.packages("ribge")
+
+# Dados eleitorais
+install.packages("electionsBR")
+
+# Dados da Câmara dos Deputados
+install.packages("congressbr")
+```
+
+---
+
+## Comunidades
+
+### Brasileiras
+
+- [**R Brasil (Telegram)**](https://t.me/raborabrasil) - Comunidade ativa
+- [**Curso-R (Blog)**](https://blog.curso-r.com/) - Posts e tutoriais
+- [**R-Ladies São Paulo**](https://rladies-sp.org/) - Comunidade inclusiva
+
+### Internacionais
+
+- [**RStudio Community**](https://community.rstudio.com/) - Fórum oficial
+- [**R-bloggers**](https://www.r-bloggers.com/) - Agregador de blogs
+- [**#rstats no Twitter/X**](https://twitter.com/hashtag/rstats) - Comunidade ativa
+
+---
+
+## Ferramentas Úteis
+
+### IDEs e Editores
+
+- [**RStudio Desktop**](https://posit.co/download/rstudio-desktop/) - IDE padrão (gratuito)
+- [**Positron**](https://positron.posit.co/) - Novo IDE da Posit
+- [**VS Code + R Extension**](https://marketplace.visualstudio.com/items?itemName=REditorSupport.r) - Alternativa leve
+
+### Documentação
+
+- [**Quarto**](https://quarto.org/) - Publicação técnico-científica
+- [**R Markdown**](https://rmarkdown.rstudio.com/) - Documentos reproduzíveis
+- [**Shiny**](https://shiny.rstudio.com/) - Apps web interativos
+
+### Pacotes Essenciais
+
+```r
+# Metapacote com os principais
+install.packages("tidyverse")
+
+# Inclui: ggplot2, dplyr, tidyr, readr, purrr, tibble, stringr, forcats
+```
+
+---
+
+## Cheatsheets
+
+Folhas de referência rápida (em PDF):
+
+- [Data Visualization with ggplot2](https://rstudio.github.io/cheatsheets/data-visualization.pdf)
+- [Data Transformation with dplyr](https://rstudio.github.io/cheatsheets/data-transformation.pdf)
+- [Data Import](https://rstudio.github.io/cheatsheets/data-import.pdf)
+- [String Manipulation](https://rstudio.github.io/cheatsheets/strings.pdf)
+
+[Ver todos os cheatsheets →](https://posit.co/resources/cheatsheets/)

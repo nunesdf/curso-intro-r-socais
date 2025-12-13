@@ -1,0 +1,50 @@
+{
+  "index.qmd": {
+    "index.html": "87c98773"
+  },
+  "prefacio.qmd": {
+    "prefacio.html": "e5fec1ed"
+  },
+  "sobre-autor.qmd": {
+    "sobre-autor.html": "3d6c380c"
+  },
+  "introducao.qmd": {
+    "introducao.html": "8652f23f"
+  },
+  "01-basico.qmd": {
+    "01-basico.html": "9160185c"
+  },
+  "02-tidyverse.qmd": {
+    "02-tidyverse.html": "23e4946a"
+  },
+  "03-compreensao.qmd": {
+    "03-compreensao.html": "37585c6b"
+  },
+  "04-analises.qmd": {
+    "04-analises.html": "8a29beec"
+  },
+  "05-glm.qmd": {
+    "05-glm.html": "18629305"
+  },
+  "06-multinivel.qmd": {
+    "06-multinivel.html": "4395bfe5"
+  },
+  "07-outras-tecnicas.qmd": {
+    "07-outras-tecnicas.html": "97b0c649"
+  },
+  "08-funcoes.qmd": {
+    "08-funcoes.html": "110f0465"
+  },
+  "09-visualizacao.qmd": {
+    "09-visualizacao.html": "17ff9687"
+  },
+  "10-textmining.qmd": {
+    "10-textmining.html": "d5faabd5"
+  },
+  "apendice.qmd": {
+    "apendice.html": "ae9034bd"
+  },
+  "references.qmd": {
+    "references.html": "82069851"
+  }
+}

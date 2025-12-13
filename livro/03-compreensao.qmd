@@ -1,0 +1,3 @@
+# Compreendendo Dados {#sec-compreensao}
+
+{{< include ../_shared/capitulos/03-compreensao.qmd >}}

@@ -1,0 +1,304 @@
+---
+title: "Capítulo 3: Compreendendo e Descrevendo Seus Dados"
+author: "Daniel Nunes"
+date: "Dezembro 2025"
+institute: "Universidade de Brasília"
+fontsize: 9pt
+output:
+  beamer_presentation:
+    theme: "metropolis"
+    latex_engine: xelatex
+    toc: true
+    fig_width: 4
+    fig_height: 2.5
+    fig_caption: false
+    df_print: default
+    keep_tex: true
+    incremental: false
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, comment = "")
+```
+
+# Introdução
+
+## Compreendendo e Descrevendo Seus Dados
+
+Vamos pegar o que aprendemos nos dois capítulos anteriores e usá-los juntos para ter maneiras simples, mas poderosas, de entender seus dados. Este capítulo será dividido em:
+
+1. Estatísticas Descritivas
+2. Visualizações
+
+Os dois andam de mãos dadas para entender o que está acontecendo nos seus dados. 
+
+## Explorando Dados
+
+Geralmente estamos mais interessados em três coisas quando exploramos nossos dados: 
+
+1. **entender distribuições**, 
+2. **entender relações**, e 
+3. **procurar outliers ou erros**.
+
+
+# Estatísticas Descritivas
+## Estatísticas Descritivas
+
+Vários métodos para descobrir estatísticas descritivas de forma sucinta foram desenvolvidos para `R`. 
+
+* Meu favorito (divulgação completa: é um que eu fiz, então posso ser tendencioso) é a função `table1` no pacote `furniture`.
+* Ela foi projetada para ser simples e completa. 
+* Produz uma tabela bem formatada que você pode facilmente exportar e usar como tabela em um relatório ou artigo.[^tab1]
+
+[^tab1]: É chamada "table1" porque uma boa tabela descritiva é frequentemente encontrada na primeira tabela de muitos artigos acadêmicos.
+
+## Tabela 1
+
+Primeiro vamos criar um conjunto de dados fictício e mostraremos a construção básica do `table1`.
+
+```{r, message=FALSE, warning=FALSE}
+library(furniture)
+df <- data.frame(
+  "A" = c(1, 2, 1, 4, 3, NA),
+  "B" = c(1.4, 2.1, 4.6, 2.0, NA, 3.4),
+  "C" = c(0, 0, 1, 1, 1, 1),
+  "D" = rnorm(6)
+)
+```
+
+## Tabela 1
+
+Isso pode rapidamente te dar médias e desvios padrão (ou contagens e percentagens para variáveis categóricas).
+
+"A" e "C" são supostos serem fatores neste conjunto de dados fictício.
+
+```{r, message=FALSE, warning=FALSE}
+df$A <- factor(df$A, labels = c("baixa", "media_baixa", "media_alta", "alta"))
+df$C <- factor(df$C, labels = c("masculino", "feminino"))
+```
+
+## Tabela 1
+
+Então podemos usar `table1()`.
+
+```{r, message=FALSE, warning=FALSE}
+table1(df, A, B, C, D)
+```
+
+
+## Tabela 1
+
+Agora vemos as contagens e percentagens para as variáveis fator. Mas agora podemos dar um passo adiante e procurar relações. O código abaixo mostra as médias/desvios padrão ou contagens/percentagens por uma variável de agrupamento--neste caso, `C` (sexo).
+
+```{r, message=FALSE, warning=FALSE}
+table1(df, A, B, D,
+  splitby = ~C
+)
+```
+
+## Tabela 1
+
+Também podemos testar diferenças por grupo (embora isso não seja particularmente bom com um tamanho de amostra de 5). Produz um aviso já que a aproximação $\chi^2$ não é precisa com células tão pequenas.
+
+```{r, message=FALSE, warning=FALSE}
+table1(df, A, B, D,
+  splitby = ~C,
+  test = TRUE
+)
+```
+
+## Tabela 1
+
+Finalmente, podemos brincar com a formatação um pouco para corresponder ao que precisamos:
+
+```{r, message=FALSE, warning=FALSE}
+table1(df, A, B, D,
+  splitby = ~C,
+  test = TRUE,
+  type = c("simple", "condense")
+)
+```
+
+## Tabela 1
+
+Então com três ou quatro linhas curtas de código podemos ter uma boa ideia sobre variáveis que podem estar relacionadas à variável de agrupamento e qualquer ausência de dados nas variáveis fator. Há muito mais que você pode fazer com `table1` e há vinhetas e tutoriais disponíveis para aprender mais.[^tutorials]
+
+[^tutorials]: [tysonstanley.github.io](tysonstanley.github.io)
+
+## Outras Funções Descritivas
+
+Outras funções descritivas rápidas existem; aqui estão algumas delas.
+```{r, eval=FALSE}
+summary(df) ## estatísticas descritivas para cada variável nos dados
+
+library(psych) ## instale primeiro
+describe(df) ## produz estatísticas resumidas para variáveis contínuas
+
+library(Hmisc) ## instale primeiro
+Hmisc::describe(df) ## dá resumo para cada variável separadamente
+```
+
+
+# Visualizações
+## Visualizações
+
+Entender seus dados, na minha experiência, geralmente requer visualizações. 
+
+Pode nos ajudar a:
+
+* entender as distribuições e relações
+* pegar erros nos dados
+* encontrar outliers que poderiam estar influenciando muito qualquer modelo
+
+## `ggplot2`
+
+Para visualizações simples, mas atraentes, vamos usar o `ggplot2`. 
+
+> Este pacote é usado para produzir gráficos de nível profissional para muitas organizações de jornalismo (ex: FiveThirtyEight). Esses gráficos rapidamente ficam com qualidade de apresentação e podem ser usados para impressionar seu chefe, seu orientador ou seus amigos.
+
+## `ggplot2`
+
+Este pacote tem uma sintaxe direta. É construído adicionando camadas ao gráfico. 
+
+```{r}
+library(ggplot2) ## primeiro instale usando install.packages("ggplot2")
+```
+
+## `ggplot2`
+
+Primeiro, temos uma boa função `qplot` que nos fornece um "gráfico rápido". Ela decide rapidamente que tipo de gráfico é útil dado os dados e variáveis que você fornece.
+
+```{r}
+qplot(df$A) ## Faz um histograma simples
+```
+
+## `ggplot2`
+
+```{r}
+qplot(df$D, df$B) ## Faz um gráfico de dispersão
+```
+
+## `ggplot2`
+
+Para um pouco mais de controle sobre o gráfico, você pode usar a função `ggplot`. A primeira parte é a parte `ggplot`. A partir daí, adicionamos camadas. Essas camadas geralmente começam com `geom_` e depois têm o tipo de gráfico. 
+
+## `ggplot2`
+
+Abaixo, começamos dizendo ao `ggplot` o básico do gráfico e então construímos um boxplot. O eixo x é a variável "C" (sexo) e o eixo y é a variável "D" e então colorimos pela variável "C" também.
+
+```{r}
+ggplot(df, aes(x = C, y = D)) +
+  geom_boxplot(aes(color = C))
+```
+
+## `ggplot2`
+
+Aqui estão mais alguns exemplos:
+```{r}
+ggplot(df, aes(x = C)) +
+  geom_bar(stat = "count", aes(fill = C))
+```
+
+## `ggplot2`
+
+```{r}
+ggplot(df, aes(x = B, y = D)) +
+  geom_point(aes(color = C))
+```
+*Note que o aviso que diz que removeu uma linha é porque tínhamos um valor ausente em "C".*
+
+## `ggplot2`
+Vamos fazer o primeiro novamente, mas com alguns ajustes estéticos. Note que apenas adicionamos duas linhas extras dizendo ao `ggplot2` como queremos que algumas coisas pareçam.[^look] 
+
+[^look]: Isso é apenas arranhando a superfície do que podemos mudar nos gráficos.
+
+## Um Exemplo Final
+
+```{r}
+ggplot(df, aes(x = C, y = D)) +
+  geom_boxplot(aes(color = C)) +
+  theme_bw() +
+  scale_color_manual(values = c("dodgerblue4", "coral2"))
+```
+
+## Um Exemplo Final
+
+* `theme_bw()` torna o fundo branco, 
+* o `scale_color_manual()` nos permite mudar as cores no gráfico. 
+
+Você pode ter uma boa ideia de quantos tipos de gráficos pode fazer indo a [http://docs.ggplot2.org/current][ggplot2]. 
+
+Quase qualquer gráfico informativo que você precise fazer como pesquisador é possível com `ggplot2`.
+
+[ggplot2]: http://docs.ggplot2.org/current/
+
+Usaremos `ggplot2` extensivamente no curso para ajudar a entender nossos dados e nossos modelos, bem como comunicar nossos resultados.
+
+# Aplicação: Desigualdade e Violência
+
+## Explorando Dados Sociais Brasileiros
+
+Vamos aplicar o que aprendemos para explorar a relação entre **desigualdade** e **violência** - um tema central na sociologia brasileira.
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+set.seed(123)
+n <- 200
+dados_sociais <- data.frame(
+  regiao = sample(c("Norte", "Nordeste", "Sul", "Sudeste", "Centro-Oeste"),
+    n,
+    replace = TRUE, prob = c(0.15, 0.30, 0.15, 0.30, 0.10)
+  ),
+  renda = round(runif(n, 500, 8000), 0),
+  escolaridade = sample(c("Fundamental", "Médio", "Superior"), n,
+    replace = TRUE, prob = c(0.40, 0.40, 0.20)
+  ),
+  vitima_violencia = sample(c("Sim", "Não"), n, replace = TRUE, prob = c(0.25, 0.75)),
+  cor_raca = sample(c("Branca", "Preta", "Parda"), n,
+    replace = TRUE, prob = c(0.40, 0.15, 0.45)
+  )
+)
+```
+
+## Tabela Descritiva: Vitimização por Raça
+
+```{r, message=FALSE, warning=FALSE}
+library(furniture)
+table1(dados_sociais, renda, escolaridade,
+  splitby = ~cor_raca
+)
+```
+
+## Visualizando Desigualdade de Renda
+
+```{r, message=FALSE, warning=FALSE}
+library(ggplot2)
+ggplot(dados_sociais, aes(x = cor_raca, y = renda, fill = cor_raca)) +
+  geom_boxplot() +
+  labs(
+    title = "Distribuição de Renda por Cor/Raça",
+    x = "Cor/Raça", y = "Renda (R$)"
+  ) +
+  theme_minimal()
+```
+
+## Vitimização por Região
+
+```{r}
+table1(dados_sociais, vitima_violencia,
+  splitby = ~regiao
+)
+```
+
+## O Que os Dados Nos Dizem?
+
+Ao explorar dados sociais, sempre pergunte:
+
+> 1. Quais padrões emergem nas **distribuições**?
+> 2. Existem **relações** entre variáveis (ex: renda e vitimização)?
+> 3. Há **outliers** ou valores suspeitos que precisam de atenção?
+
+**Próximo passo:** No Capítulo 4, testaremos se essas diferenças são estatisticamente significativas!
+
+-----
+
+\centerline{\includegraphics[height=7in]{Figures/grass_landscape_arch.jpg}}
