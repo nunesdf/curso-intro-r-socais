@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Tidyverse – Introdução ao R para Ciências Sociais</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-597958c53c93a607afca12fd375c57ed.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-7ac2f9da8c2617a4fdd15004b4601015.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-597958c53c93a607afca12fd375c57ed.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-ee4cd1adaba0063467508ace71434c93.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-9b17389c8923c21492fe4f315b90cc96.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-ee4cd1adaba0063467508ace71434c93.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nenhum resultado",
+    "search-matching-documents-text": "documentos correspondentes",
+    "search-copy-link-title": "Copiar link para a busca",
+    "search-hide-matches-text": "Esconder correspondências adicionais",
+    "search-more-match-text": "mais correspondência neste documento",
+    "search-more-matches-text": "mais correspondências neste documento",
+    "search-clear-button-title": "Limpar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Procurar"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Introdução ao R para Ciências Sociais</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Procurar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Alternar de navegação" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Início</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-módulos" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Módulos</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-módulos">    
+        <li>
+    <a class="dropdown-item" href="../modulos/index.html">
+ <span class="dropdown-text">Visão Geral</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Parte I: Fundamentos</li>
+        <li>
+    <a class="dropdown-item" href="../modulos/01-basico.html">
+ <span class="dropdown-text">1. O Básico do R - parte 1</span></a>
+  </li>  
+        <li class="dropdown-header">Parte I: Manipulações básica de dados com a linguagem R</li>
+        <li>
+    <a class="dropdown-item" href="../modulos/02-manipulando-dados.html">
+ <span class="dropdown-text">2. O Básico do R - parte 2</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../modulos/03-tidyverse.html">
+ <span class="dropdown-text">3. Tidiverse</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../modulos/04-compreensao.html">
+ <span class="dropdown-text">4. Compreendendo Dados</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Parte II: Análises</li>
+        <li>
+    <a class="dropdown-item" href="../modulos/05-analises.html">
+ <span class="dropdown-text">5. Análises Básicas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../modulos/06-glm.html">
+ <span class="dropdown-text">6. Modelos Lineares Generalizados</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../modulos/07-multinivel.html">
+ <span class="dropdown-text">7. Modelos Multinível</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../modulos/08-outras-tecnicas.html">
+ <span class="dropdown-text">8. Outras Técnicas</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Parte III: Avançado</li>
+        <li>
+    <a class="dropdown-item" href="../modulos/09-funcoes.html">
+ <span class="dropdown-text">9. Funções</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../modulos/10-visualizacao.html">
+ <span class="dropdown-text">10. Visualização Avançada</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../modulos/11-textmining.html">
+ <span class="dropdown-text">11. Text Mining</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../demonstracoes/index.html"> 
+<span class="menu-text">Demonstrações</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-recursos" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Recursos</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-recursos">    
+        <li>
+    <a class="dropdown-item" href="../recursos/inicio-rapido.html">
+ <span class="dropdown-text">🚀 Início Rápido</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../recursos/setup-completo.html">
+ <span class="dropdown-text">🔧 Setup Completo</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../recursos/downloads.html">
+ <span class="dropdown-text">Downloads</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../recursos/exercicios.html">
+ <span class="dropdown-text">Exercícios</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../recursos/glossario.html">
+ <span class="dropdown-text">Glossário</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../recursos/faq.html">
+ <span class="dropdown-text">FAQ</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../recursos/links.html">
+ <span class="dropdown-text">Links Úteis</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../sobre.html"> 
+<span class="menu-text">Sobre</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/nunesdf/curso-intro-r-socais"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Nesta página</h2>
+   
+  <ul>
+  <li><a href="#o-tidyverse" id="toc-o-tidyverse" class="nav-link active" data-scroll-target="#o-tidyverse">O Tidyverse</a>
+  <ul class="collapse">
+  <li><a href="#por-que-usar-o-tidyverse" id="toc-por-que-usar-o-tidyverse" class="nav-link" data-scroll-target="#por-que-usar-o-tidyverse">Por que usar o tidyverse?</a></li>
+  <li><a href="#por-que-usar-o-tidyverse-neste-curso" id="toc-por-que-usar-o-tidyverse-neste-curso" class="nav-link" data-scroll-target="#por-que-usar-o-tidyverse-neste-curso">Por que usar o tidyverse neste curso?</a></li>
+  </ul></li>
+  <li><a href="#o-pipe-ou-ceci-nest-pas-une-pipe" id="toc-o-pipe-ou-ceci-nest-pas-une-pipe" class="nav-link" data-scroll-target="#o-pipe-ou-ceci-nest-pas-une-pipe">O Pipe ou “ceci n’est pas une pipe”</a></li>
+  <li><a href="#hora-de-merendar-ingerindo-datasets-e-cuspindo-dataframes" id="toc-hora-de-merendar-ingerindo-datasets-e-cuspindo-dataframes" class="nav-link" data-scroll-target="#hora-de-merendar-ingerindo-datasets-e-cuspindo-dataframes">Hora de merendar: ingerindo <strong>datasets</strong> e <strong>cuspindo</strong> dataframes</a></li>
+  <li><a href="#mergulhando-no-tidyerse" id="toc-mergulhando-no-tidyerse" class="nav-link" data-scroll-target="#mergulhando-no-tidyerse">Mergulhando no <strong>tidyerse</strong></a></li>
+  <li><a href="#filtrando-linhas-com-dplyrfilter" id="toc-filtrando-linhas-com-dplyrfilter" class="nav-link" data-scroll-target="#filtrando-linhas-com-dplyrfilter">Filtrando Linhas com <code>dplyr::filter()</code></a></li>
+  <li><a href="#criando-e-modificando-variáveis-com-dplyrmutate" id="toc-criando-e-modificando-variáveis-com-dplyrmutate" class="nav-link" data-scroll-target="#criando-e-modificando-variáveis-com-dplyrmutate">Criando e Modificando Variáveis com <code>dplyr::mutate()</code></a></li>
+  <li><a href="#agrupando-e-resumindo" id="toc-agrupando-e-resumindo" class="nav-link" data-scroll-target="#agrupando-e-resumindo">Agrupando e Resumindo</a></li>
+  <li><a href="#usando-o-pacote-furniture" id="toc-usando-o-pacote-furniture" class="nav-link" data-scroll-target="#usando-o-pacote-furniture">Usando o pacote <code>furniture</code></a></li>
+  <li><a href="#remodelando-dados" id="toc-remodelando-dados" class="nav-link" data-scroll-target="#remodelando-dados">Remodelando Dados</a>
+  <ul class="collapse">
+  <li><a href="#formato-largo" id="toc-formato-largo" class="nav-link" data-scroll-target="#formato-largo">Formato Largo</a></li>
+  </ul></li>
+  <li><a href="#formato-longo" id="toc-formato-longo" class="nav-link" data-scroll-target="#formato-longo">Formato Longo</a></li>
+  <li><a href="#converter-de-longo-para-largo" id="toc-converter-de-longo-para-largo" class="nav-link" data-scroll-target="#converter-de-longo-para-largo">Converter de Longo para Largo</a></li>
+  <li><a href="#juntando-conjuntos-de-dados" id="toc-juntando-conjuntos-de-dados" class="nav-link" data-scroll-target="#juntando-conjuntos-de-dados">Juntando Conjuntos de Dados</a>
+  <ul class="collapse">
+  <li><a href="#tipos-de-join" id="toc-tipos-de-join" class="nav-link" data-scroll-target="#tipos-de-join">Tipos de Join</a></li>
+  <li><a href="#exemplo-prático" id="toc-exemplo-prático" class="nav-link" data-scroll-target="#exemplo-prático">Exemplo Prático</a></li>
+  </ul></li>
+  <li><a href="#ordenando-dados" id="toc-ordenando-dados" class="nav-link" data-scroll-target="#ordenando-dados">Ordenando Dados</a></li>
+  <li><a href="#exercícios" id="toc-exercícios" class="nav-link" data-scroll-target="#exercícios">Exercícios</a>
+  <ul class="collapse">
+  <li><a href="#exercício-1-análise-da-pnad" id="toc-exercício-1-análise-da-pnad" class="nav-link" data-scroll-target="#exercício-1-análise-da-pnad">Exercício 1: Análise da PNAD</a></li>
+  <li><a href="#exercício-2-taxa-de-homicídios" id="toc-exercício-2-taxa-de-homicídios" class="nav-link" data-scroll-target="#exercício-2-taxa-de-homicídios">Exercício 2: Taxa de Homicídios</a></li>
+  <li><a href="#exercício-3-remodelagem" id="toc-exercício-3-remodelagem" class="nav-link" data-scroll-target="#exercício-3-remodelagem">Exercício 3: Remodelagem</a></li>
+  </ul></li>
+  <li><a href="#resumo-do-capítulo" id="toc-resumo-do-capítulo" class="nav-link" data-scroll-target="#resumo-do-capítulo">Resumo do Capítulo</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title">Tidyverse</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Código</button></div></div>
+<p class="subtitle lead">Manipulação de dados com dplyr e pipes</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Objetivos de Aprendizagem
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Ao final deste capítulo, você será capaz de:</p>
+<ul>
+<li>Entender a filosofia do tidyverse</li>
+<li>Usar o operador pipe (<code>%&gt;%</code>) para encadear operações</li>
+<li>Selecionar e filtrar dados com <code>select()</code> e <code>filter()</code></li>
+<li>Agrupar e resumir dados com <code>group_by()</code> e <code>summarize()</code></li>
+<li>Remodelar dados entre formatos largo e longo</li>
+<li>Juntar (mesclar) múltiplos conjuntos de dados</li>
+</ul>
+</div>
+</div>
+<section id="o-tidyverse" class="level2">
+<h2 class="anchored" data-anchor-id="o-tidyverse">O Tidyverse</h2>
+<p>No módulo anterior trabalhamos com a “gramática básica” do R: data frames, vetores, filtragem e criação de variáveis usando a sintaxe tradicional (<code>df[...]</code>, <code>$</code>, etc.).<br>
+A partir de agora, vamos começar a usar uma <em>gramática de dados</em> mais moderna e coerente, muito adotada em pesquisas em ciências sociais e em projetos de análise de dados: o <strong>tidyverse</strong>.</p>
+<p>O <strong>tidyverse</strong> é uma coleção de pacotes R projetados para ciência de dados. Esses pacotes: - compartilham a <strong>mesma lógica de escrita</strong> (os mesmos “verbos” e padrões de argumentos); - foram pensados para trabalhar <strong>juntos</strong> em um fluxo único: importar → limpar → transformar → visualizar; - são amplamente usados em projetos aplicados, como os que você encontrará em grupos de pesquisa, laboratórios e consultorias.</p>
+<p>No nosso curso, vamos usar o tidyverse para manipular e visualizar dados com aplicação para os interesses de pesquisa em Ciências Sociais (como microdados sobre saúde, educação e segurança pública).</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Os pacotes principais incluem:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 84%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pacote</th>
+<th>Função principal</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>dplyr</code></td>
+<td>Manipulação de dados (filtrar, selecionar, criar variáveis)</td>
+</tr>
+<tr class="even">
+<td><code>tidyr</code></td>
+<td>Organização de dados (de “largo” para “longo” e vice-versa)</td>
+</tr>
+<tr class="odd">
+<td><code>ggplot2</code></td>
+<td>Visualização de dados (gráficos)</td>
+</tr>
+<tr class="even">
+<td><code>readr</code></td>
+<td>Importação de dados (especialmente arquivos texto/CSV)</td>
+</tr>
+<tr class="odd">
+<td><code>stringr</code></td>
+<td>Manipulação de texto (strings)</td>
+</tr>
+<tr class="even">
+<td><code>forcats</code></td>
+<td>Manipulação de fatores (categorias)</td>
+</tr>
+</tbody>
+</table>
+<section id="por-que-usar-o-tidyverse" class="level3">
+<h3 class="anchored" data-anchor-id="por-que-usar-o-tidyverse">Por que usar o tidyverse?</h3>
+</section>
+<section id="por-que-usar-o-tidyverse-neste-curso" class="level3">
+<h3 class="anchored" data-anchor-id="por-que-usar-o-tidyverse-neste-curso">Por que usar o tidyverse neste curso?</h3>
+<ol type="1">
+<li><p><strong>Consistência</strong><br>
+As funções seguem padrões similares de nomes e argumentos (<code>filter()</code>, <code>select()</code>, <code>mutate()</code>, <code>summarize()</code>), o que facilita aprender uma vez e reaproveitar a lógica em vários contextos.</p></li>
+<li><p><strong>Legibilidade</strong><br>
+O código fica mais próximo de uma frase em português do tipo:<br>
+&gt; “Pegue a base, filtre tal grupo, crie tal variável, calcule o resumo e depois faça o gráfico.”<br>
+Isso é especialmente importante quando você trabalha em equipe ou precisa revisitar seu código meses depois.</p></li>
+<li><p><strong>Eficiência</strong><br>
+As funções do tidyverse são otimizadas para lidar com bases grandes, algo comum em dados sociais (Enade, Censo, RAIS, surveys etc.).</p></li>
+<li><p><strong>Comunidade e reprodutibilidade</strong><br>
+O tidyverse é hoje uma das principais referências em ciência de dados com R. Grande parte de tutoriais, cursos, pacotes complementares e materiais de pesquisa usam essa “língua franca”, o que facilita muito seguir exemplos e adaptar códigos para seus próprios projetos.</p></li>
+</ol>
+<p>Ao longo dos próximos blocos, vamos reescrever operações que já conhecemos (filtrar, selecionar colunas, criar variáveis) usando o tidyverse, para construir um <strong>fluxo de trabalho mais claro e reprodutível</strong> para as análises em ciências sociais.</p>
+</section>
+</section>
+<section id="o-pipe-ou-ceci-nest-pas-une-pipe" class="level2">
+<h2 class="anchored" data-anchor-id="o-pipe-ou-ceci-nest-pas-une-pipe">O Pipe ou “ceci n’est pas une pipe”</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">include_graphics</span>(<span class="st">"figs_site/MagrittePipe.jpg"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figs_site/MagrittePipe.jpg" class="img-fluid figure-img" style="width:90.0%"></p>
+<figcaption>A Traição das Imagens (Isto Não É Um Cachimbo/Ceci n’est pas une pipe), 1929, de René Magritte.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Quando começamos a combinar várias operações em sequência (filtrar, depois criar variáveis, depois resumir, depois ordenar…), o código em R pode virar uma “matrioska de parênteses”, difícil de ler e de depurar. O <strong>pipe</strong> (<code>%&gt;%</code>), do pacote <strong>magrittr</strong> (e muito usado no tidyverse), foi criado justamente para deixar essa sequência de operações mais <strong>legível</strong>.</p>
+<p>A ideia é simples: o pipe pega o resultado de uma expressão e <strong>“empurra” para a próxima função</strong>, como se estivesse dizendo:<br>
+&gt; “pegue este objeto <strong>e então</strong> faça tal coisa com ele”.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Sem pipe (difícil de ler)</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">mean</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>)), <span class="dv">2</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 3</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Com pipe (mais legível)</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>) <span class="sc">%&gt;%</span> </span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mean</span>() <span class="sc">%&gt;%</span> </span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 3</code></pre>
+</div>
+</div>
+<p>Sem o pipe, você precisa ler a expressão <strong>“de dentro para fora”</strong>:</p>
+<ul>
+<li>primeiro <code>c(1, 2, 3, 4, 5)</code>,</li>
+<li>depois <code>mean(...)</code>,</li>
+<li>depois <code>round(..., 2)</code>.</li>
+</ul>
+<p>Para expressões mais longas, essa <strong>cascata de parênteses</strong> rapidamente fica confusa e difícil de conferir ou editar.</p>
+<p>Com o pipe, a leitura muda: o código passa a ser lido <strong>de cima para baixo, da esquerda para a direita</strong>, quase como uma frase em português:</p>
+<ul>
+<li>pegue o vetor <code>c(1, 2, 3, 4, 5)</code>;</li>
+<li><strong>e então</strong> calcule a média;</li>
+<li><strong>e então</strong> arredonde com duas casas decimais.</li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Dica</span>Atalho de teclado
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>No RStudio, use <code>Ctrl + Shift + M</code> (Windows/Linux) ou <code>Cmd + Shift + M</code> (Mac) para inserir o pipe. No contexto do nosso curso, o pipe é uma peça central da “gramática tidyverse”: ele permite encadear transformações em dados de pesquisa (como bases do Enade, Censo, RAIS etc.) de forma muito mais clara e reprodutível.</p>
+</div>
+</div>
+</section>
+<section id="hora-de-merendar-ingerindo-datasets-e-cuspindo-dataframes" class="level2">
+<h2 class="anchored" data-anchor-id="hora-de-merendar-ingerindo-datasets-e-cuspindo-dataframes">Hora de merendar: ingerindo <strong>datasets</strong> e <strong>cuspindo</strong> dataframes</h2>
+<p>Chegou a hora de sair dos exemplos pequenininhos e começar a trabalhar com um <strong>conjunto de dados real</strong>, mais próximo do que você vai encontrar em pesquisa de fato.</p>
+<p>Aqui vale uma distinção importante: - <strong>Dataset</strong>: é o <strong>conjunto de dados em si</strong>, de forma genérica – pode estar em um CSV, Excel, SPSS, Stata etc.</p>
+<ul>
+<li>Quando esse dataset é importado para o R, ele vira um <strong>objeto em memória</strong>.</li>
+<li>Na base R, esse objeto costuma ser um <strong>data frame</strong> (<code>data.frame</code>).</li>
+<li>Com o tidyverse/<code>readr</code>, ele normalmente vira um <strong>tibble</strong>, que é um <strong>tipo especial de data frame</strong>.</li>
+</ul>
+<p>Ou seja:<br>
+&gt; todo tibble é um data frame, mas nem todo data frame é um tibble.</p>
+<p>No nosso curso, vamos usar “dataset” para falar do <strong>conjunto de dados</strong> em sentido amplo (por exemplo, “o dataset do Enade”) e “tibble”/“data frame” para falar do <strong>objeto R</strong> que representa esse conjunto de dados na memória.</p>
+<p>No bloco de código abaixo, vamos <strong>importar</strong> o CSV <code>enade_uf_df_demo</code> e inspecionar sua estrutura com <code>tibble::glimpse()</code>:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>enade_uf_df_demo <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv2</span>(<span class="st">"data_demo/enade_uf_df_demo.csv"</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>tibble<span class="sc">::</span><span class="fu">glimpse</span>(enade_uf_df_demo)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Ao rodar o bloco acima, acontecem duas coisas importantes:</p>
+<ol type="1">
+<li><code>readr::read_csv("data_demo/enade_uf_df_consolidado.csv")</code>
+<ul>
+<li>Lê o dataset em formato <strong>CSV</strong> que está na pasta <code>data_demo/</code>.</li>
+<li>Cria em memória um <strong>tibble</strong> chamado <code>enade_uf_df_consolidado</code>.</li>
+<li>O <code>readr</code> tenta <strong>adivinhar o tipo de cada coluna</strong> e mostra um resumo dessa detecção.</li>
+</ul></li>
+<li><code>tibble::glimpse(enade_uf_df_consolidado)</code>
+<ul>
+<li>Exibe, em formato <strong>compacto e horizontal</strong>, as principais informações sobre o tibble/data frame:
+<ul>
+<li>número de linhas e colunas (por exemplo, <code>Rows: 5658</code>, <code>Columns: 32</code>);</li>
+<li>nome de cada coluna;</li>
+<li>o <strong>tipo de dado</strong> (<code>dbl</code> para números, <code>chr</code> para texto etc.);</li>
+<li>alguns valores de exemplo em cada coluna.</li>
+</ul></li>
+</ul></li>
+</ol>
+<p>Ao olhar para a saída do <code>glimpse()</code>, podemos observar:</p>
+<ul>
+<li>Muitas colunas (17 variáveis), misturando códigos (<code>co_ies</code>, <code>co_curso</code>), notas (<code>nt_fg</code>, <code>nt_ce</code>, <code>nt_ger</code>) e variáveis sociodemográficas (<code>tp_sexo</code>, <code>qe_i02</code>, <code>qe_i04</code>, <code>qe_i05</code>, <code>qe_i08</code>, <code>qe_i17</code>).<br>
+</li>
+<li>Tipos de coluna como:
+<ul>
+<li><code>dbl</code> = número de ponto flutuante (notas, idades, códigos numéricos);</li>
+<li><code>chr</code> = texto (categorias, gabaritos, códigos de resposta).<br>
+</li>
+</ul></li>
+<li>Nomes mais “crípticos” (<code>tp_pr_ger</code>, <code>tp_pr_ob_ce</code>), que provavelmente vamos querer <strong>documentar ou renomear</strong> mais adiante.</li>
+</ul>
+<p>Podemos aproveitar esse primeiro contato com o tibble/data frame para algumas perguntas de leitura crítica:</p>
+<ul>
+<li>Quantas <strong>observações</strong> (linhas) e quantas <strong>variáveis</strong> (colunas) temos?</li>
+<li>Quais variáveis parecem mais importantes para perguntas em ciências sociais?</li>
+<li>Quais colunas são claramente categóricas, mesmo aparecendo como <code>chr</code>, e poderiam virar <strong>fatores</strong>?</li>
+</ul>
+<p>Não entrem em pânico: a ideia aqui <strong>não é</strong> entender cada coluna em detalhes ainda, e sim se acostumar com o ritual:</p>
+<ul>
+<li>ingerir um <strong>dataset</strong> (arquivo) com <code>readr::read_csv()</code></li>
+<li>cuspir um <strong>tibble/data frame</strong> em R</li>
+<li>e fazer uma <strong>primeira leitura estrutural</strong> com <code>tibble::glimpse()</code>.</li>
+</ul>
+<p>Nos próximos blocos, vamos usar o <strong>tidyverse</strong> para filtrar, selecionar, transformar e resumir essas variáveis, conectando esse dataset às perguntas de pesquisa em ciências sociais.</p>
+</section>
+<section id="mergulhando-no-tidyerse" class="level2">
+<h2 class="anchored" data-anchor-id="mergulhando-no-tidyerse">Mergulhando no <strong>tidyerse</strong></h2>
+<p>O/a tibble acima trata-se de um recorte dos microdados do Exame Nacional de Desempenho do Estudante - Enade edições 2011, 2014 e 2017, anos em que o curso de Ciências Sociais foram avaliados. Além dos escores de notas, este exame coleta informações socieconômicas relevantes que podem ajudar a compreender melhor as diferenças de desempenho dos estudantes.</p>
+<p>No caso do Enade, a unidade de análise é o individúdo, por isso chamamos esse tipo de dataset de <code>microdado</code>. O <code>microdado</code> é a matéria prima do cientista social no universo da análise de dados. É esse tipo de dado que permite ao cientista social combinar <code>teoria</code> e <code>empiria</code> em suas análises, produzir relatórios, desenhar e avaliar políticas públicas e assim por diante.</p>
+<p>Para aplicar um tratamento adequado a um <code>tibble</code> de microdados, conhecer o que cada coluna armazena é fundamental. Para isso, as instituições que produzem esse tipo de dado disponibilizam, junto com o dataset, o <code>dicionário</code> de variáveis. Esse documento é descreve as classes das colunas e faz apontamentos técnicos importantes sobre a especificidade de coleta dos dados disponibilizados.</p>
+<p>Vamos começar essa jornada aprendendo os <code>verbos</code> primários de manipulação de um/a <code>tibble</code> no Rstudio. Como trata-se um/a <code>tibble</code> com um número considerável de colunas, vamos começar selecionando um conjunto específico de colunas.</p>
+<p>A função <code>select()</code> é o verbo primário para isso. Podemos também combinar essa função usando <code>funções auxiliares de seleção</code>:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Função</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>starts_with("x")</code></td>
+<td>Colunas que começam com “x”</td>
+</tr>
+<tr class="even">
+<td><code>ends_with("x")</code></td>
+<td>Colunas que terminam com “x”</td>
+</tr>
+<tr class="odd">
+<td><code>contains("x")</code></td>
+<td>Colunas que contêm “x”</td>
+</tr>
+<tr class="even">
+<td><code>everything()</code></td>
+<td>Todas as colunas</td>
+</tr>
+<tr class="odd">
+<td><code>where(is.numeric)</code></td>
+<td>Colunas numéricas</td>
+</tr>
+</tbody>
+</table>
+<p>Ao ler o dicionário de variáveis do Enade, sabemos que as variáveis que começam com <code>qe..</code> dizem respeito as colunas que contém informações socioeconômicas.</p>
+<p>Para esse primeiro exercício vamos selecionar as colunas que começam com <code>qe</code>.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">#inspecionar objeto </span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>tibble<span class="sc">::</span><span class="fu">glimpse</span>(enade_uf_df_demo)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Selecionar variáveis específicas sem criar objeto </span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>enade_uf_df_demo <span class="sc">%&gt;%</span> </span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(<span class="fu">starts_with</span>(<span class="st">"qe"</span>)) <span class="sc">%&gt;%</span> <span class="co">#parametro de seleção </span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  utils<span class="sc">::</span><span class="fu">head</span>() <span class="co">#visualizar apenas as seis primeiras linhas</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="co">#excluir colunas que contém "tp"</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>enade_uf_df_demo <span class="sc">%&gt;%</span> </span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>   dplyr<span class="sc">::</span><span class="fu">select</span>(<span class="sc">-</span><span class="fu">contains</span>(<span class="st">"tp"</span>)) </span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="filtrando-linhas-com-dplyrfilter" class="level2">
+<h2 class="anchored" data-anchor-id="filtrando-linhas-com-dplyrfilter">Filtrando Linhas com <code>dplyr::filter()</code></h2>
+<p>No módulo básico vimos como filtrar linhas usando a sintaxe do R base, por exemplo: <code>df[df$idade &gt; 30 &amp; df$sexo == "F", ]</code></p>
+<p>Funciona, mas, à medida que as condições vão ficando mais complexas, o código com R base começa a ficar difícil de ler.</p>
+<p>Na gramática do <strong>tidyverse</strong>, a função <code>dplyr::filter()</code> resolve exatamente esse problema: ela permite escrever as condições de filtragem de forma mais <strong>limpa e legível</strong>, especialmente quando combinada com o pipe (<code>%&gt;%</code>).</p>
+<p>A ideia geral é: &gt; pegue o data frame → <strong>e então</strong> filtre as linhas que atendem às condições → <strong>e então</strong> continue o fluxo de operações. A função <code>dplyr::filter()</code> seleciona linhas que atendem a condições anotadas na dentro da função:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Filtrar por uma condição</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>enade_uf_df_demo <span class="sc">%&gt;%</span> </span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(nu_idade <span class="sc">&gt;</span> <span class="dv">30</span>) <span class="sc">%&gt;%</span> </span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  utils<span class="sc">::</span><span class="fu">head</span>()</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Múltiplas condições (E)</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>enade_uf_df_demo <span class="sc">%&gt;%</span> </span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(nu_idade <span class="sc">&gt;</span> <span class="dv">30</span>, tp_sexo <span class="sc">==</span> <span class="st">"F"</span>) <span class="sc">%&gt;%</span> </span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>  utils<span class="sc">::</span><span class="fu">head</span>()</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Condições OU</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>enade_uf_df_demo <span class="sc">%&gt;%</span> </span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(nu_ano <span class="sc">==</span> <span class="dv">2011</span> <span class="sc">|</span> nu_ano <span class="sc">==</span> <span class="dv">2017</span>) <span class="sc">%&gt;%</span> </span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>  utils<span class="sc">::</span><span class="fu">head</span>()</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Usando %in%</span></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>enade_uf_df_demo <span class="sc">%&gt;%</span> </span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(nu_ano <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">2011</span>, <span class="dv">2017</span>)) <span class="sc">%&gt;%</span> </span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>  utils<span class="sc">::</span><span class="fu">head</span>()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>O que está acontecendo aqui?</p>
+<p><code>enade_uf_df_demo %&gt;%</code>: - Começamos com o nosso tibble/data frame (amostra do Enade no DF). - O pipe <code>%&gt;%</code> passa esse objeto como primeiro argumento para a função seguinte.</p>
+<p><code>filter(nu_idade &gt; 30)</code>: - <code>dplyr::filter(nu_idade &gt; 30)</code> - Em vez de escrever <code>enade_uf_df_demo[enade_uf_df_demo$nu_idade &gt; 30, ]</code>, usamos uma sintaxe mais próxima da leitura em português: filtre onde <code>nu_idade &gt; 30</code>.</p>
+<p><code>dplyr::filter(nu_idade &gt; 30 &amp; tp_sexo == "F")</code>: - Quando colocamos várias condições separadas por vírgula, o filter() interpreta como E lógico (AND): <code>nu_idade &gt; 30 E tp_sexo == "F"</code>. - Isso equivale a <code>nu_idade &gt; 30 &amp; tp_sexo == "F"</code>.</p>
+<p><code>dplyr::filter(nu_ano == 2011 | nu_ano == 2017)</code> - <code>dplyr::filter(nu_ano == 2011 | nu_ano == 2017)</code>;</p>
+<p><code>dplyr::filter(nu_ano %in% c(2011, 2017))</code> - Usa <code>%in%</code> como uma forma mais compacta de escrever o “OU em lista”: <code>nu_ano</code> pertence ao conjunto <code>{2011, 2017}</code>. - Essa forma escala melhor quando você tem muitos valores (por exemplo, vários anos, várias categorias de curso, etc.).</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Aviso</span>Cuidado com <code>=</code> vs <code>==</code>
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>=</code> é atribuição (usado em argumentos de função)</li>
+<li><code>==</code> é comparação de igualdade (usado em condições)</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="criando-e-modificando-variáveis-com-dplyrmutate" class="level2">
+<h2 class="anchored" data-anchor-id="criando-e-modificando-variáveis-com-dplyrmutate">Criando e Modificando Variáveis com <code>dplyr::mutate()</code></h2>
+<p>Até aqui, usamos o R base para criar novas colunas com a sintaxe <code>df$nova_variavel &lt;- ...</code>.<br>
+Na gramática do <strong>tidyverse</strong>, a função <code>dplyr::mutate()</code> é a principal ferramenta para:</p>
+<ul>
+<li><strong>criar novas variáveis</strong> a partir de colunas já existentes;</li>
+<li><strong>modificar</strong> variáveis que já existem;</li>
+<li>fazer isso de forma encadeada, dentro de um fluxo com o pipe (<code>%&gt;%</code>).</li>
+</ul>
+<p>A leitura é sempre algo como:</p>
+<blockquote class="blockquote">
+<p>pegue o data frame → <strong>e então</strong> crie/modifique variáveis → <strong>e então</strong> selecione/continue o fluxo.</p>
+</blockquote>
+<p>Nos exemplos abaixo, usamos dados do <strong>Enade DF</strong> para:</p>
+<ol type="1">
+<li>Criar um rótulo mais legível para o sexo do estudante (<code>sexo_lbl</code>);</li>
+<li>Criar uma variável categórica de faixa etária (<code>faixa_etaria</code>), a partir da idade.</li>
+</ol>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Criar nova variável</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>enade_uf_df_demo <span class="sc">%&gt;%</span> </span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a> dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">sexo_lbl =</span> <span class="co">#lbl de "label", "rótulo </span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>                 <span class="fu">case_when</span>(tp_sexo <span class="sc">==</span> <span class="st">"F"</span> <span class="sc">~</span> <span class="st">"Feminino"</span>, <span class="co">#condição 1 - se tp_sexo == F, "Feminino"</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>                           <span class="cn">TRUE</span> <span class="sc">~</span> <span class="st">"Masculino"</span>)) <span class="sc">%&gt;%</span> <span class="co">#condição 2 - tudo que não for F, "Masculino"</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(sexo_lbl, qe_i02, qe_i08, nt_ce) <span class="sc">%&gt;%</span> </span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  utils<span class="sc">::</span><span class="fu">head</span>()</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Variável condicional</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>enade_uf_df_demo <span class="sc">%&gt;%</span> </span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">faixa_etaria =</span> </span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>                  <span class="fu">case_when</span>(nu_idade <span class="sc">&lt;</span> <span class="dv">24</span> <span class="sc">~</span> <span class="st">"Jovem"</span>, <span class="co">#condição 1 </span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>                            nu_idade <span class="sc">&lt;</span> <span class="dv">60</span> <span class="sc">~</span> <span class="st">"Adulto"</span>,<span class="co">#condição 2 </span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>                            <span class="cn">TRUE</span> <span class="sc">~</span> <span class="st">"Idoso"</span>)) <span class="sc">%&gt;%</span>  <span class="co">#condição 3 - tudo que estiver fora das condições anteriores, "Idoso"</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(faixa_etaria, nu_idade, qe_i02, qe_i08, nt_ce) <span class="sc">%&gt;%</span> </span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>  utils<span class="sc">::</span><span class="fu">head</span>()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>O que está acontecendo aqui?</p>
+<p><code>enade_uf_df_demo %&gt;%</code> - Começamos com o tibble de demonstração do Enade no DF. - <code>pipe %&gt;%</code> envia esse objeto como primeiro argumento para mutate().</p>
+<p><code>dplyr::mutate(sexo_lbl = case_when(...))</code> - <code>mutate()</code> cria (ou substitui) a coluna sexo_lbl. - <code>dplyr::case_when()</code> funciona como um <code>“if... else if... else”</code> organizado: - se <code>tp_sexo == "F"</code>, então “Feminino”; caso contrário <code>(TRUE)</code>, “Masculino”. - Saída: mantemos o código original <code>(tp_sexo)</code> e ganhamos uma coluna mais legível <code>(sexo_lbl)</code>, útil para tabelas e gráficos.</p>
+<p><code>dplyr::select(sexo_lbl, qe_i02, qe_i08, nt_ce) %&gt;% utils::head()</code> - <code>select()</code> escolhe apenas algumas colunas para inspecionar o resultado. - <code>head()</code> mostra as primeiras linhas, para conferirmos rapidamente se a transformação deu certo.</p>
+<p>No segundo exemplo, faixa_etaria é criada a partir de nu_idade: - se nu_idade <code>&lt; 24</code>, rotulamos como “Jovem”; - se não for jovem e <code>nu_idade &lt; 60</code>, rotulamos como “Adulto”; - tudo que sobrar entra como “Idoso” (condição final <code>TRUE</code>).</p>
+<p>Esse padrão <code>mutate() + case_when()</code> é extremamente útil em ciências sociais porque: - permite transformar variáveis numéricas em categorias analíticas (faixas de idade, faixas de renda, estratos de escolaridade etc.); - deixa explícitas, no código, as regras de recodificação, o que facilita a documentação e a reprodutibilidade; - se encaixa naturalmente no fluxo do <code>tidyverse</code>: - importar dados → filtrar casos → criar variáveis derivadas → resumir → visualizar.</p>
+</section>
+<section id="agrupando-e-resumindo" class="level2">
+<h2 class="anchored" data-anchor-id="agrupando-e-resumindo">Agrupando e Resumindo</h2>
+<p>No módulo básico vimos como calcular médias, somas e contagens em vetores individuais.<br>
+Na prática, em ciências sociais, quase sempre queremos responder perguntas do tipo:</p>
+<ul>
+<li>qual é a <strong>média de nota por sexo?</strong></li>
+<li>quantas pessoas há em cada <strong>faixa etária por sexo?</strong></li>
+<li>qual é a <strong>renda média por região, tipo de escola, cor/raça</strong>, etc.?</li>
+</ul>
+<p>Na gramática do <strong>tidyverse</strong>, a dupla <code>dplyr::group_by()</code> + <code>dplyr::summarize()</code> é o coração desse tipo de análise descritiva por grupo.</p>
+<p>A leitura é:</p>
+<blockquote class="blockquote">
+<p>pegue o data frame → <strong>agrupue</strong> por uma ou mais variáveis → <strong>resuma</strong> cada grupo com contagens, médias, proporções, etc.</p>
+</blockquote>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Média no componente específico por sexo </span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>tibble<span class="sc">::</span><span class="fu">glimpse</span>(enade_uf_df_demo)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>enade_uf_df_demo <span class="sc">%&gt;%</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(nt_ce)) <span class="sc">%&gt;%</span> <span class="co">#filtra valores "NA"</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">group_by</span>(tp_sexo) <span class="sc">%&gt;%</span> <span class="co">#agrupa por sexo </span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(<span class="at">n =</span> <span class="fu">n</span>(), <span class="co">#conta o número por grupo</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>                   <span class="at">media_nota_ce =</span> <span class="fu">mean</span>(nt_ce)) <span class="co">#calcula a média por grupo</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ol type="1">
+<li>Exemplo 1</li>
+</ol>
+<p><code>dplyr::filter(!is.na(nt_ce))</code>: - Remove os casos em que a nota em <code>nt_ce</code> está faltando (NA). Isso evita que os NA atrapalhem o cálculo da média.</p>
+<p><code>dplyr::group_by(tp_sexo)</code> - Diz ao R: “a partir de agora, todas as operações de resumo serão feitas separadamente para cada valor de <code>tp_sexo</code> (por exemplo,”F” e “M”).</p>
+<p><code>dplyr::summarize(...)</code> - Cria um novo tibble “colapsado” por grupo, com uma linha por <code>tp_sexo</code>. - <code>n = dplyr::n()</code> conta quantas observações há em cada grupo. - <code>media_nota_ce = mean(nt_ce)</code> calcula a média da nota no componente específico (<code>nt_ce</code>) em cada grupo.</p>
+<p>A saída é uma tabela bem compacta, do tipo:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>tp_sexo</th>
+<th>n</th>
+<th>media_nota_ce</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>F</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr class="even">
+<td>M</td>
+<td>…</td>
+<td>…</td>
+</tr>
+</tbody>
+</table>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Cruzamento de duas variáveis</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>enade_uf_df_demo <span class="sc">%&gt;%</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">faixa_etaria =</span> <span class="co">#aqui repetimos mutate() do último exercício</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>                  <span class="fu">case_when</span>(nu_idade <span class="sc">&lt;</span> <span class="dv">24</span> <span class="sc">~</span> <span class="st">"Jovem"</span>,</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>                            nu_idade <span class="sc">&lt;</span> <span class="dv">60</span> <span class="sc">~</span> <span class="st">"Adulto"</span>,</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>                            <span class="cn">TRUE</span> <span class="sc">~</span> <span class="st">"Idoso"</span>)) <span class="sc">%&gt;%</span> </span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">group_by</span>(faixa_etaria, tp_sexo) <span class="sc">%&gt;%</span> <span class="co"># primeiro agrumento: faixa etária, segundo, sexo</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(<span class="at">n =</span> <span class="fu">n</span>(), <span class="co">#conta o número por grupo</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>                   <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="co"># descarta o parâmentro de agrupamento após o cáculo</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ol start="2" type="1">
+<li>Exemplo 2</li>
+</ol>
+<ul>
+<li><p>Primeiro usamos <code>mutate()</code> + <code>case_when()</code> para criar a variável categórica faixa_etaria.</p></li>
+<li><p>Depois, <code>group_by(faixa_etaria, tp_sexo)</code> cria grupos para cada combinação de faixa etária e sexo: (por exemplo: Jovem–F, Jovem–M, Adulto–F, Adulto–M etc.).</p></li>
+<li><p><code>summarize(n = n(), .groups = "drop")</code>:</p></li>
+<li><p><code>n = n()</code> conta quantas pessoas há em cada combinação de grupo;</p></li>
+<li><p><code>.groups = "drop"</code> diz ao <code>dplyr</code> para remover a informação de agrupamento na saída, evitando que os próximos passos continuem “herdando” o <code>group_by()</code> automaticamente.</p></li>
+</ul>
+<p>Esse tipo de tabela é o equivalente, no código, àquelas tabelas de frequência cruzada que você vê em relatórios de pesquisa: quantidade de casos por categoria de idade e sexo, por exemplo.</p>
+<p>Na prática, agrupar e resumir com <code>group_by() + summarize()</code> é a base de: - Tabelas descritivas por grupo (sexo, cor/raça, tipo de escola, região, turno etc.); - preparação de dados para gráficos de barras, linhas e mapas; - análises comparativas simples, mas essenciais, em Enade, Censo, RAIS e outras bases de dados nas ciências sociais.</p>
+</section>
+<section id="usando-o-pacote-furniture" class="level2">
+<h2 class="anchored" data-anchor-id="usando-o-pacote-furniture">Usando o pacote <code>furniture</code></h2>
+<p>Além do <code>dplyr</code> e de outras funções do tidyverse, existe uma família de pacotes voltados para <strong>tabelas descritivas</strong> “prontas para relatório”.<br>
+Um deles é o pacote <strong><code>furniture</code></strong>, que oferece a função <code>table1()</code> para gerar tabelas resumo de forma rápida e organizada.</p>
+<p>A ideia é simples:</p>
+<blockquote class="blockquote">
+<p>pegue um data frame → escolha uma ou mais variáveis para descrever → <strong>e então</strong> peça ao <code>table1()</code> uma tabela descritiva, opcionalmente separada por grupos (sexo, cor/raça, tipo de escola etc.).</p>
+</blockquote>
+<p>No exemplo abaixo, usamos <code>table1()</code> com a base de demonstração do Enade:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(furniture)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Tabela descritiva</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>enade_uf_df_demo <span class="sc">%&gt;%</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  furniture<span class="sc">::</span><span class="fu">table1</span>(qe_i02,</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>                    <span class="at">splitby =</span> <span class="sc">~</span> tp_sexo)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>O que acontece aqui? - <code>library(furniture)</code>: - Carrega o pacote furniture, que contém a função <code>table1()</code>.</p>
+<ul>
+<li><p><code>table1()</code>:</p></li>
+<li><p>Começamos com o tibble de demonstração do Enade no DF.</p></li>
+<li><p>O pipe <code>%&gt;%</code> passa esse objeto para a próxima função.</p></li>
+<li><p><code>furniture::table1(qe_i02, splitby = ~ tp_sexo)</code>:</p></li>
+<li><p><code>qe_i02</code> é a variável que queremos descrever (variável <code>cor/raça</code> uma questão do questionário do estudante).</p></li>
+<li><p>O argumento <code>splitby = ~ tp_sexo</code> diz: construa a tabela separando os resultados por sexo <code>(tp_sexo)</code>.</p></li>
+<li><p>O <code>table1()</code> calcula automaticamente frequências, percentuais e formata a saída em uma tabela mais amigável para leitura e exportação.</p></li>
+</ul>
+<p><strong>Por que isso é útil no contexto do curso?</strong> - Você consegue, com poucas linhas de código, produzir tabelas descritivas já “com cara de relatório”; - É especialmente útil para relatórios rápidos de pesquisa, TCCs e diagnósticos iniciais de bases como Enade, Censo ou RAIS;</p>
+<p>A lógica é a mesma que vimos com group_by() + summarize(), mas encapsulada em uma função que já cuida da apresentação da tabela para você.</p>
+</section>
+<section id="remodelando-dados" class="level2">
+<h2 class="anchored" data-anchor-id="remodelando-dados">Remodelando Dados</h2>
+<p>Até aqui, trabalhamos sempre com data frames “reais” (como o Enade), já prontos para análise ou quase prontos.<br>
+Na prática, porém, <strong>muita coisa que fazemos no R é preparar o formato dos dados</strong>: depois de filtros, junções, recodificações etc., o resultado costuma ser um data frame que ainda precisa ser “remodelado” para se ajustar ao tipo de análise ou gráfico que vamos fazer.</p>
+<p>As funções <code>tidyr::pivot_longer()</code> e <code>tidyr::pivot_wider()</code> entram justamente nessa etapa de <strong>tratamento intermediário</strong>: elas não costumam ser aplicadas direto em bases cruas, mas sim em data frames que já são <strong>output de algum processamento</strong> (por exemplo, agregações por ano, por curso, por região, etc.).</p>
+<p>Como o tema é um pouco abstrato, neste ponto do curso vamos usar <strong>datasets “mock”</strong> (exemplos simulados), para focar apenas na lógica da transformação:</p>
+<ul>
+<li>Formato <strong>largo</strong> (<em>wide</em>): cada linha é um indivíduo e cada coluna guarda o valor dessa mesma variável em diferentes momentos (por exemplo, renda_2020, renda_2021, renda_2022).</li>
+<li>Formato <strong>longo</strong> (<em>long</em>): cada linha é uma observação, com colunas que separam o identificador (<code>id</code>), o “nome” da medida (<code>ano</code>) e o seu valor (<code>renda</code>).</li>
+</ul>
+<p>Essas transformações são fundamentais porque:</p>
+<ul>
+<li>muitos pacotes (como <code>ggplot2</code>) <strong>esperam dados no formato longo</strong>;</li>
+<li>certas rotinas de modelagem e de visualização funcionam melhor (ou só funcionam) quando os dados estão “empilhados” em vez de “espalhados” em várias colunas.</li>
+</ul>
+<p>Com isso em mente, vamos primeiro montar um exemplo em <strong>formato largo</strong>:</p>
+<section id="formato-largo" class="level3">
+<h3 class="anchored" data-anchor-id="formato-largo">Formato Largo</h3>
+<p>Cada linha é um indivíduo, cada coluna é uma observação diferente:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>df_largo <span class="ot">&lt;-</span> base<span class="sc">::</span><span class="fu">data.frame</span>(<span class="at">id =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>,</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>                             <span class="at">renda_2020 =</span> <span class="fu">c</span>(<span class="dv">2500</span>, <span class="dv">3000</span>, <span class="dv">2800</span>, <span class="dv">4500</span>, <span class="dv">3200</span>),</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>                             <span class="at">renda_2021 =</span> <span class="fu">c</span>(<span class="dv">2700</span>, <span class="dv">3100</span>, <span class="dv">2900</span>, <span class="dv">4800</span>, <span class="dv">3400</span>),</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>                             <span class="at">renda_2022 =</span> <span class="fu">c</span>(<span class="dv">2900</span>, <span class="dv">3300</span>, <span class="dv">3100</span>, <span class="dv">5100</span>, <span class="dv">3600</span>))</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>df_largo</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Em seguida, vamos aprender a:</p>
+<p>transformar esse data frame em formato longo com <code>tidyr::pivot_longer()</code>, e depois voltar para o formato largo com <code>tidyr::pivot_wider()</code>, como se estivéssemos “desempilhando” e “reempilhando” a mesma informação de formas diferentes, a depender da análise que queremos fazer.</p>
+</section>
+</section>
+<section id="formato-longo" class="level2">
+<h2 class="anchored" data-anchor-id="formato-longo">Formato Longo</h2>
+<p>O <strong>formato longo</strong> (<em>long</em>) é aquele em que <strong>cada linha representa uma observação única</strong> de uma variável, em um determinado “contexto” (por exemplo, pessoa-ano).<br>
+Em vez de ter várias colunas como <code>renda_2020</code>, <code>renda_2021</code>, <code>renda_2022</code>, temos:</p>
+<ul>
+<li>uma coluna de <strong>identificador</strong> (<code>id</code>),</li>
+<li>uma coluna que indica <strong>qual ano</strong> está sendo observado (<code>ano</code>),</li>
+<li>e uma coluna com o <strong>valor da renda</strong> naquele ano (<code>renda</code>).</li>
+</ul>
+<p>Esse é o formato preferido por funções como <code>ggplot2::ggplot()</code> e por muitos pacotes estatísticos.</p>
+<p>No exemplo abaixo, transformamos o <code>df_largo</code> para o formato longo usando <code>tidyr::pivot_longer()</code>:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Converter de largo para longo</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>df_longo <span class="ot">&lt;-</span> df_largo <span class="sc">%&gt;%</span> </span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="fu">starts_with</span>(<span class="st">"renda"</span>),</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>               <span class="at">names_to =</span> <span class="st">"ano"</span>,</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>               <span class="at">values_to =</span> <span class="st">"renda"</span>) <span class="sc">%&gt;%</span> </span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">ano =</span> <span class="fu">parse_number</span>(ano))</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>df_longo</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>O que está acontecendo aqui?</p>
+<ul>
+<li><code>tidyr::pivot_longer(cols = starts_with("renda"), ...)</code> diz ao R:</li>
+<li>pegue todas as colunas cujo nome começa com “renda” (ou seja, <code>renda_2020, renda_2021, renda_2022</code>) e empilhe essas colunas em duas:</li>
+<li>ano: vai guardar o nome original da coluna (<code>"renda_2020", "renda_2021"</code>, …);</li>
+<li>renda: vai guardar os valores numéricos correspondentes em cada ano.</li>
+<li><code>names_to = "ano"</code> cria a coluna ano com os nomes das colunas antigas.</li>
+<li><code>values_to = "renda"</code> cria a coluna renda com os valores que estavam espalhados nas colunas de renda por ano.</li>
+<li><code>dplyr::mutate(ano = readr::parse_number(ano))</code></li>
+<li>A coluna ano vindo do <code>pivot_longer()</code> é texto (<code>"renda_2020", "renda_2021"</code>, …).</li>
+<li><code>readr::parse_number(ano)</code> extrai apenas o número, transformando isso em 2020, 2021, 2022 numéricos.</li>
+</ul>
+<p>Isso facilita ordenar anos, fazer gráficos com eixo temporal, calcular médias por ano etc.</p>
+<p>O resultado é um tibble <code>df_longo</code> em que cada linha representa: - uma pessoa (id) em um determinado ano (ano), com uma certa renda (renda).</p>
+<p>Esse tipo de estrutura é exatamente o que usamos em análises longitudinais e em gráficos de séries temporais, e é o formato favorito da maior parte da “gramática tidyverse”.</p>
+</section>
+<section id="converter-de-longo-para-largo" class="level2">
+<h2 class="anchored" data-anchor-id="converter-de-longo-para-largo">Converter de Longo para Largo</h2>
+<p>Depois de “empilhar” os dados com <code>pivot_longer()</code> e trabalhar no formato longo, muitas vezes é útil <strong>voltar ao formato largo</strong>.<br>
+Isso pode ser necessário, por exemplo, para:</p>
+<ul>
+<li>enviar uma planilha mais intuitiva para alguém que não usa R;</li>
+<li>montar uma tabela-resumo em que cada ano fique em uma coluna;</li>
+<li>preparar uma saída para relatório ou apresentação.</li>
+</ul>
+<p>A função <code>tidyr::pivot_wider()</code> faz o caminho inverso: ela <strong>espalha</strong> as linhas de volta em colunas.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Voltar ao formato largo</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>df_longo <span class="sc">%&gt;%</span> </span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_wider</span>(<span class="at">names_from =</span> ano,</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>                    <span class="at">values_from =</span> renda,</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>                    <span class="at">names_prefix =</span> <span class="st">"renda_"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>O que está acontecendo aqui?</p>
+<ul>
+<li><code>names_from = ano</code> diz ao R: use os valores da coluna ano (por exemplo, 2020, 2021, 2022) como nomes das novas colunas.</li>
+<li><code>values_from = renda</code> indica que os valores que vão preencher essas novas colunas vêm da coluna renda.</li>
+<li><code>names_prefix = "renda_"</code> adiciona o prefixo <code>"renda_"</code> aos nomes das colunas, resultando em renda_2020, renda_2021, renda_2022 etc.</li>
+</ul>
+<p>O resultado é um novo data frame em que voltamos a ter:</p>
+<ul>
+<li>uma linha por pessoa (id);</li>
+<li>uma coluna de renda para cada ano (renda_2020, renda_2021, renda_2022).</li>
+</ul>
+<p>Ou seja: refazemos o caminho largo → longo → largo, entendendo que não existe um formato “certo” em absoluto, o formato longo é mais adequado para análise e visualização (especialmente com tidyverse), enquanto o formato largo costuma ser mais amigável para leitura e para certas apresentações em planilha.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Dica</span>Quando usar cada formato?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Largo</strong>: Mais intuitivo para visualização humana</li>
+<li><strong>Longo</strong>: Requerido para muitas análises (ggplot2, modelos mistos)</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="juntando-conjuntos-de-dados" class="level2">
+<h2 class="anchored" data-anchor-id="juntando-conjuntos-de-dados">Juntando Conjuntos de Dados</h2>
+<p>Frequentemente precisamos combinar dados de diferentes fontes.</p>
+<section id="tipos-de-join" class="level3">
+<h3 class="anchored" data-anchor-id="tipos-de-join">Tipos de Join</h3>
+</section>
+<section id="exemplo-prático" class="level3">
+<h3 class="anchored" data-anchor-id="exemplo-prático">Exemplo Prático</h3>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Juntar todos os nossos datasets</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>df_completo <span class="ot">&lt;-</span> demo_df <span class="sc">%&gt;%</span> </span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(trab_df, <span class="at">by =</span> <span class="st">"id"</span>) <span class="sc">%&gt;%</span> </span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(bem_df, <span class="at">by =</span> <span class="st">"id"</span>) <span class="sc">%&gt;%</span> </span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(part_df, <span class="at">by =</span> <span class="st">"id"</span>)</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(df_completo)</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(df_completo)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>A variável-chave
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>O argumento <code>by = "id"</code> especifica qual variável usar para fazer a correspondência. A variável deve existir em ambos os datasets.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="ordenando-dados" class="level2">
+<h2 class="anchored" data-anchor-id="ordenando-dados">Ordenando Dados</h2>
+<p>Use <code>arrange()</code> para ordenar linhas:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ordem crescente</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>demo_df <span class="sc">%&gt;%</span> </span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(idade) <span class="sc">%&gt;%</span> </span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>()</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Ordem decrescente</span></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>demo_df <span class="sc">%&gt;%</span> </span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(idade)) <span class="sc">%&gt;%</span> </span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>()</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Múltiplas variáveis</span></span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>demo_df <span class="sc">%&gt;%</span> </span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(regiao, <span class="fu">desc</span>(idade)) <span class="sc">%&gt;%</span> </span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="exercícios" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="exercícios">Exercícios</h2>
+<section id="exercício-1-análise-da-pnad" class="level3">
+<h3 class="anchored" data-anchor-id="exercício-1-análise-da-pnad">Exercício 1: Análise da PNAD</h3>
+<p>Imagine que você tem dados da PNAD com as variáveis: <code>uf</code>, <code>sexo</code>, <code>idade</code>, <code>renda</code>, <code>escolaridade</code>.</p>
+<p>Escreva o código para:</p>
+<ol type="a">
+<li>Filtrar apenas pessoas da região Sudeste (UF = SP, RJ, MG, ES)</li>
+<li>Calcular a renda média por sexo</li>
+<li>Criar uma variável <code>salarios_minimos</code> dividindo renda por 1412</li>
+</ol>
+</section>
+<section id="exercício-2-taxa-de-homicídios" class="level3">
+<h3 class="anchored" data-anchor-id="exercício-2-taxa-de-homicídios">Exercício 2: Taxa de Homicídios</h3>
+<p>Com os dados abaixo:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>atlas_violencia <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">estado =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"SP"</span>, <span class="st">"RJ"</span>, <span class="st">"MG"</span>, <span class="st">"BA"</span>, <span class="st">"RS"</span>), <span class="dv">3</span>),</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">ano =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="dv">2019</span>, <span class="dv">2020</span>, <span class="dv">2021</span>), <span class="at">each =</span> <span class="dv">5</span>),</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">homicidios =</span> <span class="fu">sample</span>(<span class="dv">1000</span><span class="sc">:</span><span class="dv">10000</span>, <span class="dv">15</span>),</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">populacao =</span> <span class="fu">rep</span>(<span class="fu">sample</span>(<span class="dv">5000000</span><span class="sc">:</span><span class="dv">45000000</span>, <span class="dv">5</span>), <span class="dv">3</span>)</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span> </span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">taxa_homicidio =</span> <span class="fu">round</span>((homicidios <span class="sc">/</span> populacao) <span class="sc">*</span> <span class="dv">100000</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ol type="a">
+<li>Filtre apenas o ano de 2021</li>
+<li>Ordene do estado mais violento para o menos violento</li>
+<li>Calcule a taxa média por estado (considerando todos os anos)</li>
+</ol>
+</section>
+<section id="exercício-3-remodelagem" class="level3">
+<h3 class="anchored" data-anchor-id="exercício-3-remodelagem">Exercício 3: Remodelagem</h3>
+<p>Transforme este dataset de formato largo para longo:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>pesquisa_painel <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">id =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>,</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">satisfacao_onda1 =</span> <span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="dv">10</span>),</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">satisfacao_onda2 =</span> <span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="dv">10</span>),</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">satisfacao_onda3 =</span> <span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="dv">10</span>)</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+</section>
+<section id="resumo-do-capítulo" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="resumo-do-capítulo">Resumo do Capítulo</h2>
+<p>Neste capítulo, aprendemos:</p>
+<ul>
+<li>O <strong>tidyverse</strong> é um conjunto de pacotes para ciência de dados</li>
+<li>O <strong>pipe</strong> (<code>%&gt;%</code>) encadeia operações de forma legível</li>
+<li><code>select()</code> escolhe colunas, <code>filter()</code> escolhe linhas</li>
+<li><code>mutate()</code> cria ou modifica variáveis</li>
+<li><code>group_by()</code> + <code>summarize()</code> calcula estatísticas por grupo</li>
+<li><code>pivot_longer()</code> e <code>pivot_wider()</code> remodelam dados</li>
+<li>Funções <code>*_join()</code> combinam múltiplos datasets</li>
+</ul>
+<p>No próximo capítulo, aprenderemos a compreender e descrever nossos dados usando estatísticas descritivas e visualizações.</p>
+
+
+<!-- -->
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiada");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiada");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
+        for (let i=0; i<detailsSrc.length; i++) {
+          const details = detailsSrc[i].parentElement;
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Código fonte</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Tidyverse"</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Manipulação de dados com dplyr e pipes"</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../../_shared/capitulos/03-tidyverse.qmd &gt;}}</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Universidade de Brasília | Dezembro 2025<br> Licença <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

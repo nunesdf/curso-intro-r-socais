@@ -1,0 +1,280 @@
+---
+title: "Outras Técnicas"
+output: learnr::tutorial
+runtime: shiny_prerendered
+---
+
+```{r setup, include=FALSE}
+library(learnr)
+```
+
+## Objetivos de Aprendizagem
+
+Ao final deste capítulo, você será capaz de:
+
+- Ajustar e interpretar modelos de mediação com `lavaan`
+- Conduzir análise fatorial confirmatória (CFA)
+- Estimar modelos de equações estruturais (SEM)
+- Aplicar técnicas de machine learning: Ridge, Lasso e Random Forests
+- Escolher a técnica apropriada para sua pergunta de pesquisa
+
+## Modelagem de Mediação
+
+A mediação investiga **como** um efeito ocorre através de uma variável intermediária.
+
+```{r exercise_1, exercise=TRUE}
+#| message: false
+library(tidyverse)
+library(lavaan)
+
+set.seed(123)
+n <- 300
+
+df <- data.frame(
+  id = 1:n,
+  associacao = sample(c(0, 1), n, replace = TRUE),
+  alienacao = sample(0:27, n, replace = TRUE),
+  idade = sample(18:80, n, replace = TRUE),
+  escolaridade = sample(1:5, n, replace = TRUE)
+) %>% 
+  mutate(
+    # Participação influenciada por associação e alienação
+    participacao = 20 + 10 * associacao - 0.5 * alienacao + 0.2 * idade + rnorm(n, 0, 10),
+    participacao = pmax(0, pmin(100, participacao))  # Limitar entre 0-100
+  )
+```
+
+### O Modelo Conceitual
+
+```{mermaid}
+flowchart LR
+    A[Associação] --> B[Alienação]
+    B --> C[Participação]
+    A --> C
+```
+
+- **Efeito direto**: Associação → Participação
+- **Efeito indireto**: Associação → Alienação → Participação
+
+### Especificando o modelo em lavaan
+
+```{r exercise_2, exercise=TRUE}
+model_med <- "
+  # Regressões
+  alienacao ~ a*associacao
+  participacao ~ b*alienacao + c*associacao
+  
+  # Efeitos indireto e total
+  indireto := a*b
+  total := c + a*b
+"
+
+fit_med <- sem(model_med, data = df)
+summary(fit_med)
+```
+
+### Interpretação
+
+```{r exercise_3, exercise=TRUE}
+# Parâmetros com IC
+parameterEstimates(fit_med, ci = TRUE, standardized = TRUE)
+```
+
+- **a**: Efeito de associação em alienação
+- **b**: Efeito de alienação em participação (controlando associação)
+- **c**: Efeito direto de associação em participação
+- **indireto (a*b)**: Efeito mediado por alienação
+
+## Bootstrap para ICs
+
+Para intervalos de confiança robustos do efeito indireto:
+
+```{r exercise_4, exercise=TRUE}
+#| eval: false
+fit_boot <- sem(model_med, data = df, se = "bootstrap", bootstrap = 1000)
+```
+
+## Análise Fatorial Confirmatória (CFA)
+
+A CFA testa se itens observados formam fatores latentes hipotizados.
+
+### Exemplo: Escala de Alienação
+
+```{r exercise_5, exercise=TRUE}
+# Criar itens simulados de alienação
+df <- df %>% 
+  mutate(
+    alien1 = round(alienacao / 3 + rnorm(n, 0, 2)),
+    alien2 = round(alienacao / 3 + rnorm(n, 0, 2)),
+    alien3 = round(alienacao / 3 + rnorm(n, 0, 2))
+  )
+
+model_cfa <- "
+  aliena =~ alien1 + alien2 + alien3
+"
+
+fit_cfa <- cfa(model_cfa, data = df)
+summary(fit_cfa, fit.measures = TRUE)
+```
+
+### Métricas de Ajuste
+
+| Métrica | Bom Ajuste | Aceitável |
+|---------|------------|-----------|
+| CFI | > 0.95 | > 0.90 |
+| TLI | > 0.95 | > 0.90 |
+| RMSEA | < 0.05 | < 0.08 |
+| SRMR | < 0.08 | < 0.10 |
+
+## Modelagem de Equações Estruturais (SEM)
+
+O SEM combina CFA (modelo de medida) com regressões (modelo estrutural).
+
+```{r exercise_6, exercise=TRUE}
+model_sem <- "
+  # Modelo de medida
+  aliena =~ alien1 + alien2 + alien3
+  
+  # Modelo estrutural
+  aliena ~ a*associacao
+  participacao ~ b*aliena + c*associacao
+  
+  # Efeitos indireto e total
+  indireto := a*b
+  total := c + a*b
+"
+
+fit_sem <- sem(model_sem, data = df)
+summary(fit_sem, fit.measures = TRUE, standardized = TRUE)
+```
+
+### Diagrama do modelo
+
+```{r exercise_7, exercise=TRUE}
+#| eval: false
+library(semPlot)
+semPaths(fit_sem, what = "std", layout = "tree", 
+         edge.label.cex = 1, curvePivot = TRUE)
+```
+
+## Machine Learning: Introdução
+
+Machine learning (ML) foca em **predição** ao invés de inferência causal. Útil quando:
+
+- Há muitos preditores
+- Objetivo é prever novos casos
+- Relações podem ser não-lineares
+
+### Regularização: Ridge, Lasso e Elastic Net
+
+```{r exercise_8, exercise=TRUE}
+#| message: false
+library(glmnet)
+
+# Preparar dados
+df_ml <- df %>% 
+  select(participacao, associacao, alienacao, idade, escolaridade) %>% 
+  na.omit()
+
+X <- model.matrix(participacao ~ ., df_ml)[, -1]
+Y <- df_ml$participacao
+```
+
+```{r exercise_9, exercise=TRUE}
+# Ridge (alpha = 0)
+fit_ridge <- cv.glmnet(X, Y, alpha = 0)
+
+# Lasso (alpha = 1)
+fit_lasso <- cv.glmnet(X, Y, alpha = 1)
+
+# Elastic Net (alpha entre 0 e 1)
+fit_enet <- cv.glmnet(X, Y, alpha = 0.5)
+```
+
+### Comparando modelos
+
+```{r exercise_10, exercise=TRUE}
+# Melhor lambda para cada modelo
+par(mfrow = c(1, 3))
+plot(fit_ridge, main = "Ridge")
+plot(fit_lasso, main = "Lasso")
+plot(fit_enet, main = "Elastic Net")
+```
+
+### Coeficientes
+
+```{r exercise_11, exercise=TRUE}
+# Coeficientes do Lasso no melhor lambda
+coef(fit_lasso, s = "lambda.min")
+```
+
+## Ridge vs. Lasso
+
+- **Ridge**: Encolhe coeficientes, mas não os zera
+- **Lasso**: Pode zerar coeficientes (seleção de variáveis)
+- **Elastic Net**: Combinação dos dois
+
+## Random Forests
+
+Uma técnica poderosa baseada em árvores de decisão.
+
+```{r exercise_12, exercise=TRUE}
+#| message: false
+library(randomForest)
+
+set.seed(42)
+fit_rf <- randomForest(participacao ~ associacao + alienacao + idade + escolaridade,
+                       data = df_ml,
+                       ntree = 500,
+                       importance = TRUE)
+print(fit_rf)
+```
+
+### Importância das variáveis
+
+```{r exercise_13, exercise=TRUE}
+varImpPlot(fit_rf)
+```
+
+### Interpretação
+
+O gráfico mostra quais variáveis mais contribuem para a predição. Alienação e idade frequentemente aparecem como importantes preditores de participação.
+
+## Escolhendo a Técnica
+
+| Objetivo | Técnica Recomendada |
+|----------|---------------------|
+| Testar mediação | SEM (`lavaan`) |
+| Validar instrumento | CFA (`lavaan`) |
+| Inferência causal | Regressão tradicional |
+| Predição com muitas variáveis | Lasso/Ridge (`glmnet`) |
+| Predição com relações complexas | Random Forest |
+| Explorar padrões | Random Forest + Lasso |
+
+## Exercícios {.unnumbered}
+
+### Exercício 1
+
+Construa um modelo de mediação testando se o efeito da escolaridade na participação é mediado pela renda.
+
+### Exercício 2
+
+Crie itens simulados para satisfação com a vida e realize uma CFA. Avalie as métricas de ajuste.
+
+### Exercício 3
+
+Compare as predições de um modelo de regressão linear com Random Forest. Qual tem melhor R²?
+
+## Resumo do Capítulo {.unnumbered}
+
+Neste capítulo, aprendemos:
+
+- **Mediação** testa mecanismos causais via variáveis intermediárias
+- **CFA** valida construtos latentes medidos por itens observados
+- **SEM** combina modelos de medida e estruturais
+- **Ridge/Lasso** regularizam modelos com muitos preditores
+- **Random Forests** capturam relações não-lineares complexas
+
+A escolha da técnica depende do **objetivo da análise**: inferência causal ou predição.
+
+No próximo capítulo, aprenderemos a **criar nossas próprias funções** em R.

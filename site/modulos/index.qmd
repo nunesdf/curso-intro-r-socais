@@ -5,7 +5,7 @@ subtitle: "Mapa completo do curso de R para Ciências Sociais"
 
 ## Visão Geral
 
-O curso está organizado em **10 módulos** divididos em três partes progressivas. Cada módulo inclui código executável, exemplos práticos e exercícios.
+O curso está organizado em **11 módulos** divididos em três partes progressivas. Cada módulo inclui código executável, exemplos práticos e exercícios.
 
 ::: {.callout-tip}
 ## Como usar
@@ -26,14 +26,21 @@ Tipos de dados, objetos, importação e exportação de arquivos.
 :::
 
 ::: {.module-card .fundamentos}
-### [2. Tidyverse](02-tidyverse.qmd)
+### [2. O Básico da Manipulação de Dados no R](02-manipulando-dados.qmd)
 Manipulação de dados com dplyr: pipes, filtragem, agrupamento e transformações.
 
 [📊 Tempo estimado: 2 horas]{.meta}
 :::
 
 ::: {.module-card .fundamentos}
-### [3. Compreendendo Dados](03-compreensao.qmd)
+### [3. Tidyverse](03-tidyverse.qmd)
+Manipulação de dados com dplyr: pipes, filtragem, agrupamento e transformações.
+
+[📊 Tempo estimado: 2 horas]{.meta}
+:::
+
+::: {.module-card .fundamentos}
+### [4. Compreendendo Dados](04-compreensao.qmd)
 Estatísticas descritivas e visualizações exploratórias.
 
 [📊 Tempo estimado: 2 horas]{.meta}
@@ -46,28 +53,28 @@ Estatísticas descritivas e visualizações exploratórias.
 Técnicas estatísticas aplicadas à pesquisa social.
 
 ::: {.module-card .analises}
-### [4. Análises Básicas](04-analises.qmd)
+### [5. Análises Básicas](05-analises.qmd)
 Testes t, ANOVA, correlação e regressão linear.
 
 [📊 Tempo estimado: 2 horas]{.meta}
 :::
 
 ::: {.module-card .analises}
-### [5. Modelos Lineares Generalizados](05-glm.qmd)
+### [6. Modelos Lineares Generalizados](06-glm.qmd)
 Regressão logística, Poisson e modelos beta.
 
 [📊 Tempo estimado: 2 horas]{.meta}
 :::
 
 ::: {.module-card .analises}
-### [6. Modelos Multinível](06-multinivel.qmd)
+### [7. Modelos Multinível](07-multinivel.qmd)
 GEE e modelos de efeitos mistos.
 
 [📊 Tempo estimado: 2 horas]{.meta}
 :::
 
 ::: {.module-card .analises}
-### [7. Outras Técnicas](07-outras-tecnicas.qmd)
+### [8. Outras Técnicas](08-outras-tecnicas.qmd)
 Análise de mediação, SEM e introdução a Machine Learning.
 
 [📊 Tempo estimado: 2 horas]{.meta}
@@ -80,21 +87,21 @@ Análise de mediação, SEM e introdução a Machine Learning.
 Habilidades avançadas para pesquisadores.
 
 ::: {.module-card .avancado}
-### [8. Funções](08-funcoes.qmd)
+### [9. Funções](09-funcoes.qmd)
 Criando suas próprias funções e automatizando tarefas.
 
 [📊 Tempo estimado: 1.5 horas]{.meta}
 :::
 
 ::: {.module-card .avancado}
-### [9. Visualização Avançada](09-visualizacao.qmd)
+### [10. Visualização Avançada](10-visualizacao.qmd)
 ggplot2 avançado: facetas, temas, anotações e exportação.
 
 [📊 Tempo estimado: 2.5 horas]{.meta}
 :::
 
 ::: {.module-card .avancado}
-### [10. Text Mining](10-textmining.qmd)
+### [11. Text Mining](11-textmining.qmd)
 Análise de texto com tidytext: tokenização, frequências e word clouds.
 
 [📊 Tempo estimado: 2 horas]{.meta}

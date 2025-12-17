@@ -1,0 +1,280 @@
+---
+title: "Text Mining"
+output: learnr::tutorial
+runtime: shiny_prerendered
+---
+
+```{r setup, include=FALSE}
+library(learnr)
+```
+
+## Objetivos de Aprendizagem
+
+Ao final deste capítulo, você será capaz de:
+
+- Entender os conceitos básicos de text mining
+- Tokenizar textos em R
+- Remover stop words
+- Calcular frequências de palavras
+- Criar nuvens de palavras
+- Interpretar resultados sociologicamente
+
+## O Que é Text Mining?
+
+**Text mining** (mineração de texto) é o processo de extrair informações e padrões de textos não estruturados. Na sociologia, podemos usar para analisar:
+
+- Discursos políticos
+- Entrevistas transcritas
+- Publicações em redes sociais
+- Documentos históricos
+- Notícias de jornal
+
+```{r exercise_1, exercise=TRUE}
+#| message: false
+library(tidyverse)
+library(tidytext)
+```
+
+## Conceitos Básicos
+
+### Tokenização
+
+**Tokenização** é o processo de dividir um texto em unidades menores (tokens), geralmente palavras.
+
+```{r exercise_2, exercise=TRUE}
+# Exemplo: um trecho de discurso sobre segurança pública
+texto <- tibble(
+  linha = 1:3,
+  texto = c(
+    "A violência urbana é um problema que afeta toda a sociedade brasileira.",
+    "Precisamos de políticas públicas efetivas para combater a criminalidade.",
+    "A segurança pública deve ser prioridade do governo federal e estadual."
+  )
+)
+texto
+```
+
+### Tokenizando
+
+```{r exercise_3, exercise=TRUE}
+tokens <- texto %>%
+  unnest_tokens(palavra, texto)
+
+head(tokens, 15)
+```
+
+### Contagem de palavras
+
+```{r exercise_4, exercise=TRUE}
+tokens %>%
+  count(palavra, sort = TRUE) %>%
+  head(10)
+```
+
+## Stop Words
+
+Palavras como "a", "o", "de", "que" são muito frequentes mas não carregam significado analítico. São chamadas de **stop words**.
+
+```{r exercise_5, exercise=TRUE}
+# Stop words em português
+stopwords_pt <- tibble(
+  palavra = c(
+    "a", "o", "e", "de", "que", "do", "da", "em", "um", "uma",
+    "para", "é", "com", "não", "os", "as", "dos", "das", "se",
+    "na", "por", "mais", "ser", "ao", "são", "foi", "sua", "seu",
+    "no", "ele", "ela", "isso", "este", "esta", "como", "também"
+  )
+)
+```
+
+### Removendo stop words
+
+```{r exercise_6, exercise=TRUE}
+tokens_limpos <- tokens %>%
+  anti_join(stopwords_pt, by = "palavra")
+
+tokens_limpos %>%
+  count(palavra, sort = TRUE)
+```
+
+## Exemplo Prático: Analisando Discursos
+
+Vamos criar um corpus maior simulando textos sobre violência e segurança:
+
+```{r exercise_7, exercise=TRUE}
+set.seed(123)
+discursos <- tibble(
+  id = 1:10,
+  texto = c(
+    "A violência no Brasil atinge níveis alarmantes e precisamos de ação imediata do governo.",
+    "O combate à criminalidade requer investimento em educação e oportunidades para jovens.",
+    "A população clama por segurança nas ruas e respostas efetivas das autoridades.",
+    "Políticas de segurança pública devem focar na prevenção e não apenas na repressão.",
+    "O sistema carcerário brasileiro está superlotado e não promove ressocialização.",
+    "A violência contra a mulher é uma epidemia que precisa ser enfrentada com rigor.",
+    "Precisamos de mais policiamento comunitário e proximidade com a população.",
+    "A desigualdade social é a raiz da violência urbana nas grandes cidades.",
+    "O tráfico de drogas alimenta a violência e corrompe as instituições.",
+    "Segurança pública eficiente depende de inteligência e tecnologia moderna."
+  )
+)
+```
+
+### Processando o corpus
+
+```{r exercise_8, exercise=TRUE}
+corpus_tokens <- discursos %>%
+  unnest_tokens(palavra, texto) %>%
+  anti_join(stopwords_pt, by = "palavra")
+
+palavras_freq <- corpus_tokens %>%
+  count(palavra, sort = TRUE)
+
+head(palavras_freq, 15)
+```
+
+### Visualizando as palavras mais frequentes
+
+```{r exercise_9, exercise=TRUE}
+#| fig.height: 5
+palavras_freq %>%
+  filter(n >= 2) %>%
+  ggplot(aes(x = reorder(palavra, n), y = n, fill = n)) +
+  geom_col() +
+  coord_flip() +
+  labs(
+    title = "Palavras Mais Frequentes nos Discursos",
+    x = "Palavra",
+    y = "Frequência"
+  ) +
+  scale_fill_viridis_c() +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
+## Nuvem de Palavras
+
+```{r exercise_10, exercise=TRUE}
+#| fig.width: 6
+#| fig.height: 6
+#| message: false
+library(wordcloud)
+
+palavras_freq %>%
+  with(wordcloud(
+    palavra, n,
+    max.words = 50,
+    random.order = FALSE,
+    colors = brewer.pal(8, "Dark2"),
+    scale = c(3, 0.5)
+  ))
+```
+
+## Interpretação Sociológica
+
+Ao olhar para a nuvem de palavras, pergunte:
+
+1. Quais **temas** emergem com mais frequência?
+2. Existem **ausências** notáveis (o que *não* é mencionado)?
+3. Como esses termos se relacionam com **teorias sociológicas**?
+4. Há **vieses** na representação dos temas?
+
+## Reflexão metodológica
+
+Text mining é uma ferramenta exploratória. Os padrões identificados devem ser interpretados à luz do contexto e da teoria, não tomados como verdade absoluta.
+
+## N-grams: Pares de Palavras
+
+Além de palavras individuais, podemos analisar pares (bigramas) ou trios (trigramas):
+
+```{r exercise_11, exercise=TRUE}
+bigramas <- discursos %>%
+  unnest_tokens(bigrama, texto, token = "ngrams", n = 2)
+
+bigramas %>%
+  count(bigrama, sort = TRUE) %>%
+  head(10)
+```
+
+### Filtrando bigramas com stop words
+
+```{r exercise_12, exercise=TRUE}
+bigramas_limpos <- bigramas %>%
+  separate(bigrama, c("palavra1", "palavra2"), sep = " ") %>%
+  filter(
+    !palavra1 %in% stopwords_pt$palavra,
+    !palavra2 %in% stopwords_pt$palavra
+  ) %>%
+  unite(bigrama, palavra1, palavra2, sep = " ")
+
+bigramas_limpos %>%
+  count(bigrama, sort = TRUE) %>%
+  head(10)
+```
+
+## Análise por Documento
+
+Podemos ver quais palavras são mais distintivas de cada documento:
+
+```{r exercise_13, exercise=TRUE}
+#| message: false
+# TF-IDF: Term Frequency - Inverse Document Frequency
+tfidf <- corpus_tokens %>%
+  count(id, palavra) %>%
+  bind_tf_idf(palavra, id, n)
+
+# Palavras mais distintivas
+tfidf %>%
+  group_by(id) %>%
+  slice_max(tf_idf, n = 3) %>%
+  ungroup() %>%
+  arrange(id)
+```
+
+## Próximos Passos (Avançado)
+
+Para quem quiser ir além:
+
+- **Análise de sentimento**: Classificar textos como positivos/negativos
+- **Topic modeling**: Descobrir tópicos automaticamente (LDA)
+- **Word embeddings**: Representações vetoriais de palavras
+- **Redes semânticas**: Visualizar relações entre conceitos
+
+## Recursos Adicionais
+
+- [Text Mining with R](https://www.tidytextmining.com/) - Livro online gratuito
+- Pacote `quanteda` para análises mais avançadas
+- Corpus de discursos: Dados Abertos da Câmara
+
+## Exercícios {.unnumbered}
+
+### Exercício 1
+
+Colete textos de interesse (pode ser de redes sociais, notícias ou documentos) e realize:
+
+a) Tokenização
+b) Remoção de stop words
+c) Gráfico de frequência
+
+### Exercício 2
+
+Crie uma lista de stop words personalizada para seu domínio (ex: incluir "disse", "afirmou" para notícias).
+
+### Exercício 3
+
+Analise bigramas de um corpus e interprete os resultados. O que os pares de palavras revelam?
+
+## Resumo do Capítulo {.unnumbered}
+
+Neste capítulo, aprendemos:
+
+- **Text mining** permite analisar grandes volumes de texto
+- **Tokenização** divide textos em palavras com `unnest_tokens()`
+- **Stop words** precisam ser removidas para análise significativa
+- **Frequências** e **nuvens de palavras** revelam padrões
+- **N-grams** capturam pares ou trios de palavras
+- **TF-IDF** identifica palavras distintivas por documento
+
+Text mining é uma ferramenta poderosa para sociólogos que trabalham com dados qualitativos em larga escala!
+
+No próximo capítulo (Apêndice), abordaremos **Tópicos Diversos** que complementam o material.

@@ -1,0 +1,6 @@
+---
+title: "Modelos Multinível"
+subtitle: "GEE e modelos de efeitos mistos"
+---
+
+{{< include ../../_shared/capitulos/07-multinivel.qmd >}}

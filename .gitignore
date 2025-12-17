@@ -2,3 +2,6 @@
 .Rhistory
 .RData
 .Ruserdata
+site/**/_cache/
+site/.quarto/
+site/_freeze/

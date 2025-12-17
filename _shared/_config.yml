@@ -1,4 +1,5 @@
 ## Configuração Centralizada do Curso
+
 ## Introdução ao R para Ciências Sociais
 
 curso:
@@ -11,7 +12,7 @@ curso:
   
 repositorio:
   github: "leomartinsjf/intro-r-ciencias-sociais"
-  url: "https://github.com/leomartinsjf/intro-r-ciencias-sociais"
+  url: "https://github.com/nunesdf/curso-intro-r-socais"
 
 licenca:
   tipo: "CC BY-NC-SA 4.0"
@@ -19,42 +20,46 @@ licenca:
 
 modulos:
   - id: "01-basico"
-    titulo: "O Básico do R"
+    titulo: "O Básico da gramática da linguagem R"
     duracao: "2 horas"
     parte: 1
-  - id: "02-tidyverse"
-    titulo: "Tidyverse"
+   - id: "02-manipulando-dados"
+    titulo: "Manipulações básicas de dados com a linguagem R"
     duracao: "2 horas"
     parte: 1
-  - id: "03-compreensao"
-    titulo: "Compreendendo Dados"
+  - id: "03-tidyverse"
+    titulo: "mergulhando no universo Tidyverse"
     duracao: "2 horas"
     parte: 1
-  - id: "04-analises"
-    titulo: "Análises Básicas"
+  - id: "04-compreensao"
+    titulo: "Compreendendo diferentes tipos de dados"
+    duracao: "2 horas"
+    parte: 1
+  - id: "05-analises"
+    titulo: "Análises descritivas básicas"
     duracao: "2 horas"
     parte: 2
-  - id: "05-glm"
+  - id: "06-glm"
     titulo: "Modelos Lineares Generalizados"
     duracao: "2 horas"
     parte: 2
-  - id: "06-multinivel"
+  - id: "07-multinivel"
     titulo: "Modelos Multinível"
     duracao: "2 horas"
     parte: 2
-  - id: "07-outras-tecnicas"
+  - id: "08-outras-tecnicas"
     titulo: "Outras Técnicas"
     duracao: "2 horas"
     parte: 2
-  - id: "08-funcoes"
+  - id: "09-funcoes"
     titulo: "Funções"
     duracao: "1.5 horas"
     parte: 3
-  - id: "09-visualizacao"
+  - id: "10-visualizacao"
     titulo: "Visualização Avançada"
     duracao: "2.5 horas"
     parte: 3
-  - id: "10-textmining"
-    titulo: "Text Mining"
+  - id: "11-textmining"
+    titulo: "Text Mining e análises geométricas"
     duracao: "2 horas"
     parte: 3

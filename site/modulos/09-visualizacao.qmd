@@ -1,6 +1,0 @@
----
-title: "Visualização Avançada"
-subtitle: "ggplot2 avançado: facetas, temas, anotações e exportação"
----
-
-{{< include ../../_shared/capitulos/09-visualizacao.qmd >}}

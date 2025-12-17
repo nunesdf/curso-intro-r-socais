@@ -1,0 +1,388 @@
+---
+title: "01 - gramática básica da linguagem R"
+output: learnr::tutorial
+runtime: shiny_prerendered
+---
+
+```{r setup, include=FALSE}
+#install.packages("learnr")
+#install.packages("readr")
+#install.packages("dplyr")
+#install.packages("readxl")
+
+library(learnr)
+library(readr)
+library(dplyr)
+library(tibble)
+library(readxl)
+#vetores para os exercícios
+idades <- c(25, 32, 45, 28, 51)
+nomes <- c("Maria", "João", "Ana", "Pedro")
+empregado <- c(TRUE, FALSE, TRUE, TRUE)
+
+#dataframe mock
+# Criando dados simulado para usar a função "filter" do pacote "dplyr"
+df <- data.frame(id = 1:5,
+                 idade = c(25, 32, 45, 28, 51),
+                 sexo = c("F", "M", "F", "M", "F"),
+                 renda = c(2500, 4800, 3200, 5500, 2800),
+                 escolaridade = c(12, 16, 14, 18, 11))
+
+```
+
+## Objetivos de Aprendizagem
+
+Ao final deste capítulo, você será capaz de:
+
+-   Identificar e classificar funções;
+-   Entender os principais tipos de objetos em R;
+-   Criar e manipular vetores, fatores e data frames;
+-   Importar dados de diferentes formatos (CSV, Excel, SPSS);
+-   Exportar seus dados e resultados;
+-   Identificar e corrigir erros comuns.
+
+## Funções: uma breve introdução
+
+Imagine uma aula de gramática, em que você começa a aprender as primeiras regras da língua escrita. No nosso curso, R é a linguagem e o RStudio é o caderno e as canetas onde você escreve.
+
+As funções – que estão na “cartilha” do R e dos pacotes – são como os verbos dessa linguagem: é com elas que você diz ao R o que fazer. Assim como na gramática, esses “verbos” têm regras de uso (argumentos, ordem, tipo de dado), parecidas com tempos verbais, sujeito, preposições etc.
+
+O RStudio não cria regras novas: ele apenas ajuda a escrever e organizar o código. Como uma boa professora de gramática, ele sublinha erros, mostra mensagens e dá pistas sobre onde está o problema.
+
+Na “gramática” da programação em R, podemos pensar que a função é o verbo e os argumentos são os complementos dessa frase. Cada função indica uma ação a ser realizada em um determinado bloco de código — por exemplo, `mean()` “calcula a média”, `filter()` “filtra as linhas” e assim por diante.
+
+## **Funções “nativas”** do R (funções base)
+
+São as funções que já vêm instaladas com o R. Não precisam de pacote extra nem de `library()`.
+Veja e interaja com algumas funções nativas no bloco de código de abaixo.
+
+```{r exercise_111, exercise=TRUE}
+sum(c(1, 2, 3))      # soma
+mean(c(1, 2, 3))     # média
+round(3.14159, 2)    # arredondar
+seq(1, 10, by = 2)   # sequência
+
+```
+
+Você notou que no bloco de código acima foi usando um argumento `c()` em cada função? Trata-se do argumento "concatenar" e serve para juntar valores em um único objeto (vamos aprender sobre objetos logo mais)".
+
+-   **Funções nativas**: são as funções `base` do R;
+
+Pensa no R como um celular novo. Tem alguns apps que já vêm de fábrica: calculadora, relógio etc. As funções nativas são esses "apps de fábrica" — estão sempre disponíveis.'
+
+## Funções de pacotes (pacotes = apps extras)
+
+Funções que não existem no R “puro”. Você só consegue usar depois de:
+
+-   Instalar o pacote (uma vez por computador): `install.packages("dplyr")`
+-   Carregar o pacote (a cada sessão): `library(dplyr)`
+
+Às vezes, queremos usar uma função específica de um pacote, sem anexar todas as dependências:
+
+-   deixar bem claro de onde vem a função;
+-   evitar conflito entre funções com o mesmo nome em pacotes diferentes;
+
+Para isso existe o operador double colon `::`
+
+Ele funciona assim: `pacote::funcao()`, ou seja:
+
+`dplyr::filter()` → usa a função filter() do pacote dplyr
+
+```{r exercise_222, exercise=TRUE}
+# Carregando o pacote antes
+library(dplyr)
+# Criando dados simulado para usar a função "filter" do pacote "dplyr"
+df <- data.frame(id = 1:5,
+                 idade = c(25, 32, 45, 28, 51),
+                 sexo = c("F", "M", "F", "M", "F"),
+                 renda = c(2500, 4800, 3200, 5500, 2800),
+                 escolaridade = c(12, 16, 14, 18, 11))
+
+#apontando apenas a função
+filter(df, idade == 32)
+
+# Usando double colon para apontar pacote e função
+dplyr::filter(df, idade == 51)
+
+```
+
+## Funções que você mesmo cria (funções do usuário)
+
+Uma vez que você já aprendreu o básico do léxico da gramática R, você pode deixar de "reproduzir" o que está na cartilha e usar a estrutura "gramatical" das funções nativas e de pacotes para escrever suas próprias funções.
+
+```{r exercise_333, exercise=TRUE}
+somar_dois <- function(x) { # nessa função x é a variável dependente 
+  x + 2                     # Ou seja: a saída dela depende do parâmetro da função
+}
+
+somar_dois(10)
+
+```
+
+Criar funções é uma etapa avançada na programação em R. Escrever funções com... 
+
+## Objetos em R: A Metáfora da Mesa
+
+Para entender como o R funciona, imagine objetos do mundo real. Uma mesa, por exemplo, é ótima para comer, escrever e razoável para sentar. Mas é péssima para te levar de São Paulo a Salvador.
+
+Da mesma forma, **objetos em R** são úteis para algumas coisas e não para outras. Objetos são como interagimos com os dados, os analisamos e geramos saídas.
+
+Vamos discutir os objetos mais importantes para trabalhar com dados:
+
+-   **Vetores**: Sequências de valores do mesmo tipo
+-   **Fatores**: Variáveis categóricas
+-   **Data Frames**: Tabelas de dados (como planilhas)
+-   **Listas**: Coleções de objetos diversos
+
+## Vetores
+
+Um **vetor** é a estrutura mais básica da linguagem R. Pense nele como uma “fila” de valores todos do **mesmo tipo**: só números, só textos ou só valores lógicos (`TRUE`/`FALSE`). Quase tudo que fazemos em R começa ou termina em vetores — eles são o “tijolo” fundamental a partir do qual construímos data frames, tibbles e análises mais complexas.
+
+### Criando vetores
+
+Usamos a função `c()` (de *concatenar*) para juntar valores em um vetor:
+
+```{r exercise_1, exercise=TRUE}
+# Vetor numérico
+idades <- c(25, 32, 45, 28, 51)
+idades
+
+# Vetor de caracteres
+nomes <- c("Maria", "João", "Ana", "Pedro")
+nomes
+
+# Vetor lógico
+empregado <- c(TRUE, FALSE, TRUE, TRUE)
+empregado
+```
+Nesse exemplo:
+
+- `idades` é um vetor **numérico**, que poderia representar, por exemplo, a idade de pessoas em uma pesquisa.
+- `nomes` é um vetor de **caracteres**, com os nomes dessas pessoas.
+- `empregado` é um vetor **lógico**, que poderia indicar se a pessoa está empregada (`TRUE`) ou não (`FALSE`).
+
+Mais adiante, essas mesmas ideias vão aparecer em estruturas maiores: cada **coluna** de um data frame nada mais é do que um **vetor bem organizado**, com um valor por linha (por pessoa, por curso, por unidade, etc.).
+
+## Operações com vetores
+
+Uma das forças da linguagem R é que ela “pensa em vetores”. Isso significa que, quando fazemos contas com um vetor, o R aplica a operação **a cada elemento**, sem que a gente precise escrever um `for` ou repetir a conta manualmente. É o que chamamos de **cálculo vetorizado**.
+
+```{r exercise_2, exercise=TRUE}
+# Matemática vetorizada
+idades + 10        # Adiciona 10 a cada idade
+idades * 2         # Multiplica cada idade por 2
+
+# Estatísticas básicas
+mean(idades)       # Média
+sd(idades)         # Desvio padrão
+sum(idades)        # Soma
+length(idades)     # Número de elementos
+```
+No exemplo acima:
+
+- `idades + 10` pega cada valor do vetor `idades` e **soma 10** a ele (como se o R estivesse atualizando as idades 10 anos no futuro).
+- `idades * 2` **dobra** cada idade, multiplicando elemento por elemento.
+
+Na sequência, usamos funções que calculam **resumos do vetor**:
+
+- `mean(idades)` calcula a **média** das idades;  
+- `sd(idades)` calcula o **desvio padrão** (o quanto as idades se espalham em torno da média);  
+- `sum(idades)` **soma** todos os valores do vetor;  
+- `length(idades)` conta **quantos elementos** o vetor tem (por exemplo, quantas pessoas estão na amostra).
+
+Essas operações com vetores são a base de muitas análises em R: quando estivermos trabalhando com colunas de data frames (que também são vetores), a mesma lógica valerá para **notas, rendas, idades, horas de estudo**, entre outras variáveis típicas das ciências sociais.
+
+## Acessando elementos
+
+Além de trabalhar com o vetor inteiro, muitas vezes queremos olhar apenas para **posições específicas** dentro dele. Para isso, usamos colchetes `[]`, dizendo ao R **quais índices** (posições) queremos acessar.
+
+```{r exercise_3, exercise=TRUE}
+idades[1]          # Primeiro elemento
+idades[2:4]        # Elementos 2 a 4
+idades[c(1, 3, 5)] # Elementos 1, 3 e 5
+idades[-2]         # Todos exceto o segundo
+```
+No exemplo:
+
+- `idades[1]` devolve **apenas o primeiro** valor do vetor.  
+- `idades[2:4]` devolve um “pedaço” do vetor, das posições **2 até 4**.  
+- `idades[c(1, 3, 5)]` seleciona **posições específicas**, aqui 1, 3 e 5.  
+- `idades[-2]` usa um índice **negativo** para dizer “todos os elementos, **menos** o da posição 2”.
+
+Essa forma de indexar com `[]` é fundamental em R e será reutilizada quando estivermos lidando com **linhas e colunas de data frames** (por exemplo, selecionar apenas alguns casos ou apenas algumas variáveis em bases de pesquisa).
+
+## Fatores
+
+Em muitas pesquisas em ciências sociais, lidamos com variáveis que não são números “puros”, mas **categorias**: classe social, tipo de escola, região, cor/raça, gênero, situação de emprego etc. No R, o tipo de dado pensado para representar esse tipo de variável é o **fator** (*factor*). Um fator é um vetor categórico com um conjunto finito de valores possíveis, chamados de **níveis** (*levels*). Tratar uma variável como fator é importante porque muitas funções estatísticas e de modelagem em R entendem esses níveis como categorias (e não como números que podem ser somados ou promediados).
+
+```{r exercise_4, exercise=TRUE}
+# Criando um fator a partir de números
+classe <- c(1, 3, 2, 1, 1, 2, 1, 3, 4, 2)
+classe <- base::factor(classe,
+                       labels = c("baixa",
+                                  "media_baixa",
+                                  "media_alta", 
+                                  "alta"))
+classe
+
+#exemplos de funções 
+```
+No exemplo acima:
+
+- Primeiro, criamos um vetor numérico `classe` com valores 1, 2, 3 e 4, que podem representar **categorias de classe social**.
+- Em seguida, usamos `factor()` para dizer ao R:
+  > “esses números não são quantidades, são códigos de categorias”.
+
+- O argumento `labels = c("baixa", "media_baixa", "media_alta", "alta")` atribui **rótulos legíveis** aos níveis do fator, na ordem dos códigos 1, 2, 3 e 4.
+
+Depois dessa transformação, `classe` deixa de ser apenas um vetor numérico e passa a ser uma **variável categórica explícita**, pronta para ser usada em tabelas, gráficos e modelos que diferenciam grupos (por exemplo, comparar renda média por classe social).
+
+## Fatores ordenados
+
+Algumas variáveis categóricas não são apenas “diferentes”, elas têm uma **ordem natural**: por exemplo, escolaridade (fundamental < médio < superior), nível socioeconômico (baixo < médio < alto), grau de concordância (discordo < neutro < concordo). Para esse tipo de variável, faz sentido tratar não só as categorias, mas também a **ordem entre elas**. Em R, fazemos isso com **fatores ordenados** (`ordered = TRUE`).
+
+```{r exercise_5, exercise=TRUE}
+escolaridade <- base::factor(c("fundamental", 
+                               "medio", 
+                               "superior", 
+                               "medio",
+                               "fundamental"),
+                             levels = c("fundamental", 
+                                        "medio", 
+                                        "superior"),
+                             ordered = TRUE)
+escolaridade
+
+# Agora podemos comparar
+escolaridade[1] < escolaridade[3]
+```
+No exemplo acima:
+
+- Criamos um vetor de textos com níveis de **escolaridade**.
+- Em seguida, usamos `factor()` com o argumento  
+  `levels = c("fundamental", "medio", "superior")`  
+  para dizer ao R **qual é a ordem correta** dessas categorias.
+- O argumento `ordered = TRUE` transforma o fator em um **fator ordenado**, permitindo comparações como `<`, `>`, `<=`, `>=`.
+Assim, a expressão `escolaridade[1] < escolaridade[3]` vai avaliar se a escolaridade da posição 1 (por exemplo, `"fundamental"`) está **abaixo**, na ordem, da escolaridade da posição 3 (por exemplo, `"superior"`).
+
+Esse tipo de codificação é muito útil quando trabalhamos com **variáveis ordinais** típicas de questionários e pesquisas nas ciências sociais.
+
+## Obtendo Ajuda
+
+Quando tiver dúvidas sobre uma função:
+
+```{r exercise_19, exercise=TRUE}
+#| eval: false
+?mean              # Documentação da função mean
+help(mean)         # Equivalente
+??regression       # Busca por "regression"
+```
+
+## Erros Comuns
+
+### Erro 1: Objeto não encontrado
+
+```{r exercise_20, eval=FALSE, error=TRUE}
+# ERRADO - objeto y não existe
+print(y)
+```
+
+**Solução**: Verifique se você executou a linha que cria o objeto antes de usá-lo.
+
+### Erro 2: Parênteses desbalanceados
+
+```{r exercise_21, eval=FALSE, error=TRUE}
+# ERRADO - falta fechar parênteses
+c(1, 2, 3
+
+# CERTO  
+c(1, 2, 3)
+```
+
+**Dica**: O RStudio destaca parênteses correspondentes. Se um parêntese ficar vermelho, está faltando o par!
+
+### Erro 3: Pacote não carregado
+
+```{r exercise_22, exercise=TRUE, eval=FALSE, error=TRUE}
+# Isso dá erro se o pacote não foi carregado
+read_csv("arquivo.csv")
+```
+
+**Solução**: Sempre carregue os pacotes no início do script:
+
+```{r exercise_23, exercise=TRUE, eval=FALSE, error=TRUE}
+library(readr)
+read_csv("arquivo.csv")
+```
+
+### Erro 4: Aspas não fechadas
+
+```{r exercise_24, exercise=TRUE,eval=FALSE, error=TRUE}
+# ERRADO
+nome <- "Maria
+
+# CERTO
+nome <- "Maria"
+```
+
+## Exercícios
+
+Os exercícios abaixo retomam as ideias principais do módulo básico: vetores, operações vetorizadas, fatores, operadores lógicos e importação de dados. Sempre que possível, pense no contexto de **pesquisas em ciências sociais**.
+
+
+### Exercício 1 – Vetores e operações básicas
+
+Crie um vetor chamado `notas` com as seguintes notas de uma turma:  
+`7.5, 8.0, 6.5, 9.0, 5.5, 7.0`.
+
+Em seguida:
+
+a) Calcule a **média** da turma usando `mean()`.  
+b) Encontre a **nota máxima** e a **nota mínima** usando `max()` e `min()`.  
+c) Descubra **quantos alunos tiraram acima de 7** usando operadores lógicos e `sum()` (dica: `notas > 7` retorna `TRUE/FALSE`).  
+d) (Opcional) Calcule o **desvio padrão** das notas com `sd()`.
+
+
+### Exercício 2 –  Fatores e filtragem
+
+Crie um data frame chamado `alunos` com **5 estudantes fictícios**, contendo as colunas:
+
+- `nome`
+- `idade`
+- `curso` (como **fator**, com níveis: `"Sociologia"`, `"Ciência Política"`, `"Antropologia"`)
+- `nota_final`
+
+Depois:
+
+a) Converta a coluna `curso` em fator com `factor()`.  
+b) Use `str(alunos)` para inspecionar a estrutura do data frame.  
+c) Filtre apenas os alunos de **Sociologia** usando uma condição lógica  
+   (por exemplo, `alunos$curso == "Sociologia"`).  
+d) *(Opcional)* Calcule a **média da nota final** apenas dos alunos de Sociologia.
+
+
+
+## Resumo do Capítulo
+
+Neste capítulo, aprendemos que:
+
+-   **R é a linguagem** e o **RStudio é o caderno e as canetas** onde escrevemos o código.
+    -   As **funções** são os “verbos” da linguagem R e podem ser:
+    -   Funções **nativas** (base) – já vêm com o R, como `mean()`, `sum()`, `round()`;
+    -   Funções de **pacotes** – como `dplyr::filter()` ou `readr::read_csv()`, que ampliam o que o R consegue fazer;
+    -   Funções **criadas pelo usuário** – quando definimos nossos próprios “verbos” para automatizar tarefas repetitivas.
+-   **Data frames e tibbles** são as principais estruturas para trabalhar com dados tabulares em R:
+    -   Cada **linha** representa uma observação;
+    -   Cada **coluna** representa uma variável.
+-   Vimos diferentes formas de **acessar variáveis (colunas)**:
+    -   `df$idade`
+    -   `df[["idade"]]`
+    -   `df[, "idade"]` e `df[, 2]`\
+        e discutimos como essa sintaxe pode ficar confusa em códigos mais longos.
+-   Aprendemos a **filtrar linhas** com condições lógicas, por exemplo:
+    -   `df[df$idade > 30, ]`
+    -   `df[df$sexo == "F", ]`
+    -   `df[df$renda > 3000, ]`
+-   Criamos **novas variáveis** a partir de variáveis existentes:
+    -   Transformações numéricas, como: `renda_percapita <- renda / 3`
+

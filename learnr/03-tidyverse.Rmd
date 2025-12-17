@@ -1,0 +1,656 @@
+---
+title: "Oi, eu sou tidyverse e você precisa me amar!"
+output: learnr::tutorial
+runtime: shiny_prerendered
+---
+
+```{r setup, include=FALSE}
+
+#install.packages("learnr")
+#install.packages("furniture")
+library(learnr)
+library(learnr)
+library(magrittr)
+library(dplyr)
+library(tidyr)
+library(tibble)
+library(ggplot2)
+library(readr)
+library(tidyverse)
+library(furniture)
+
+
+enade_uf_df_demo <- readr::read_csv2("data_demo/enade_uf_df_demo.csv")
+
+col_lbl_nome_curso <- readr::read_csv2("data_demo/lbl_nome_curso_df.csv") 
+
+df_largo <- base::data.frame(id = 1:5,
+                             renda_2020 = c(2500, 3000, 2800, 4500, 3200),
+                             renda_2021 = c(2700, 3100, 2900, 4800, 3400),
+                             renda_2022 = c(2900, 3300, 3100, 5100, 3600))
+df_largo
+
+df_longo <- df_largo %>% 
+  tidyr::pivot_longer(cols = starts_with("renda"),
+               names_to = "ano",
+               values_to = "renda") %>% 
+  dplyr::mutate(ano = parse_number(ano))
+
+df_longo
+```
+
+## Objetivos de Aprendizagem
+
+Ao final deste capítulo, você será capaz de:
+
+-   Entender a filosofia do tidyverse
+-   Usar o operador pipe (`%>%`) para encadear operações
+-   Selecionar e filtrar dados com `select()` e `filter()`
+-   Agrupar e resumir dados com `group_by()` e `summarize()`
+-   Remodelar dados entre formatos largo e longo
+-   Juntar (mesclar) múltiplos conjuntos de dados
+
+## O Tidyverse
+
+No capítulo anterior trabalhamos com a “gramática básica” do R: data frames, vetores, filtragem e criação de variáveis usando a sintaxe tradicional (`df[...]`, `$`, etc.).\
+A partir de agora, vamos começar a usar uma *gramática de dados* mais moderna e coerente, muito adotada em pesquisas em ciências sociais e em projetos de análise de dados: o **tidyverse**.
+
+O **tidyverse** é uma coleção de pacotes R projetados para ciência de dados. Esses pacotes: - compartilham a **mesma lógica de escrita** (os mesmos “verbos” e padrões de argumentos); - foram pensados para trabalhar **juntos** em um fluxo único: importar → limpar → transformar → visualizar; - são amplamente usados em projetos aplicados, como os que você encontrará em grupos de pesquisa, laboratórios e consultorias.
+
+No nosso curso, vamos usar o tidyverse para manipular e visualizar dados com aplicação para os interesses de pesquisa em Ciências Sociais (como microdados sobre saúde, educação e segurança pública).
+
+```{r exercise_1, exercise=TRUE}
+#| message: false
+library(tidyverse)
+
+```
+
+Os pacotes principais incluem:
+
+| Pacote    | Função principal                                            |
+|-----------|-------------------------------------------------------------|
+| `dplyr`   | Manipulação de dados (filtrar, selecionar, criar variáveis) |
+| `tidyr`   | Organização de dados (de “largo” para “longo” e vice-versa) |
+| `ggplot2` | Visualização de dados (gráficos)                            |
+| `readr`   | Importação de dados (especialmente arquivos texto/CSV)      |
+| `stringr` | Manipulação de texto (strings)                              |
+| `forcats` | Manipulação de fatores (categorias)                         |
+
+### Por que usar o tidyverse neste curso?
+
+1.  **Consistência**\
+    As funções seguem padrões similares de nomes e argumentos (`filter()`, `select()`, `mutate()`, `summarize()`), o que facilita aprender uma vez e reaproveitar a lógica em vários contextos.
+
+2.  **Legibilidade**\
+    O código fica mais próximo de uma frase em português do tipo:\
+    \> “Pegue a base, filtre tal grupo, crie tal variável, calcule o resumo e depois faça o gráfico.”\
+    Isso é especialmente importante quando você trabalha em equipe ou precisa revisitar seu código meses depois.
+
+3.  **Eficiência**\
+    As funções do tidyverse são otimizadas para lidar com bases grandes, algo comum em dados sociais (Enade, Censo, RAIS, surveys etc.).
+
+4.  **Comunidade e reprodutibilidade**\
+    O tidyverse é hoje uma das principais referências em ciência de dados com R. Grande parte de tutoriais, cursos, pacotes complementares e materiais de pesquisa usam essa “língua franca”, o que facilita muito seguir exemplos e adaptar códigos para seus próprios projetos.
+
+Ao longo dos próximos blocos, vamos reescrever operações que já conhecemos (filtrar, selecionar colunas, criar variáveis) usando o tidyverse, para construir um **fluxo de trabalho mais claro e reprodutível** para as análises em ciências sociais.
+
+## O Pipe ou "ceci n'est pas une pipe"
+
+Quando começamos a combinar várias operações em sequência (filtrar, depois criar variáveis, depois resumir, depois ordenar…), o código em R pode virar uma “matrioska de parênteses”, difícil de ler e de depurar. O **pipe** (`%>%`), do pacote **magrittr** (e muito usado no tidyverse), foi criado justamente para deixar essa sequência de operações mais **legível**.
+
+A ideia é simples: o pipe pega o resultado de uma expressão e **“empurra” para a próxima função**, como se estivesse dizendo:\
+\> “pegue este objeto **e então** faça tal coisa com ele”.
+
+```{r exercise_2, exercise=TRUE, include=TRUE}
+# Sem pipe (tudo vai dentro da mesma função, lógica mais complexa)
+library(magrittr)
+round(mean(c(1, 2, 3, 4, 5)), 2)
+
+# Com pipe (mais legível)
+c(1, 2, 3, 4, 5) %>%  mean() %>%  round(2)
+```
+
+Sem o pipe, você precisa ler a expressão **“de dentro para fora”**:
+
+-   primeiro `c(1, 2, 3, 4, 5)`,
+-   depois `mean(...)`,
+-   depois `round(..., 2)`.
+
+Para expressões mais longas, essa **cascata de parênteses** rapidamente fica confusa e difícil de conferir ou editar.
+
+Com o pipe, a leitura muda: o código passa a ser lido **de cima para baixo, da esquerda para a direita**, quase como uma frase em português:
+
+-   pegue o vetor `c(1, 2, 3, 4, 5)`;
+-   **e então** calcule a média;
+-   **e então** arredonde com duas casas decimais.
+
+Atalho de teclado:
+
+-   No RStudio, use `Ctrl + Shift + M` (Windows/Linux) ou `Cmd + Shift + M` (Mac) para inserir o pipe. No contexto do nosso curso, o pipe é uma peça central da “gramática tidyverse”: ele permite encadear transformações em dados de pesquisa (como bases do Enade, Censo, RAIS etc.) de forma muito mais clara e reprodutível.
+
+## Hora de merendar: ingerindo **datasets** e **cuspindo** dataframes
+
+Chegou a hora de sair dos exemplos pequenininhos e começar a trabalhar com um **conjunto de dados real**, mais próximo do que você vai encontrar em pesquisa de fato.
+
+Aqui vale uma distinção importante: - **Dataset**: é o **conjunto de dados em si**, de forma genérica – pode estar em um CSV, Excel, SPSS, Stata etc.
+
+- Quando esse dataset é importado para o R, ele vira um **objeto em memória**.
+- Na base R, esse objeto costuma ser um **data frame** (`data.frame`).
+- Com o tidyverse/`readr`, ele normalmente vira um **tibble**, que é um **tipo especial de data frame**.
+
+Ou seja:\
+\> todo tibble é um data frame, mas nem todo data frame é um tibble.
+
+No nosso curso, vamos usar “dataset” para falar do **conjunto de dados** em sentido amplo (por exemplo, “o dataset do Enade”) e “tibble”/“data frame” para falar do **objeto R** que representa esse conjunto de dados na memória.
+
+No bloco de código abaixo, vamos **importar** o CSV `enade_uf_df_demo` e inspecionar sua estrutura com `tibble::glimpse()`:
+
+```{r exercise_3, exercise=TRUE}
+enade_uf_df_demo <- readr::read_csv2("data_demo/enade_uf_df_demo.csv")
+tibble::glimpse(enade_uf_df_demo)
+```
+
+Ao rodar o bloco acima, acontecem duas coisas importantes:
+
+1.  `readr::read_csv("data_demo/enade_uf_df_consolidado.csv")`
+    -   Lê o dataset em formato **CSV** que está na pasta `data_demo/`.
+    -   Cria em memória um **tibble** chamado `enade_uf_df_consolidado`.
+    -   O `readr` tenta **adivinhar o tipo de cada coluna** e mostra um resumo dessa detecção.
+2.  `tibble::glimpse(enade_uf_df_consolidado)`
+    -   Exibe, em formato **compacto e horizontal**, as principais informações sobre o tibble/data frame:
+        -   número de linhas e colunas (por exemplo, `Rows: 5658`, `Columns: 32`);
+        -   nome de cada coluna;
+        -   o **tipo de dado** (`dbl` para números, `chr` para texto etc.);
+        -   alguns valores de exemplo em cada coluna.
+
+Ao olhar para a saída do `glimpse()`, podemos observar:
+
+-   Muitas colunas (17 variáveis), misturando códigos (`co_ies`, `co_curso`), notas (`nt_fg`, `nt_ce`, `nt_ger`) e variáveis sociodemográficas (`tp_sexo`, `qe_i02`, `qe_i04`, `qe_i05`, `qe_i08`, `qe_i17`).\
+-   Tipos de coluna como:
+    -   `dbl` = número de ponto flutuante (notas, idades, códigos numéricos);
+    -   `chr` = texto (categorias, gabaritos, códigos de resposta).\
+-   Nomes mais “crípticos” (`tp_pr_ger`, `tp_pr_ob_ce`), que provavelmente vamos querer **documentar ou renomear** mais adiante.
+
+Podemos aproveitar esse primeiro contato com o tibble/data frame para algumas perguntas de leitura crítica:
+
+-   Quantas **observações** (linhas) e quantas **variáveis** (colunas) temos?
+-   Quais variáveis parecem mais importantes para perguntas em ciências sociais?
+-   Quais colunas são claramente categóricas, mesmo aparecendo como `chr`, e poderiam virar **fatores**?
+
+Não entrem em pânico: a ideia aqui **não é** entender cada coluna em detalhes ainda, e sim se acostumar com o ritual:
+
+-   ingerir um **dataset** (arquivo) com `readr::read_csv()`
+-   cuspir um **tibble/data frame** em R
+-   e fazer uma **primeira leitura estrutural** com `tibble::glimpse()`.
+
+Nos próximos blocos, vamos usar o **tidyverse** para filtrar, selecionar, transformar e resumir essas variáveis, conectando esse dataset às perguntas de pesquisa em ciências sociais.
+
+## Mergulhando no **tidyerse**
+
+O/a tibble acima trata-se de um recorte dos microdados do Exame Nacional de Desempenho do Estudante - Enade edições 2011, 2014 e 2017, anos em que o curso de Ciências Sociais foram avaliados. Além dos escores de notas, este exame coleta informações socieconômicas relevantes que podem ajudar a compreender melhor as diferenças de desempenho dos estudantes.
+
+No caso do Enade, a unidade de análise é o individúdo, por isso chamamos esse tipo de dataset de `microdado`. O `microdado` é a matéria prima do cientista social no universo da análise de dados. É esse tipo de dado que permite ao cientista social combinar `teoria` e `empiria` em suas análises, produzir relatórios, desenhar e avaliar políticas públicas e assim por diante.
+
+Para aplicar um tratamento adequado a um `tibble` de microdados, conhecer o que cada coluna armazena é fundamental. Para isso, as instituições que produzem esse tipo de dado disponibilizam, junto com o dataset, o `dicionário` de variáveis. Esse documento é descreve as classes das colunas e faz apontamentos técnicos importantes sobre a especificidade de coleta dos dados disponibilizados.
+
+Vamos começar essa jornada aprendendo os `verbos` primários de manipulação de um/a `tibble` no Rstudio. Como trata-se um/a `tibble` com um número considerável de colunas, vamos começar selecionando um conjunto específico de colunas.
+
+A função `select()` é o verbo primário para isso. Podemos também combinar essa função usando `funções auxiliares de seleção`:
+
+| Função              | Descrição                    |
+|---------------------|------------------------------|
+| `starts_with("x")`  | Colunas que começam com "x"  |
+| `ends_with("x")`    | Colunas que terminam com "x" |
+| `contains("x")`     | Colunas que contêm "x"       |
+| `everything()`      | Todas as colunas             |
+| `where(is.numeric)` | Colunas numéricas            |
+
+Ao ler o dicionário de variáveis do Enade, sabemos que as variáveis que começam com `qe..` dizem respeito as colunas que contém informações socioeconômicas.
+
+Para esse primeiro exercício vamos selecionar as colunas que começam com `qe`.
+
+```{r exercise_4, exercise=TRUE}
+#inspecionar objeto 
+tibble::glimpse(enade_uf_df_demo)
+# Selecionar variáveis específicas sem criar objeto 
+enade_uf_df_demo %>% 
+  dplyr::select(starts_with("qe")) %>% #parametro de seleção 
+  utils::head() #visualizar apenas as seis primeiras linhas
+
+
+#excluir colunas que contém "tp"
+enade_uf_df_demo %>% 
+   dplyr::select(-contains("tp")) 
+
+```
+
+## Filtrando Linhas com `dplyr::filter()`
+
+No módulo básico vimos como filtrar linhas usando a sintaxe do R base, por exemplo: `df[df$idade > 30 & df$sexo == "F", ]`
+
+Funciona, mas, à medida que as condições vão ficando mais complexas, o código com R base começa a ficar difícil de ler.
+
+Na gramática do **tidyverse**, a função `dplyr::filter()` resolve exatamente esse problema: ela permite escrever as condições de filtragem de forma mais **limpa e legível**, especialmente quando combinada com o pipe (`%>%`).
+
+A ideia geral é: \> pegue o data frame → **e então** filtre as linhas que atendem às condições → **e então** continue o fluxo de operações. A função `dplyr::filter()` seleciona linhas que atendem a condições anotadas na dentro da função:
+
+```{r exercise_66, exercise = TRUE}
+# Filtrar por uma condição
+enade_uf_df_demo %>% 
+  dplyr::filter(nu_idade > 30) %>% 
+  utils::head()
+
+# Múltiplas condições (E)
+enade_uf_df_demo %>% 
+  dplyr::filter(nu_idade > 30, tp_sexo == "F") %>% 
+  utils::head()
+
+# Condições OU
+enade_uf_df_demo %>% 
+  dplyr::filter(nu_ano == 2011 | nu_ano == 2017) %>% 
+  utils::head()
+
+# Usando %in%
+enade_uf_df_demo %>% 
+  dplyr::filter(nu_ano %in% c(2011, 2017)) %>% 
+  utils::head()
+```
+
+O que está acontecendo aqui?
+
+`enade_uf_df_demo %>%`: - Começamos com o nosso tibble/data frame (amostra do Enade no DF). - O pipe `%>%` passa esse objeto como primeiro argumento para a função seguinte.
+
+`filter(nu_idade > 30)`: - `dplyr::filter(nu_idade > 30)` - Em vez de escrever `enade_uf_df_demo[enade_uf_df_demo$nu_idade > 30, ]`, usamos uma sintaxe mais próxima da leitura em português: filtre onde `nu_idade > 30`.
+
+`dplyr::filter(nu_idade > 30 & tp_sexo == "F")`: - Quando colocamos várias condições separadas por vírgula, o filter() interpreta como E lógico (AND): `nu_idade > 30 E tp_sexo == "F"`. - Isso equivale a `nu_idade > 30 & tp_sexo == "F"`.
+
+`dplyr::filter(nu_ano == 2011 | nu_ano == 2017)` - `dplyr::filter(nu_ano == 2011 | nu_ano == 2017)`;
+
+`dplyr::filter(nu_ano %in% c(2011, 2017))` - Usa `%in%` como uma forma mais compacta de escrever o “OU em lista”: `nu_ano` pertence ao conjunto `{2011, 2017}`. - Essa forma escala melhor quando você tem muitos valores (por exemplo, vários anos, várias categorias de curso, etc.).
+
+### Cuidado com `=` vs `==`
+
+-   `=` é atribuição (usado em argumentos de função)
+-   `==` é comparação de igualdade (usado em condições)
+
+## Criando e Modificando Variáveis com `dplyr::mutate()`
+
+Até aqui, usamos o R base para criar novas colunas com a sintaxe `df$nova_variavel <- ...`.\
+Na gramática do **tidyverse**, a função `dplyr::mutate()` é a principal ferramenta para:
+
+-   **criar novas variáveis** a partir de colunas já existentes;
+-   **modificar** variáveis que já existem;
+-   fazer isso de forma encadeada, dentro de um fluxo com o pipe (`%>%`).
+
+A leitura é sempre algo como:
+
+> pegue o data frame → **e então** crie/modifique variáveis → **e então** selecione/continue o fluxo.
+
+Nos exemplos abaixo, usamos dados do **Enade DF** para:
+
+1.  Criar um rótulo mais legível para o sexo do estudante (`sexo_lbl`);
+2.  Criar uma variável categórica de faixa etária (`faixa_etaria`), a partir da idade.
+
+```{r exercise_6, exercise=TRUE}
+# Criar nova variável
+enade_uf_df_demo %>% 
+ dplyr::mutate(sexo_lbl = #lbl de "label", "rótulo 
+                 case_when(tp_sexo == "F" ~ "Feminino", #condição 1 - se tp_sexo == F, "Feminino"
+                           TRUE ~ "Masculino")) %>% #condição 2 - tudo que não for F, "Masculino"
+  dplyr::select(sexo_lbl, qe_i02, qe_i08, nt_ce) %>% 
+  utils::head()
+
+# Variável condicional
+enade_uf_df_demo %>% 
+  dplyr::mutate(faixa_etaria = 
+                  case_when(nu_idade < 24 ~ "Jovem", #condição 1 
+                            nu_idade < 60 ~ "Adulto",#condição 2 
+                            TRUE ~ "Idoso")) %>%  #condição 3 - tudo que estiver fora das condições anteriores, "Idoso"
+  dplyr::select(faixa_etaria, nu_idade, qe_i02, qe_i08, nt_ce) %>% 
+  utils::head()
+
+```
+
+O que está acontecendo aqui?
+
+`enade_uf_df_demo %>%` - Começamos com o tibble de demonstração do Enade no DF. - `pipe %>%` envia esse objeto como primeiro argumento para mutate().
+
+`dplyr::mutate(sexo_lbl = case_when(...))` - `mutate()` cria (ou substitui) a coluna sexo_lbl. - `dplyr::case_when()` funciona como um `“if... else if... else”` organizado: - se `tp_sexo == "F"`, então "Feminino"; caso contrário `(TRUE)`, "Masculino". - Saída: mantemos o código original `(tp_sexo)` e ganhamos uma coluna mais legível `(sexo_lbl)`, útil para tabelas e gráficos.
+
+`dplyr::select(sexo_lbl, qe_i02, qe_i08, nt_ce) %>% utils::head()` - `select()` escolhe apenas algumas colunas para inspecionar o resultado. - `head()` mostra as primeiras linhas, para conferirmos rapidamente se a transformação deu certo.
+
+No segundo exemplo, faixa_etaria é criada a partir de nu_idade: - se nu_idade `< 24`, rotulamos como "Jovem"; - se não for jovem e `nu_idade < 60`, rotulamos como "Adulto"; - tudo que sobrar entra como "Idoso" (condição final `TRUE`).
+
+Esse padrão `mutate() + case_when()` é extremamente útil em ciências sociais porque: - permite transformar variáveis numéricas em categorias analíticas (faixas de idade, faixas de renda, estratos de escolaridade etc.); - deixa explícitas, no código, as regras de recodificação, o que facilita a documentação e a reprodutibilidade; - se encaixa naturalmente no fluxo do `tidyverse`: - importar dados → filtrar casos → criar variáveis derivadas → resumir → visualizar.
+
+## Agrupando e Resumindo
+
+No módulo básico vimos como calcular médias, somas e contagens em vetores individuais.\
+Na prática, em ciências sociais, quase sempre queremos responder perguntas do tipo:
+
+-   qual é a **média de nota por sexo?**
+-   quantas pessoas há em cada **faixa etária por sexo?**
+-   qual é a **renda média por região, tipo de escola, cor/raça**, etc.?
+
+Na gramática do **tidyverse**, a dupla `dplyr::group_by()` + `dplyr::summarize()` é o coração desse tipo de análise descritiva por grupo.
+
+A leitura é:
+
+> pegue o data frame → **agrupue** por uma ou mais variáveis → **resuma** cada grupo com contagens, médias, proporções, etc.
+
+```{r exercise_7, exercise=TRUE}
+# Média no componente específico por sexo 
+tibble::glimpse(enade_uf_df_demo)
+enade_uf_df_demo %>%
+  dplyr::filter(!is.na(nt_ce)) %>% #filtra valores "NA"
+  dplyr::group_by(tp_sexo) %>% #agrupa por sexo 
+  dplyr::summarize(n = n(), #conta o número por grupo
+                   media_nota_ce = mean(nt_ce)) #calcula a média por grupo
+```
+
+1.  Exemplo 1
+
+`dplyr::filter(!is.na(nt_ce))`: - Remove os casos em que a nota em `nt_ce` está faltando (NA). Isso evita que os NA atrapalhem o cálculo da média.
+
+`dplyr::group_by(tp_sexo)` - Diz ao R: “a partir de agora, todas as operações de resumo serão feitas separadamente para cada valor de `tp_sexo` (por exemplo, "F" e "M").
+
+`dplyr::summarize(...)` - Cria um novo tibble “colapsado” por grupo, com uma linha por `tp_sexo`. - `n = dplyr::n()` conta quantas observações há em cada grupo. - `media_nota_ce = mean(nt_ce)` calcula a média da nota no componente específico (`nt_ce`) em cada grupo.
+
+A saída é uma tabela bem compacta, do tipo:
+
+| tp_sexo | n   | media_nota_ce |
+|---------|-----|---------------|
+| F       | ... | ...           |
+| M       | ... | ...           |
+
+```{r exercise_8, exercise=TRUE}
+# Cruzamento de duas variáveis
+enade_uf_df_demo %>%
+  dplyr::mutate(faixa_etaria = #aqui repetimos mutate() do último exercício
+                  case_when(nu_idade < 24 ~ "Jovem",
+                            nu_idade < 60 ~ "Adulto",
+                            TRUE ~ "Idoso")) %>% 
+  dplyr::group_by(faixa_etaria, tp_sexo) %>% # primeiro agrumento: faixa etária, segundo, sexo
+  dplyr::summarize(n = n(), #conta o número por grupo
+                   .groups = "drop") # descarta o parâmentro de agrupamento após o cáculo
+```
+
+2.  Exemplo 2
+
+-   Primeiro usamos `mutate()` + `case_when()` para criar a variável categórica faixa_etaria.
+
+-   Depois, `group_by(faixa_etaria, tp_sexo)` cria grupos para cada combinação de faixa etária e sexo: (por exemplo: Jovem–F, Jovem–M, Adulto–F, Adulto–M etc.).
+
+-   `summarize(n = n(), .groups = "drop")`:
+
+-   `n = n()` conta quantas pessoas há em cada combinação de grupo;
+
+-   `.groups = "drop"` diz ao `dplyr` para remover a informação de agrupamento na saída, evitando que os próximos passos continuem “herdando” o `group_by()` automaticamente.
+
+Esse tipo de tabela é o equivalente, no código, àquelas tabelas de frequência cruzada que você vê em relatórios de pesquisa: quantidade de casos por categoria de idade e sexo, por exemplo.
+
+Na prática, agrupar e resumir com `group_by() + summarize()` é a base de: - Tabelas descritivas por grupo (sexo, cor/raça, tipo de escola, região, turno etc.); - preparação de dados para gráficos de barras, linhas e mapas; - análises comparativas simples, mas essenciais, em Enade, Censo, RAIS e outras bases de dados nas ciências sociais.
+
+## Usando o pacote `furniture`
+
+Além do `dplyr` e de outras funções do tidyverse, existe uma família de pacotes voltados para **tabelas descritivas** “prontas para relatório”.\
+Um deles é o pacote **`furniture`**, que oferece a função `table1()` para gerar tabelas resumo de forma rápida e organizada.
+
+A ideia é simples:
+
+> pegue um data frame → escolha uma ou mais variáveis para descrever → **e então** peça ao `table1()` uma tabela descritiva, opcionalmente separada por grupos (sexo, cor/raça, tipo de escola etc.).
+
+No exemplo abaixo, usamos `table1()` com a base de demonstração do Enade:
+
+```{r exercise_9, exercise=TRUE}
+#| message: false
+library(furniture)
+
+# Tabela descritiva
+enade_uf_df_demo %>%
+  furniture::table1(qe_i02,
+                    splitby = ~ tp_sexo)
+```
+
+O que acontece aqui? - `library(furniture)`: - Carrega o pacote furniture, que contém a função `table1()`.
+
+-   `table1()`:
+
+-   Começamos com o tibble de demonstração do Enade no DF.
+
+-   O pipe `%>%` passa esse objeto para a próxima função.
+
+-   `furniture::table1(qe_i02, splitby = ~ tp_sexo)`:
+
+-   `qe_i02` é a variável que queremos descrever (variável `cor/raça` uma questão do questionário do estudante).
+
+-   O argumento `splitby = ~ tp_sexo` diz: construa a tabela separando os resultados por sexo `(tp_sexo)`.
+
+-   O `table1()` calcula automaticamente frequências, percentuais e formata a saída em uma tabela mais amigável para leitura e exportação.
+
+**Por que isso é útil no contexto do curso?** - Você consegue, com poucas linhas de código, produzir tabelas descritivas já “com cara de relatório”; - É especialmente útil para relatórios rápidos de pesquisa, TCCs e diagnósticos iniciais de bases como Enade, Censo ou RAIS;
+
+A lógica é a mesma que vimos com group_by() + summarize(), mas encapsulada em uma função que já cuida da apresentação da tabela para você.
+
+## Remodelando Dados
+
+Até aqui, trabalhamos sempre com data frames “reais” (como o Enade), já prontos para análise ou quase prontos.\
+Na prática, porém, **muita coisa que fazemos no R é preparar o formato dos dados**: depois de filtros, junções, recodificações etc., o resultado costuma ser um data frame que ainda precisa ser “remodelado” para se ajustar ao tipo de análise ou gráfico que vamos fazer.
+
+As funções `tidyr::pivot_longer()` e `tidyr::pivot_wider()` entram justamente nessa etapa de **tratamento intermediário**: elas não costumam ser aplicadas direto em bases cruas, mas sim em data frames que já são **output de algum processamento** (por exemplo, agregações por ano, por curso, por região, etc.).
+
+Como o tema é um pouco abstrato, neste ponto do curso vamos usar **datasets “mock”** (exemplos simulados), para focar apenas na lógica da transformação:
+
+-   Formato **largo** (*wide*): cada linha é um indivíduo e cada coluna guarda o valor dessa mesma variável em diferentes momentos (por exemplo, renda_2020, renda_2021, renda_2022).
+-   Formato **longo** (*long*): cada linha é uma observação, com colunas que separam o identificador (`id`), o “nome” da medida (`ano`) e o seu valor (`renda`).
+
+Essas transformações são fundamentais porque:
+
+-   muitos pacotes (como `ggplot2`) **esperam dados no formato longo**;
+-   certas rotinas de modelagem e de visualização funcionam melhor (ou só funcionam) quando os dados estão “empilhados” em vez de “espalhados” em várias colunas.
+
+Com isso em mente, vamos primeiro montar um exemplo em **formato largo**:
+
+### Formato Largo
+
+Cada linha é um indivíduo, cada coluna é uma observação diferente:
+
+```{r exercise_10, exercise=TRUE}
+df_largo <- base::data.frame(id = 1:5,
+                             renda_2020 = c(2500, 3000, 2800, 4500, 3200),
+                             renda_2021 = c(2700, 3100, 2900, 4800, 3400),
+                             renda_2022 = c(2900, 3300, 3100, 5100, 3600))
+df_largo
+```
+
+Em seguida, vamos aprender a:
+
+transformar esse data frame em formato longo com `tidyr::pivot_longer()`, e depois voltar para o formato largo com `tidyr::pivot_wider()`, como se estivéssemos “desempilhando” e “reempilhando” a mesma informação de formas diferentes, a depender da análise que queremos fazer.
+
+## Formato Longo
+
+O **formato longo** (*long*) é aquele em que **cada linha representa uma observação única** de uma variável, em um determinado “contexto” (por exemplo, pessoa-ano).\
+Em vez de ter várias colunas como `renda_2020`, `renda_2021`, `renda_2022`, temos:
+
+-   uma coluna de **identificador** (`id`),
+-   uma coluna que indica **qual ano** está sendo observado (`ano`),
+-   e uma coluna com o **valor da renda** naquele ano (`renda`).
+
+Esse é o formato preferido por funções como `ggplot2::ggplot()` e por muitos pacotes estatísticos.
+
+No exemplo abaixo, transformamos o `df_largo` para o formato longo usando `tidyr::pivot_longer()`:
+
+```{r exercise_11, exercise=TRUE}
+# Converter de largo para longo
+df_longo <- df_largo %>% 
+  tidyr::pivot_longer(cols = starts_with("renda"),
+               names_to = "ano",
+               values_to = "renda") %>% 
+  dplyr::mutate(ano = parse_number(ano))
+df_longo
+```
+
+O que está acontecendo aqui?
+
+ - `tidyr::pivot_longer(cols = starts_with("renda"), ...)` diz ao R:
+ -  pegue todas as colunas cujo nome começa com "renda" (ou seja, `renda_2020, renda_2021, renda_2022`) e empilhe essas colunas em duas: 
+ - ano: vai guardar o nome original da coluna (`"renda_2020", "renda_2021"`, ...); 
+ - renda: vai guardar os valores numéricos correspondentes em cada ano.
+ - `names_to = "ano"` cria a coluna ano com os nomes das colunas antigas.
+ - `values_to = "renda"` cria a coluna renda com os valores que estavam espalhados nas colunas de renda por ano.
+ - `dplyr::mutate(ano = readr::parse_number(ano))`
+ - A coluna ano vindo do `pivot_longer()` é texto (`"renda_2020", "renda_2021"`, ...).
+ - `readr::parse_number(ano)` extrai apenas o número, transformando isso em 2020, 2021, 2022 numéricos.
+
+Isso facilita ordenar anos, fazer gráficos com eixo temporal, calcular médias por ano etc.
+
+O resultado é um tibble `df_longo` em que cada linha representa: - uma pessoa (id) em um determinado ano (ano), com uma certa renda (renda).
+
+Esse tipo de estrutura é exatamente o que usamos em análises longitudinais e em gráficos de séries temporais, e é o formato favorito da maior parte da “gramática tidyverse”.
+
+## Converter de Longo para Largo
+
+Depois de “empilhar” os dados com `pivot_longer()` e trabalhar no formato longo, muitas vezes é útil **voltar ao formato largo**.\
+Isso pode ser necessário, por exemplo, para:
+
+-   enviar uma planilha mais intuitiva para alguém que não usa R;
+-   montar uma tabela-resumo em que cada ano fique em uma coluna;
+-   preparar uma saída para relatório ou apresentação.
+
+A função `tidyr::pivot_wider()` faz o caminho inverso: ela **espalha** as linhas de volta em colunas.
+
+```{r exercise_12, exercise=TRUE}
+# Voltar ao formato largo
+df_longo %>% 
+  tidyr::pivot_wider(names_from = ano,
+                    values_from = renda,
+                    names_prefix = "renda_")
+```
+
+O que está acontecendo aqui?
+
+ - `names_from = ano` diz ao R: use os valores da coluna ano (por exemplo, 2020, 2021, 2022) como nomes das novas colunas.
+ - `values_from = renda` indica que os valores que vão preencher essas novas colunas vêm da coluna renda.
+ - `names_prefix = "renda_"` adiciona o prefixo `"renda_"` aos nomes das colunas, resultando em renda_2020, renda_2021, renda_2022 etc.
+
+O resultado é um novo data frame em que voltamos a ter:
+
+ - uma linha por pessoa (id);
+ - uma coluna de renda para cada ano (renda_2020, renda_2021, renda_2022). 
+
+Ou seja: refazemos o caminho largo → longo → largo, entendendo que não existe um formato “certo” em absoluto, o formato longo é mais adequado para análise e visualização (especialmente com tidyverse), enquanto o formato largo costuma ser mais amigável para leitura e para certas apresentações em planilha.
+
+### Quando usar cada formato?
+
+-   **Largo**: Mais intuitivo para visualização humana
+-   **Longo**: Requerido para muitas análises (ggplot2, modelos mistos)
+
+## Juntando Conjuntos de Dados
+
+Frequentemente precisamos combinar dados de diferentes fontes. Isso acontece porque nem sempre os datasets que usamos como fonte primária contém todas as informações que precisamos. Para isso o `tidyverse` oferece um conjunto de funções para `joins`. 
+
+### Tipos de Join
+
+
+| Função       | Descrição                                  |
+|--------------|--------------------------------------------|
+| `left_join()`  | Mantém todas as linhas do primeiro dataset  |
+| `right_join()` | Mantém todas as linhas do segundo dataset   |
+| `inner_join()` | Mantém apenas linhas presentes em ambos     |
+| `full_join()`  | Mantém todas as linhas de ambos             |
+
+
+### Exemplo Prático
+
+```{r exercise_14, exercise=TRUE}
+# Juntar todos os nossos datasets
+df_completo <- demo_df %>% 
+  left_join(trab_df, by = "id") %>% 
+  left_join(bem_df, by = "id") %>% 
+  left_join(part_df, by = "id")
+
+head(df_completo)
+dim(df_completo)
+```
+
+## A variável-chave
+
+O argumento `by = "id"` especifica qual variável usar para fazer a correspondência. A variável deve existir em ambos os datasets.
+
+## Ordenando Dados
+
+Use `arrange()` para ordenar linhas:
+
+```{r exercise_15, exercise=TRUE}
+# Ordem crescente
+demo_df %>% 
+  arrange(idade) %>% 
+  head()
+
+# Ordem decrescente
+demo_df %>% 
+  arrange(desc(idade)) %>% 
+  head()
+
+# Múltiplas variáveis
+demo_df %>% 
+  arrange(regiao, desc(idade)) %>% 
+  head()
+```
+
+## Exercícios 
+
+### Exercício 1: Análise da PNAD
+
+Imagine que você tem dados da PNAD com as variáveis: `uf`, `sexo`, `idade`, `renda`, `escolaridade`.
+
+Escreva o código para:
+
+a)  Filtrar apenas pessoas da região Sudeste (UF = SP, RJ, MG, ES)
+b)  Calcular a renda média por sexo
+c)  Criar uma variável `salarios_minimos` dividindo renda por 1412
+
+### Exercício 2: Taxa de Homicídios
+
+Com os dados abaixo:
+
+```{r exercise_16, exercise=TRUE}
+atlas_violencia <- tibble(
+  estado = rep(c("SP", "RJ", "MG", "BA", "RS"), 3),
+  ano = rep(c(2019, 2020, 2021), each = 5),
+  homicidios = sample(1000:10000, 15),
+  populacao = rep(sample(5000000:45000000, 5), 3)
+) %>% 
+  mutate(taxa_homicidio = round((homicidios / populacao) * 100000, 1))
+```
+
+a)  Filtre apenas o ano de 2021
+b)  Ordene do estado mais violento para o menos violento
+c)  Calcule a taxa média por estado (considerando todos os anos)
+
+### Exercício 3: Remodelagem
+
+Transforme este dataset de formato largo para longo:
+
+```{r exercise_17, exercise=TRUE}
+pesquisa_painel <- tibble(
+  id = 1:10,
+  satisfacao_onda1 = sample(1:10, 10),
+  satisfacao_onda2 = sample(1:10, 10),
+  satisfacao_onda3 = sample(1:10, 10)
+)
+```
+
+## Resumo do Capítulo {.unnumbered}
+
+Neste capítulo, aprendemos:
+
+-   O **tidyverse** é um conjunto de pacotes para ciência de dados
+-   O **pipe** (`%>%`) encadeia operações de forma legível
+-   `select()` escolhe colunas, `filter()` escolhe linhas
+-   `mutate()` cria ou modifica variáveis
+-   `group_by()` + `summarize()` calcula estatísticas por grupo
+-   `pivot_longer()` e `pivot_wider()` remodelam dados
+-   Funções `*_join()` combinam múltiplos datasets
+
+No próximo capítulo, aprenderemos a compreender e descrever nossos dados usando estatísticas descritivas e visualizações.

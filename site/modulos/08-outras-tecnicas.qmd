@@ -1,0 +1,6 @@
+---
+title: "Outras Técnicas"
+subtitle: "Análise de mediação, SEM e introdução a Machine Learning"
+---
+
+{{< include ../../_shared/capitulos/08-outras-tecnicas.qmd >}}

@@ -1,65 +1,68 @@
 {
-  "sobre.qmd": {
-    "sobre.html": "bb40c9a3"
-  },
-  "index.qmd": {
-    "index.html": "5bcc8d49"
-  },
   "recursos/downloads.qmd": {
-    "downloads.html": "d28f466a"
-  },
-  "recursos/faq.qmd": {
-    "faq.html": "7853f250"
-  },
-  "recursos/links.qmd": {
-    "links.html": "67cde282"
-  },
-  "recursos/exercicios.qmd": {
-    "exercicios.html": "ba72049e"
-  },
-  "demonstracoes/index.qmd": {
-    "index.html": "6837e873"
-  },
-  "modulos/04-analises.qmd": {
-    "04-analises.html": "1652bb63"
-  },
-  "modulos/07-outras-tecnicas.qmd": {
-    "07-outras-tecnicas.html": "c1e36fb7"
-  },
-  "modulos/index.qmd": {
-    "index.html": "780ce395"
-  },
-  "modulos/09-visualizacao.qmd": {
-    "09-visualizacao.html": "d3f9bac7"
-  },
-  "modulos/08-funcoes.qmd": {
-    "08-funcoes.html": "20ee0202"
-  },
-  "modulos/10-textmining.qmd": {
-    "10-textmining.html": "2261afc5"
-  },
-  "modulos/02-tidyverse.qmd": {
-    "02-tidyverse.html": "242e1fcc"
-  },
-  "modulos/03-compreensao.qmd": {
-    "03-compreensao.html": "4c4b0267"
-  },
-  "modulos/01-basico.qmd": {
-    "01-basico.html": "a07f8527"
-  },
-  "modulos/05-glm.qmd": {
-    "05-glm.html": "3dee1a71"
-  },
-  "modulos/06-multinivel.qmd": {
-    "06-multinivel.html": "a089ea70"
-  },
-  "recursos/inicio-rapido.qmd": {
-    "inicio-rapido.html": "ba8968e5"
-  },
-  "recursos/glossario.qmd": {
-    "glossario.html": "ec8de7bd"
+    "downloads.html": "59d4d5fc"
   },
   "recursos/setup-completo.qmd": {
-    "setup-completo.html": "13a9b198"
+    "setup-completo.html": "2670249f"
+  },
+  "recursos/faq.qmd": {
+    "faq.html": "bc851c02"
+  },
+  "recursos/exercicios.qmd": {
+    "exercicios.html": "2ac19615"
+  },
+  "recursos/links.qmd": {
+    "links.html": "05374075"
+  },
+  "recursos/inicio-rapido.qmd": {
+    "inicio-rapido.html": "8c972a51"
+  },
+  "recursos/glossario.qmd": {
+    "glossario.html": "3fa38081"
+  },
+  "index.qmd": {
+    "index.html": "11b85cd3"
+  },
+  "modulos/07-multinivel.qmd": {
+    "07-multinivel.html": "fc4cc91b"
+  },
+  "modulos/10-visualizacao.qmd": {
+    "10-visualizacao.html": "e6f4a332"
+  },
+  "modulos/06-glm.qmd": {
+    "06-glm.html": "7a65cc4e"
+  },
+  "modulos/01-basico.qmd": {
+    "01-basico.html": "c3630474"
+  },
+  "modulos/index.qmd": {
+    "index.html": "2f19c916"
+  },
+  "modulos/04-compreensao.qmd": {
+    "04-compreensao.html": "12c1bb28"
+  },
+  "modulos/08-outras-tecnicas.qmd": {
+    "08-outras-tecnicas.html": "28c2b973"
+  },
+  "modulos/02-manipulando-dados.qmd": {
+    "02-manipulando-dados.html": "c50b259e"
+  },
+  "modulos/03-tidyverse.qmd": {
+    "03-tidyverse.html": "448383ad"
+  },
+  "modulos/11-textmining.qmd": {
+    "11-textmining.html": "02fdbb4d"
+  },
+  "modulos/05-analises.qmd": {
+    "05-analises.html": "a68e2596"
+  },
+  "modulos/09-funcoes.qmd": {
+    "09-funcoes.html": "fd182384"
+  },
+  "demonstracoes/index.qmd": {
+    "index.html": "20d27fc5"
+  },
+  "sobre.qmd": {
+    "sobre.html": "f2216137"
   }
 }

@@ -1,6 +1,0 @@
----
-title: "Compreendendo Dados"
-subtitle: "Estatísticas descritivas e visualizações exploratórias"
----
-
-{{< include ../../_shared/capitulos/03-compreensao.qmd >}}

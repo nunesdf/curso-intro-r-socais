@@ -1,0 +1,6 @@
+---
+title: "Manipulações básica de dados com a linguagem R"
+subtitle: "Manipulação de dados com readr e muito mais"
+---
+
+{{< include ../../_shared/capitulos/02-manipulando-dados.qmd >}}

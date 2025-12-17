@@ -4,23 +4,23 @@ title: "Sobre o Curso"
 
 ## O Curso
 
-**Introdução ao R para Ciências Sociais** é um curso prático desenvolvido para sociólogos e cientistas sociais que desejam incorporar análise quantitativa em suas pesquisas.
+**Introdução ao R para Ciências Sociais** é um curso prático desenvolvido por um sociológo e pensando para sociólogos e cientistas sociais que desejam incorporar análise quantitativa em suas pesquisas.
 
 ### Objetivos
 
 - Capacitar pesquisadores a realizar análises de dados de forma autônoma
 - Ensinar boas práticas de reprodutibilidade científica
-- Contextualizar técnicas estatísticas em problemas sociológicos reais
+- Contextualizar técnicas estatísticas em problemas sociológicos concretos 
 - Preparar alunos para trabalhar com bases de dados brasileiras
 
 ### Metodologia
 
 O curso utiliza uma abordagem **hands-on**, onde cada conceito é imediatamente aplicado em exemplos práticos. Todos os datasets são contextualizados para a realidade brasileira, incluindo:
 
-- Dados do **Atlas da Violência**
-- Indicadores do **PNAD**
-- Registros do **DATASUS**
-- Dados simulados de pesquisas sociológicas
+- Microdados da **Relação Anunal de Informações Sociais - RAIS**
+- Microdados do **Enade**
+- Microdados do **DATASUS**
+- Microdados **Censo da Educação Superior**
 
 ---
 
@@ -32,7 +32,7 @@ Professor e pesquisador com experiência em métodos quantitativos aplicados às
 
 ### Contato
 
-- GitHub: [@leomartinsjf](https://github.com/leomartinsjf)
+- GitHub: [@nunesdf](https://github.com/nunesdf)
 
 ---
 
@@ -44,7 +44,7 @@ Este material foi originalmente desenvolvido por **Tyson S. Barrett** (Utah Stat
 
 ### Tradução e Adaptação
 
-A versão atual foi traduzida para o português e completamente adaptada para o contexto da sociologia brasileira, com novos exemplos, datasets e módulos adicionais.
+A versão atual foi traduzida para o português e completamente adaptada para o contexto do problemas concreto da Sociologia brasileira no âmbito da análise de dados, com novos exemplos, datasets e módulos adicionais.
 
 ---
 

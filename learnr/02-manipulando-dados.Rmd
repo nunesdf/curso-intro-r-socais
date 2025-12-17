@@ -1,0 +1,408 @@
+---
+title: "02-manipulando-dados-com-a-linguagem-R"
+output: learnr::tutorial
+runtime: shiny_prerendered
+---
+
+```{r setup, include=FALSE}
+#install.packages("learnr")
+#install.packages("readr")
+#install.packages("dplyr")
+#install.packages("readxl")
+
+library(learnr)
+library(readr)
+library(dplyr)
+library(tibble)
+library(readxl)
+#vetores para os exercícios
+ df <- base::data.frame(id = 1:5,
+                 idade = c(25, 32, 45, 28, 51),
+                 sexo = c("F", "M", "F", "M", "F"),
+                 renda = c(2500, 4800, 3200, 5500, 2800),
+                 escolaridade = c(12, 16, 14, 18, 11))
+
+#dataframe mock
+# Criando dados simulado para usar a função "filter" do pacote "dplyr"
+df <- data.frame(id = 1:5,
+                 idade = c(25, 32, 45, 28, 51),
+                 sexo = c("F", "M", "F", "M", "F"),
+                 renda = c(2500, 4800, 3200, 5500, 2800),
+                 escolaridade = c(12, 16, 14, 18, 11))
+
+```
+
+## Objetivos de aprendizagem
+
+Ao final deste módulo, você será capaz de:
+
+- Explicar o que é um **data frame** em R e reconhecer sua importância para a análise de dados em ciências sociais.  
+- Criar data frames simples a partir de vetores e interpretar o papel de **linhas** (observações) e **colunas** (variáveis).  
+- Explorar a estrutura de um data frame usando funções da base R como `str()`, `head()`, `summary()`, `dim()`, `nrow()`, `ncol()` e `names()`.  
+- Acessar variáveis específicas de um data frame usando `df$variavel`, `df[["variavel"]]` e `df[, "variavel"]` / `df[, posição]`.  
+- Utilizar **operadores lógicos** (`>`, `<`, `==`, `!=`, `&`, `|`, `!`, `%in%`) para construir condições em filtros e testes.  
+- Filtrar linhas de um data frame com a sintaxe `df[condição, ]`, combinando múltiplas condições lógicas.  
+- Criar **novas variáveis** a partir de variáveis existentes, inclusive transformando variáveis numéricas em faixas categóricas com `ifelse()`.  
+- Importar dados de arquivos externos em diferentes formatos:  
+  - CSV com `read.csv()`, `readr::read_csv()` e `readr::read_csv2()`;  
+  - planilhas Excel com `readxl::read_excel()`;  
+  - objetos salvos em `.RData` com `save()` e `load()`.  
+- Exportar data frames para outros formatos para compartilhamento, usando `readr::write_csv2()` e `writexl::write_xlsx()`.  
+- Realizar uma **primeira exploração prática** de um conjunto de dados real: importar, inspecionar estrutura, identificar variáveis relevantes e calcular medidas simples (média, desvio padrão, contagens acima da média).
+
+## Data Frames
+
+Quando saímos do nível de vetores isolados e começamos a trabalhar com **tabelas de dados**, entramos no mundo dos **data frames**. Um data frame é a estrutura mais usada em R para análise de dados: cada **linha** representa uma observação (por exemplo, uma pessoa, um curso, um município) e cada **coluna** representa uma variável (idade, sexo, renda, escolaridade etc.). É nesse formato que, em geral, chegam as bases de pesquisas em ciências sociais.
+
+### Criando data frames
+
+No exemplo abaixo, criamos um pequeno data frame que simula dados de uma pesquisa sociológica:
+
+```{r exercise_6, exercise=TRUE}
+# Criando dados simulados de uma pesquisa sociológica
+ df <- base::data.frame(id = 1:5,
+                 idade = c(25, 32, 45, 28, 51),
+                 sexo = c("F", "M", "F", "M", "F"),
+                 renda = c(2500, 4800, 3200, 5500, 2800),
+                 escolaridade = c(12, 16, 14, 18, 11))
+df
+```
+Nesse exemplo:
+
+- `id` identifica cada pessoa (1 a 5);
+- `idade` guarda as idades em anos;
+- `sexo` indica o sexo (`"F"` ou `"M"`);
+- `renda` poderia representar a **renda mensal em reais**;
+- `escolaridade` poderia representar **anos de estudo concluídos**.
+
+Perceba que cada coluna é, na prática, um **vetor** (numérico ou de texto), e o data frame organiza esses vetores **lado a lado**, alinhando as observações linha a linha. É exatamente nesse tipo de estrutura que vamos aplicar, ao longo do curso, **inspeção, filtros, transformações, resumos e visualizações**.
+
+## Explorando data frames
+
+Antes de começar qualquer análise, é importante **explorar o data frame** para entender que informações ele contém. No bloco acima usamos um conjunto de funções da base R para fazer essa “varredura inicial”:
+
+- `utils::str(df)` mostra a **estrutura** do objeto: tipo (data frame/tibble), número de linhas e colunas, nome de cada variável, tipo de dado de cada uma e alguns valores de exemplo.  
+- `utils::head(df)` exibe as **primeiras linhas** do data frame, útil para ver “a cara” dos dados.  
+- `base::summary(df)` produz um **resumo estatístico**: para variáveis numéricas, mostra mínimo, quartis, mediana, média e máximo; para categóricas, mostra as frequências.  
+- `base::dim(df)`, `base::nrow(df)` e `base::ncol(df)` informam as **dimensões** do data frame: quantas linhas (observações) e quantas colunas (variáveis) ele possui.  
+- `base::names(df)` lista os **nomes das variáveis**, ajudando a conferir se estão claros e consistentes.  
+
+Essas funções formam um “kit básico de inspeção”: com poucas linhas de código você consegue ter uma visão geral do tamanho, da estrutura e do conteúdo do seu data frame antes de partir para filtros, gráficos e modelos.
+```{r exercise_7, exercise=TRUE}
+# Estrutura do data frame
+utils::str(df)
+
+# Primeiras linhas
+utils::head(df)
+
+# Resumo estatístico
+base::summary(df)
+
+# Dimensões (linhas x colunas)
+base::dim(df)
+base::nrow(df)
+base::ncol(df)
+
+# Nomes das variáveis
+base::names(df)
+```
+
+## Acessando variáveis
+
+Depois de conhecer a estrutura geral do data frame, o próximo passo é **acessar variáveis específicas** (colunas). No R, existem pelo menos três formas principais de fazer isso. A mais comum é usar o cifrão (`$`), como em `df$idade`, que pega diretamente a coluna `idade` do data frame `df`. Uma segunda forma é usar colchetes duplos `[[ ]]`, isto é, `df[["idade"]]`, que é especialmente útil quando o nome da coluna está guardado em um objeto (por exemplo, `nome_coluna <- "idade"; df[[nome_coluna]]`). Por fim, podemos usar a notação geral de índices com colchetes simples, `df[, "idade"]` (selecionando a coluna pelo nome) ou `df[, 2]` (selecionando a segunda coluna pela posição). Todas essas formas devolvem a mesma informação — a diferença está em qual delas é mais conveniente ou mais clara para o tipo de código que você está escrevendo.
+
+```{r exercise_8, exercise=TRUE}
+# Usando $
+df$idade
+
+# Usando [[ ]] para apontar o nome da coluna 
+df[["idade"]]
+
+# Usando [ , ] para apontar o nome da coluna 
+df[, "idade"]
+df[, 2]  # para apontar a  posição da coluna 
+```
+
+Em resumo, essas três formas de acessar variáveis (colunas) de um data frame fazem a mesma coisa, mas são usadas em contextos um pouco diferentes:
+
+`df$idade` é a forma mais comum e intuitiva. Funciona bem quando você está explorando os dados no console ou escrevendo código rápido. O RStudio ainda ajuda com auto-complete depois do \$, o que facilita bastante.
+
+-   `df[["idade"]]` é mais explícito e um pouco mais “formal”. É útil quando o nome da coluna está guardado em um objeto, por exemplo: Aqui você não poderia usar `df\$coluna`, porque o R entenderia literalmente “coluna” como nome da variável.
+-   `df[, "idade"] ou df[, 2]` usam a sintaxe geral de índices do R, em que o primeiro argumento é a linha e o segundo é a coluna.
+-   `df[, "idade"]` seleciona a coluna pelo nome;
+-   `df[, 2]` seleciona a coluna pela posição.
+
+Perceba que essa forma de acessar variáveis com `\$`, `[[]]` e `[ , ]` funciona bem em exemplos simples, mas o código pode ficar rápidamente mais complicado de ler e entender quando começamos a misturar muitas operações.
+
+Por exemplo, acessar uma coluna assim: `df$idade`, `df[, "idade"]` `df[[ "idade" ]]` ainda é tranquilo. Mas quando você precisa combinar várias condições e escolher várias colunas ao mesmo tempo, a sintaxe começa a ficar “poluída”. Vamos entender o porquê logo mais adiante.
+
+## Operadores lógicos
+
+Para filtrar linhas, criar condições e fazer testes em R, usamos **operadores lógicos**. Eles são a base de perguntas do tipo: “quem tem mais de 30 anos?”, “quem é mulher?”, “quem tem renda acima de 3000?”, “quem pertence a determinado grupo?”.
+
+Os principais operadores lógicos em R são:
+
+- Operadores de comparação:
+  - `>`  : maior que  
+  - `>=` : maior ou igual  
+  - `<`  : menor que  
+  - `<=` : menor ou igual  
+  - `==` : igual a  
+  - `!=` : diferente de  
+
+- Operadores lógicos para combinar condições:
+  - `&`  : **E** (AND) — ambas as condições precisam ser verdadeiras  
+  - `|`  : **OU** (OR) — pelo menos uma condição precisa ser verdadeira  
+  - `!`  : **NÃO** (NOT) — inverte verdadeiro/falso  
+
+- Operador para testar pertença a um conjunto:
+  - `%in%` : verifica se um valor pertence a um vetor de valores.
+
+## Filtrando linhas
+
+Filtrar linhas de um data frame é uma operação muito comum em R, especialmente quando estamos interessados em subconjuntos específicos de dados. Existem várias maneiras de filtrar dados no R, mas o princípio é sempre o mesmo: você define uma condição e seleciona apenas as linhas que atendem a essa condição.
+
+Aqui estão três exemplos de filtragem de linhas, usando a notação `df[condição, ]`, onde a condição é um teste lógico que determina quais linhas serão mantidas:
+
+```{r exercise_888, exercise=TRUE}
+#maiores de 30, mulheres, renda superior a 3.000,000
+df[df$idade > 30 & df$sexo == "F" & df$renda > 3000, c("id", "idade", "renda")]
+
+#exclusão de homens com idade 32, renda superior a 3.000,000
+df[df$idade !=32 & df$sexo == "M", c("id", "sexo", "renda")]
+
+#maiores de 25, mulheres, visualizando identificador, sexo e renda
+df[df$idade >25 & df$sexo == "F", c("id", "sexo", "renda")]
+```
+
+Nesse caso, estamos selecionando todas as linhas que antendem atendem à condição anotada no código, e o retorno devolve apenas essas linhas no saída do console.
+
+Ao rodar o bloco de código acima você está, na prática:
+
+-   escrevendo explicitamente todos os parâmetros na mão (linha, condição, colunas);
+-   repetindo o nome do data frame (df) e das variáveis várias vezes;
+-   misturando muitos símbolos `(\$, ==, &, vírgula, colchetes, aspas)` em um mesmo comando.
+
+É como se, a cada bloco de código, você estivesse recriando “na unha” uma função temporária, definindo manualmente quais argumentos entram e o que sai. Isso aumenta a chance de se perder no meio do caminho: um `\$` fora do lugar, uma coluna escrita errado ou uma vírgula a menos podem quebrar tudo.
+
+Por isso, à medida que o código vai ficando mais complexo, a forma mais segura e sustentável é usar funções bem definidas – nativas do R, de pacotes (como o `tidyverse`) ou criadas por você mesmo – em vez de montar tudo “na base dos colchetes”. Assim: - você otimiza a escrita do código, reaproveitando operações que se repetem; - já conhece claramente os parâmetros que cada função espera receber; - deixa o código mais legível, porque cada função expressa uma ação específica (filtrar, selecionar, agrupar, resumir etc.).
+
+Mais adiante, quando começarmos a usar funções como `filter()`, `select()` e o operador pipe `(%>%)`, você vai ver como essas ideias deixam o código muito mais fácil de ler e manter.
+
+## Criando novas variáveis
+
+Até agora, usamos o data frame apenas “como ele veio”: filtrando linhas e acessando colunas que já existiam. Mas, na prática, uma parte fundamental da análise de dados é criar novas variáveis a partir das que já temos. É como derivar novas informações a partir dos mesmos casos. No exemplo abaixo, fazemos duas coisas muito comuns:
+
+-   criamos uma variável contínua nova (renda_percapita);
+-   criamos uma variável categórica (faixa_etaria) a partir de uma variável numérica (idade).
+
+```{r exercise_10, exercise=TRUE}
+# Renda per capita (assumindo 3 pessoas por domicílio)
+df$renda_percapita <- df$renda / 3
+df
+
+# Faixa etária
+df$faixa_etaria <- ifelse(df$idade < 30, "Jovem",
+  ifelse(df$idade < 50, "Adulto", "Maduro"))
+df
+```
+
+No primeiro caso: - `df$renda` acessa a coluna renda; - dividimos essa coluna por 3;
+
+o saída é guardado em uma nova coluna chamada renda_percapita dentro de df. Ou seja, estamos aumentando o número de colunas do data frame: depois dessa linha, df passa a ter uma variável a mais.
+
+No segundo caso: - usamos a função ifelse() para transformar uma variável numérica (idade) em uma variável de faixas: - se idade `<30`  → "Jovem" - se não for jovem e idade `<50`  → "Adulto" - caso contrário → "Maduro"
+
+Essa é uma situação muito comum para nós cientistas sociais: você pega uma variável contínua (idade, renda, nota, tempo de serviço…) e transforma em categorias que fazem sentido para a análise e que tornam a visualização mais inteligível.
+
+Em resumo, quando escrevemos algo como `df$nova_variavel <- EXPRESSÃO_USANDO_VARIÁVEIS_EXISTENTES` estamos dizendo ao R:
+
+-   “Pegue esse data frame, calcule alguma coisa com as colunas que já existem e guarde o saída em uma nova variável.”
+-   Mais adiante, com o `tidyverse`, vamos fazer esse tipo de operação usando funções como `mutate()`, que deixam esse tipo de transformação ainda mais legível.
+
+Essa é uma situação muito comum: você pega uma variável contínua (idade, renda, nota, tempo de serviço…) e transforma em categorias que fazem sentido para a análise.
+
+## Importando Dados
+
+Na prática, raramente você precisará digitar dados manualmente. A maior parte dos dados que usamos em análise de dados vem de arquivos ou de bancos de dados. Portanto, aprender a importar dados de diferentes fontes é uma habilidade essencial para trabalhar com R.
+
+## Arquivos CSV
+
+Um dos formatos mais comuns e universais para armazenar dados é o CSV (Comma Separated Values), onde os dados são organizados em tabelas, com valores separados por vírgulas (ou outros delimitadores, como ponto e vírgula). Esses arquivos são amplamente usados porque são simples, legíveis e podem ser lidos por praticamente qualquer programa ou sistema.
+
+A seguir, mostramos duas maneiras de importar arquivos CSV para o R.
+
+### Usando a função base R:
+
+O R possui uma função interna, `read.csv()`, que pode ser usada para importar dados de arquivos CSV. No entanto, ela pode ser um pouco mais lenta quando lidamos com grandes volumes de dados.
+
+```{r exercise_12, exercise=TRUE}
+#| eval: false
+# Usando base R
+dados <- read.csv("meu_arquivo.csv")
+
+# Usando readr (mais rápido e robusto)
+library(readr)
+dados <- read_csv("meu_arquivo.csv")
+```
+
+Aqui, `meu_arquivo.csv` é o caminho do arquivo CSV que você quer importar para o R. O arquivo deve estar na mesma pasta do seu projeto ou você deve fornecer o `caminho relativo` para o arquivo.
+
+## Usando o pacote readr: oi, eu sou o readr, você tem alguma coisa pra eu merendar?
+
+O pacote readr oferece uma função chamada `read_csv()`, que é mais rápida e eficiente do que a função base, especialmente para grandes volumes de dados. Além disso, o readr lida automaticamente com os tipos de dados através da funcionalidade do parâmetro `guessing`, o que pode tornar a leitura do arquivo mais intuitiva.
+
+Primeiro, você precisa carregar o pacote `readr` e depois chamar a função `readr::read_csv()`. Essa função irá importar o arquivo CSV de forma mais eficiente, com menor chance de erro e com algumas funcionalidades extras, como a detecção automática de tipos de dados das colunas através do `guessing`.
+
+-   **Atenção ao separador decimal**
+
+No Brasil, usamos vírgula como separador decimal. Para isso existe a função `read_csv2`, que possui como `locale_default()` os seguintes parâmetros: `";"` como separador de valores e `","` como separador decimal (mesmo padrão europeu).
+
+```{r exercise_13, exercise=TRUE}
+#| eval: false
+# Para CSVs brasileiros
+dados <- read_csv2("arquivo.csv")  # Usa ; como separador de campo
+
+```
+
+## Arquivos do Excel
+
+Além de arquivos CSV, é muito comum que os dados estejam em planilhas do Excel, nos formatos *.xlsx ou* .xls. Em vez de copiar e colar dados manualmente, o R consegue ler diretamente essas planilhas e transformar cada aba (sheet) em um data frame.
+
+Para isso, usamos o pacote `readxl`, que foi feito especificamente para importar arquivos do Excel.
+
+```{r exercise_14, exercise=TRUE}
+#| eval: false
+library(readxl)
+dados <- readxl::read_excel("arquivo.xlsx", sheet = 1)
+```
+
+Ao rodar o bloco de código acima, acontecem três coisas importantes:
+
+1.  `library(readxl)`
+    -   Carrega o pacote `readxl`, que contém a função `read_excel()`.
+    -   Você precisa instalar o pacote uma vez (`install.packages("readxl")`) e depois carregar com `library()` sempre que for usar.
+    -   
+2.  `readxl::read_excel("arquivo.xlsx", sheet = 1)`
+    -   Diz ao R para ler o arquivo **"arquivo.xlsx"** que está na pasta do projeto.
+    -   O argumento `sheet = 1` indica que queremos importar a **primeira aba** da planilha.
+    -   Em vez de usar o número, você também pode usar o **nome da aba**, por exemplo:
+
+        ``` r
+        readxl::read_excel("arquivo.xlsx", sheet = "Dados_2018")
+        ```
+3.  `dados <- ...`
+    -   O saída da leitura é guardado no objeto `dados`, que passa a ser um **data frame/tibble** com as colunas e linhas da planilha selecionada.
+
+## Arquivos RData
+
+O RData é o formato nativo do R. O R também possui um formato nativo clássico para salvar e carregar objetos: os arquivos .RData. Eles permitem armazenar um ou vários objetos ao mesmo tempo (data frames, listas, vetores, modelos etc.) e depois recarregá-los em outra sessão.
+
+```{r exercise_17, exercise=TRUE}
+#| eval: false
+# Carregar
+base::load("dados.RData")
+
+# Salvar
+base::save (df, file = "meus_dados.RData")
+```
+
+Acontecem duas coisas importantes quando você roda o bloco acima:
+
+1.  `base::save(df, file = "meus_dados.RData")`:
+2.  Salva o objeto df em um arquivo chamado "meus_dados.RData" na pasta do projeto;
+3.  Você pode salvar mais de um objeto no mesmo arquivo, por exemplo:
+
+```{r exercise_177, exercise=TRUE}
+#| eval: false
+# Carregar
+base::save(df, outro_df, modelo, file = "objetos_analise.RData")
+```
+
+2.  `base::load("dados.RData")`:
+3.  Lê o arquivo "dados.RData" e recria no ambiente todos os objetos que foram salvos ali.
+4.  Esses objetos voltam com os mesmos nomes que tinham quando foram salvos.
+5.  Se já existirem objetos com esses nomes no seu ambiente, eles podem ser sobrescritos sem você perceber.
+
+Algumas observações úteis: - Arquivos `.RData` são úteis quando você quer guardar um conjunto de objetos relacionados (vários data frames, modelos, listas etc.) em um único arquivo. - Depois de carregar um `.RData`, todos os objetos ficam disponíveis normalmente para análise: você pode visualizar, filtrar, transformar e modelar como faria com qualquer outro objeto em R.
+
+## Exportando Dados em outros formatos
+
+Depois de fazer suas análises no R, é muito comum querer **exportar os saídas** para compartilhar com outras pessoas, enviar para uma equipe, anexar a relatórios ou abrir em outros programas (como Excel, LibreOffice, etc.).
+
+No exemplo abaixo, mostramos duas formas comuns de exportar um data frame `df`:\
+para **CSV** e para **Excel**.
+
+```{r exercise_18, exercise=TRUE}
+#| eval: false
+# Para CSV (formato separado por ponto e vírgula, compatível com Excel em PT-BR)
+library(readr)
+readr::write_csv2(df, "saídas.csv")
+
+# Para Excel
+library(writexl)
+writexl::write_xlsx(df, "saídas.xlsx")
+
+```
+
+Ao rodar o bloco acima, contecem duas coisas importantes: 1. `readr::write_csv2(df, "saídas.csv")`: - Usa a função `write_csv2` do pacote `readr` para salvar o data frame df em um arquivo chamado `saídas.csv`. - A variante `readr::write_csv2()` usa, por padrão, ponto e vírgula como separador e vírgula como separador de decimais, o que costuma ser mais amigável para o Excel configurado em português. - Diferente de `write.csv2()` da base R, a função do `readr` não escreve `row.names` por padrão, então você já obtém um arquivo sem coluna de nomes de linha “sobrando”.
+
+2.  `writexl::write_xlsx(df, "saídas.xlsx")`
+3.  Usa a função `write_xlsx()` do pacote `writexl` para salvar o mesmo data frame df em um arquivo do Excel `(.xlsx)`.
+4.  O arquivo gerado pode ser aberto diretamente no Excel, LibreOffice ou Google Sheets.
+5.  Não é preciso ter o Excel instalado para rodar essa função; quem precisa do Excel é só quem vai abrir o arquivo depois.
+
+**Algumas observações úteis:**
+
+-   É boa prática criar uma pasta específica para saídas, por exemplo outputs/ ou saídas/, e salvar os arquivos lá.
+
+### Exercício 1 – Importando e explorando dados reais
+
+Se você tem um arquivo de dados de pesquisa (por exemplo, um CSV, Excel ou outro formato tabular), tente:
+
+1. **Importar o arquivo para o R**  
+   - Para CSV, use algo como:
+     `library(readr)`
+     `dados <- readr::read_csv("seu_arquivo.csv")`
+   - Para Excel, use algo como:
+     `library(readxl)`
+     `dados <- readxl::read_excel("seu_arquivo.xlsx", sheet = 1)`
+     
+2. **Explorar a estrutura** do conjunto de dados com:
+  - `str(dados)`
+  - `head(dados)`
+  - `summary(dados)`
+
+3. **Indentificar:**
+
+- Quantas **linhas** e **colunas** o conjunto de dados possui  
+  (use `dim(dados)`, `nrow(dados)`, `ncol(dados)`);
+
+- Duas variáveis que pareçam importantes para uma **pergunta de pesquisa em ciências sociais**  
+  (por exemplo: idade, sexo, renda, tipo de escola, região).
+
+*(Opcional)* Escolher uma **variável numérica** e:
+
+- calcular a média com `mean()`;  
+- calcular o desvio padrão com `sd()`;  
+- verificar **quantos casos estão acima da média** usando operadores lógicos  
+  (por exemplo, `dados$variavel > mean(dados$variavel)` combinado com `sum()`).
+
+Esses exercícios simulam exatamente o tipo de fluxo que você encontrará em projetos reais:  
+**organizar vetores, montar data frames, trabalhar com fatores, filtrar casos e importar bases externas para análise.**
+
+## Resumo do Capítulo
+
+Neste capítulo, aprendemos que:
+
+-   Criação de **faixas categóricas** com `ifelse()`, por exemplo:
+    -   `faixa_etaria <- ifelse(idade < 30, "Jovem",\nifelse(idade < 50, "Adulto", "Maduro"))`
+-   Vimos como **importar dados de diferentes formatos**:
+    -   Arquivos **CSV** com `readr::read_csv()` e `readr::read_csv2()`;
+    -   Arquivos **Excel** com `readxl::read_excel()` (escolhendo a aba com o argumento `sheet`);
+    -   Conjuntos de objetos em **RData** com `save()` e `load()`.
+-   Também vimos como **exportar saídas** para compartilhar com outras pessoas:
+    -   `readr::write_csv2(df, "saídas.csv")`
+    -   `writexl::write_xlsx(df, "saídas.xlsx")`
+
+No próximo capítulo, vamos reorganizar essas ideias usando o `tidyverse`, aprendendo a escrever código mais legível e coerente com funções como `filter()`, `select()`, `mutate()` e com o uso do operador pipe.

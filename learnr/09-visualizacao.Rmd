@@ -1,0 +1,380 @@
+---
+title: "Visualização Avançada"
+output: learnr::tutorial
+runtime: shiny_prerendered
+---
+
+```{r setup, include=FALSE}
+library(learnr)
+```
+
+## Objetivos de Aprendizagem
+
+Ao final deste capítulo, você será capaz de:
+
+- Criar gráficos publicáveis com ggplot2
+- Usar cores e temas personalizados
+- Adicionar rótulos, legendas e anotações profissionais
+- Facetar gráficos para comparações
+- Combinar múltiplos gráficos
+- Salvar gráficos em alta resolução
+
+## A Filosofia do ggplot2
+
+> "O que há em comum entre ciência e arte é tentar ver profundamente - desenvolver estratégias de ver e mostrar."
+> --- Edward Tufte
+
+O `ggplot2` é baseado na **Gramática dos Gráficos**. Cada gráfico é construído em camadas:
+
+1. **Dados**: O data frame com suas variáveis
+2. **Estética (aes)**: Mapeamento de variáveis para propriedades visuais
+3. **Geometria (geom)**: Tipo de gráfico (pontos, linhas, barras)
+4. **Escalas**: Como valores são traduzidos visualmente
+5. **Coordenadas**: Sistema de coordenadas
+6. **Facetas**: Painéis para subgrupos
+7. **Tema**: Aparência geral
+
+```{r exercise_1, exercise=TRUE}
+#| message: false
+library(tidyverse)
+library(ggthemes)
+
+set.seed(123)
+n <- 200
+
+df <- data.frame(
+  id = 1:n,
+  alienacao = sample(0:27, n, replace = TRUE),
+  participacao = sample(0:100, n, replace = TRUE) + 0.5 * sample(0:27, n, replace = TRUE),
+  associacao = factor(sample(c(0, 1), n, replace = TRUE), 
+                      labels = c("Sem Assoc", "Com Assoc")),
+  regiao = sample(c("Sudeste", "Nordeste", "Sul", "Norte"), n, replace = TRUE)
+) %>% 
+  mutate(
+    alien2 = factor(ifelse(alienacao >= 15, "Alta", "Baixa"))
+  )
+```
+
+## Gráficos de Dispersão
+
+### Básico
+
+```{r exercise_2, exercise=TRUE}
+ggplot(df, aes(x = alienacao, y = participacao)) +
+  geom_point()
+```
+
+### Com cores e linha de tendência
+
+```{r exercise_3, exercise=TRUE}
+ggplot(df, aes(x = alienacao, y = participacao, color = associacao)) +
+  geom_jitter(alpha = 0.5) +
+  geom_smooth(method = "lm", se = FALSE) +
+  labs(
+    title = "Relação entre Alienação e Participação",
+    x = "Alienação Social",
+    y = "Participação Cívica",
+    color = "Associação"
+  ) +
+  theme_minimal()
+```
+
+## Boxplots
+
+```{r exercise_4, exercise=TRUE}
+ggplot(df, aes(x = associacao, y = participacao, fill = associacao)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(width = 0.2, alpha = 0.3) +
+  labs(
+    title = "Participação por Associação Comunitária",
+    x = "",
+    y = "Participação Cívica"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
+## Dica
+
+Adicionar `geom_jitter()` sobre boxplots mostra os dados brutos, dando mais contexto ao leitor.
+
+## Gráficos de Barras
+
+### Preparando dados resumidos
+
+```{r exercise_5, exercise=TRUE}
+dados_resumo <- df %>%
+  group_by(associacao, alien2) %>%
+  summarize(
+    Media = mean(participacao, na.rm = TRUE),
+    EP = sd(participacao, na.rm = TRUE) / sqrt(n()),
+    N = n(),
+    .groups = "drop"
+  )
+dados_resumo
+```
+
+### Barras com barras de erro
+
+```{r exercise_6, exercise=TRUE}
+ggplot(dados_resumo, aes(x = alien2, y = Media, fill = associacao)) +
+  geom_col(position = position_dodge(0.9)) +
+  geom_errorbar(
+    aes(ymin = Media - EP, ymax = Media + EP),
+    position = position_dodge(0.9),
+    width = 0.25
+  ) +
+  labs(
+    title = "Participação Média por Alienação e Associação",
+    x = "Nível de Alienação",
+    y = "Participação Cívica (Média ± EP)",
+    fill = "Associação"
+  ) +
+  theme_minimal()
+```
+
+## Gráficos de Linha
+
+Ideais para dados temporais ou ordenados:
+
+```{r exercise_7, exercise=TRUE}
+# Simular dados longitudinais
+df_tempo <- data.frame(
+  ano = rep(2015:2024, 2),
+  grupo = rep(c("Controle", "Tratamento"), each = 10),
+  valor = c(
+    cumsum(rnorm(10, 2, 1)),
+    cumsum(rnorm(10, 3, 1))
+  )
+)
+
+ggplot(df_tempo, aes(x = ano, y = valor, color = grupo, group = grupo)) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 3) +
+  labs(
+    title = "Evolução Temporal por Grupo",
+    x = "Ano",
+    y = "Valor",
+    color = "Grupo"
+  ) +
+  theme_minimal()
+```
+
+## Esquemas de Cores
+
+### Cores manuais
+
+```{r exercise_8, exercise=TRUE}
+ggplot(df, aes(x = associacao, y = participacao, fill = associacao)) +
+  geom_boxplot() +
+  scale_fill_manual(values = c("#E69F00", "#56B4E9")) +
+  theme_minimal()
+```
+
+### Paletas do RColorBrewer
+
+```{r exercise_9, exercise=TRUE}
+ggplot(df, aes(x = alien2, fill = regiao)) +
+  geom_bar(position = "dodge") +
+  scale_fill_brewer(palette = "Set2") +
+  labs(
+    title = "Distribuição por Alienação e Região",
+    x = "Alienação",
+    y = "Contagem",
+    fill = "Região"
+  ) +
+  theme_minimal()
+```
+
+### Paletas para daltonismo
+
+```{r exercise_10, exercise=TRUE}
+#| message: false
+library(viridis)
+
+ggplot(df, aes(x = alienacao, y = participacao, color = associacao)) +
+  geom_point() +
+  scale_color_viridis_d() +
+  theme_minimal()
+```
+
+## Temas
+
+### Temas prontos
+
+```{r exercise_11, exercise=TRUE}
+#| fig.width: 4
+#| fig.height: 3
+p <- ggplot(df, aes(x = alienacao, y = participacao, color = associacao)) +
+  geom_point(alpha = 0.6)
+
+p + theme_minimal() + ggtitle("theme_minimal()")
+p + theme_classic() + ggtitle("theme_classic()")
+p + theme_bw() + ggtitle("theme_bw()")
+```
+
+### Temas do ggthemes
+
+```{r exercise_12, exercise=TRUE}
+p + theme_economist() + ggtitle("Estilo Economist")
+p + theme_fivethirtyeight() + ggtitle("Estilo FiveThirtyEight")
+p + theme_tufte() + ggtitle("Estilo Tufte")
+```
+
+### Tema personalizado
+
+```{r exercise_13, exercise=TRUE}
+p +
+  theme(
+    legend.position = "bottom",
+    legend.background = element_rect(color = "lightgrey"),
+    panel.background = element_rect(fill = "grey99", color = "grey70"),
+    panel.grid.minor = element_blank(),
+    text = element_text(family = "sans", size = 11),
+    plot.title = element_text(face = "bold", size = 14)
+  )
+```
+
+## Rótulos e Anotações
+
+```{r exercise_14, exercise=TRUE}
+ggplot(df, aes(x = alienacao, y = participacao)) +
+  geom_point(aes(color = associacao), alpha = 0.6) +
+  labs(
+    title = "Alienação versus Participação Cívica",
+    subtitle = "Dados simulados de pesquisa sociológica",
+    x = "Alienação Social (0-27)",
+    y = "Participação Cívica (0-100)",
+    color = "Associação Comunitária",
+    caption = "Fonte: Dados simulados para ilustração"
+  ) +
+  theme_minimal()
+```
+
+### Anotações no gráfico
+
+```{r exercise_15, exercise=TRUE}
+ggplot(df, aes(x = alienacao, y = participacao)) +
+  geom_point(alpha = 0.5) +
+  geom_smooth(method = "lm", color = "red") +
+  annotate("text", x = 20, y = 90, 
+           label = "Tendência negativa", color = "red", size = 4) +
+  annotate("rect", xmin = 15, xmax = 27, ymin = 0, ymax = 30,
+           alpha = 0.2, fill = "orange") +
+  theme_minimal()
+```
+
+## Facetamento
+
+Crie painéis separados para cada subgrupo:
+
+```{r exercise_16, exercise=TRUE}
+#| fig.width: 10
+#| fig.height: 4
+ggplot(df, aes(x = alienacao, y = participacao, color = associacao)) +
+  geom_point(alpha = 0.6) +
+  geom_smooth(method = "lm", se = FALSE) +
+  facet_wrap(~regiao, ncol = 4) +
+  labs(
+    title = "Relação entre Alienação e Participação por Região",
+    x = "Alienação",
+    y = "Participação"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+```
+
+### Facet grid
+
+Para duas variáveis de facetamento:
+
+```{r exercise_17, exercise=TRUE}
+#| fig.width: 8
+#| fig.height: 6
+ggplot(df, aes(x = alienacao, y = participacao)) +
+  geom_point(alpha = 0.5) +
+  facet_grid(associacao ~ alien2) +
+  theme_minimal()
+```
+
+## Salvando Gráficos
+
+```{r exercise_18, exercise=TRUE}
+#| eval: false
+# Criar gráfico
+meu_grafico <- ggplot(df, aes(x = alienacao, y = participacao)) +
+  geom_point() +
+  theme_minimal()
+
+# Salvar em diferentes formatos
+ggsave("figura.png", meu_grafico, width = 8, height = 6, dpi = 300)
+ggsave("figura.pdf", meu_grafico, width = 8, height = 6)
+ggsave("figura.svg", meu_grafico, width = 8, height = 6)
+```
+
+## Resoluções para publicação
+
+- **Tela/Web**: 72-150 dpi
+- **Relatórios**: 150-200 dpi
+- **Publicação impressa**: 300+ dpi
+
+## Combinando Gráficos
+
+```{r exercise_19, exercise=TRUE}
+#| message: false
+library(patchwork)
+
+p1 <- ggplot(df, aes(x = participacao)) + 
+  geom_histogram(fill = "steelblue") + 
+  theme_minimal() +
+  ggtitle("Distribuição")
+
+p2 <- ggplot(df, aes(x = associacao, y = participacao)) + 
+  geom_boxplot(fill = "steelblue") + 
+  theme_minimal() +
+  ggtitle("Por Associação")
+
+p3 <- ggplot(df, aes(x = alienacao, y = participacao)) + 
+  geom_point(alpha = 0.5) + 
+  theme_minimal() +
+  ggtitle("Correlação")
+
+# Combinar
+(p1 | p2) / p3
+```
+
+## Exercícios {.unnumbered}
+
+### Exercício 1
+
+Crie um gráfico de dispersão com:
+
+- Cores por uma variável categórica
+- Linha de tendência por grupo
+- Tema FiveThirtyEight
+- Título e labels adequados
+
+### Exercício 2
+
+Faça um gráfico de barras com barras de erro mostrando a média e erro padrão de uma variável por dois grupos cruzados.
+
+### Exercício 3
+
+Combine três gráficos diferentes em uma única figura usando `patchwork`.
+
+## Resumo do Capítulo {.unnumbered}
+
+Neste capítulo, aprendemos:
+
+- `ggplot2` constrói gráficos em **camadas**
+- `aes()` mapeia variáveis para propriedades visuais
+- `geom_*()` define o tipo de gráfico
+- `scale_*()` controla cores, tamanhos, eixos
+- `theme_*()` define a aparência geral
+- `facet_*()` cria painéis para subgrupos
+- `ggsave()` exporta em alta qualidade
+- `patchwork` combina múltiplos gráficos
+
+Com essas ferramentas, você pode criar visualizações de qualidade para publicação!
+
+No próximo capítulo, exploraremos **Text Mining** para análise de dados textuais.

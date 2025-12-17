@@ -1,6 +1,0 @@
----
-title: "Modelos Lineares Generalizados"
-subtitle: "Regressão logística, Poisson e modelos beta"
----
-
-{{< include ../../_shared/capitulos/05-glm.qmd >}}

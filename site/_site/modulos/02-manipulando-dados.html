@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Manipulações básica de dados com a linguagem R – Introdução ao R para Ciências Sociais</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-597958c53c93a607afca12fd375c57ed.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-7ac2f9da8c2617a4fdd15004b4601015.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-597958c53c93a607afca12fd375c57ed.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-ee4cd1adaba0063467508ace71434c93.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-9b17389c8923c21492fe4f315b90cc96.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-ee4cd1adaba0063467508ace71434c93.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nenhum resultado",
+    "search-matching-documents-text": "documentos correspondentes",
+    "search-copy-link-title": "Copiar link para a busca",
+    "search-hide-matches-text": "Esconder correspondências adicionais",
+    "search-more-match-text": "mais correspondência neste documento",
+    "search-more-matches-text": "mais correspondências neste documento",
+    "search-clear-button-title": "Limpar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Procurar"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Introdução ao R para Ciências Sociais</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Procurar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Alternar de navegação" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Início</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-módulos" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Módulos</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-módulos">    
+        <li>
+    <a class="dropdown-item" href="../modulos/index.html">
+ <span class="dropdown-text">Visão Geral</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Parte I: Fundamentos</li>
+        <li>
+    <a class="dropdown-item" href="../modulos/01-basico.html">
+ <span class="dropdown-text">1. O Básico do R - parte 1</span></a>
+  </li>  
+        <li class="dropdown-header">Parte I: Manipulações básica de dados com a linguagem R</li>
+        <li>
+    <a class="dropdown-item" href="../modulos/02-manipulando-dados.html">
+ <span class="dropdown-text">2. O Básico do R - parte 2</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../modulos/03-tidyverse.html">
+ <span class="dropdown-text">3. Tidiverse</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../modulos/04-compreensao.html">
+ <span class="dropdown-text">4. Compreendendo Dados</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Parte II: Análises</li>
+        <li>
+    <a class="dropdown-item" href="../modulos/05-analises.html">
+ <span class="dropdown-text">5. Análises Básicas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../modulos/06-glm.html">
+ <span class="dropdown-text">6. Modelos Lineares Generalizados</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../modulos/07-multinivel.html">
+ <span class="dropdown-text">7. Modelos Multinível</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../modulos/08-outras-tecnicas.html">
+ <span class="dropdown-text">8. Outras Técnicas</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Parte III: Avançado</li>
+        <li>
+    <a class="dropdown-item" href="../modulos/09-funcoes.html">
+ <span class="dropdown-text">9. Funções</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../modulos/10-visualizacao.html">
+ <span class="dropdown-text">10. Visualização Avançada</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../modulos/11-textmining.html">
+ <span class="dropdown-text">11. Text Mining</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../demonstracoes/index.html"> 
+<span class="menu-text">Demonstrações</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-recursos" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Recursos</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-recursos">    
+        <li>
+    <a class="dropdown-item" href="../recursos/inicio-rapido.html">
+ <span class="dropdown-text">🚀 Início Rápido</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../recursos/setup-completo.html">
+ <span class="dropdown-text">🔧 Setup Completo</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../recursos/downloads.html">
+ <span class="dropdown-text">Downloads</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../recursos/exercicios.html">
+ <span class="dropdown-text">Exercícios</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../recursos/glossario.html">
+ <span class="dropdown-text">Glossário</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../recursos/faq.html">
+ <span class="dropdown-text">FAQ</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../recursos/links.html">
+ <span class="dropdown-text">Links Úteis</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../sobre.html"> 
+<span class="menu-text">Sobre</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/nunesdf/curso-intro-r-socais"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Nesta página</h2>
+   
+  <ul>
+  <li><a href="#data-frames" id="toc-data-frames" class="nav-link active" data-scroll-target="#data-frames">Data Frames</a>
+  <ul class="collapse">
+  <li><a href="#criando-data-frames" id="toc-criando-data-frames" class="nav-link" data-scroll-target="#criando-data-frames">Criando data frames</a></li>
+  </ul></li>
+  <li><a href="#explorando-data-frames" id="toc-explorando-data-frames" class="nav-link" data-scroll-target="#explorando-data-frames">Explorando data frames</a></li>
+  <li><a href="#acessando-variáveis" id="toc-acessando-variáveis" class="nav-link" data-scroll-target="#acessando-variáveis">Acessando variáveis</a></li>
+  <li><a href="#operadores-lógicos" id="toc-operadores-lógicos" class="nav-link" data-scroll-target="#operadores-lógicos">Operadores lógicos</a></li>
+  <li><a href="#filtrando-linhas" id="toc-filtrando-linhas" class="nav-link" data-scroll-target="#filtrando-linhas">Filtrando linhas</a></li>
+  <li><a href="#criando-novas-variáveis" id="toc-criando-novas-variáveis" class="nav-link" data-scroll-target="#criando-novas-variáveis">Criando novas variáveis</a></li>
+  <li><a href="#importando-dados" id="toc-importando-dados" class="nav-link" data-scroll-target="#importando-dados">Importando Dados</a></li>
+  <li><a href="#arquivos-csv" id="toc-arquivos-csv" class="nav-link" data-scroll-target="#arquivos-csv">Arquivos CSV</a>
+  <ul class="collapse">
+  <li><a href="#usando-a-função-base-r" id="toc-usando-a-função-base-r" class="nav-link" data-scroll-target="#usando-a-função-base-r">Usando a função base R:</a></li>
+  </ul></li>
+  <li><a href="#usando-o-pacote-readr-oi-eu-sou-o-readr-você-tem-alguma-coisa-pra-eu-merendar" id="toc-usando-o-pacote-readr-oi-eu-sou-o-readr-você-tem-alguma-coisa-pra-eu-merendar" class="nav-link" data-scroll-target="#usando-o-pacote-readr-oi-eu-sou-o-readr-você-tem-alguma-coisa-pra-eu-merendar">Usando o pacote readr: oi, eu sou o readr, você tem alguma coisa pra eu merendar?</a></li>
+  <li><a href="#arquivos-do-excel" id="toc-arquivos-do-excel" class="nav-link" data-scroll-target="#arquivos-do-excel">Arquivos do Excel</a></li>
+  <li><a href="#arquivos-rdata" id="toc-arquivos-rdata" class="nav-link" data-scroll-target="#arquivos-rdata">Arquivos RData</a></li>
+  <li><a href="#exportando-dados-em-outros-formatos" id="toc-exportando-dados-em-outros-formatos" class="nav-link" data-scroll-target="#exportando-dados-em-outros-formatos">Exportando Dados em outros formatos</a>
+  <ul class="collapse">
+  <li><a href="#exercício-1-importando-e-explorando-dados-reais" id="toc-exercício-1-importando-e-explorando-dados-reais" class="nav-link" data-scroll-target="#exercício-1-importando-e-explorando-dados-reais">Exercício 1 – Importando e explorando dados reais</a></li>
+  </ul></li>
+  <li><a href="#resumo-do-módulo" id="toc-resumo-do-módulo" class="nav-link" data-scroll-target="#resumo-do-módulo">Resumo do módulo</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title">Manipulações básica de dados com a linguagem R</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Código</button></div></div>
+<p class="subtitle lead">Manipulação de dados com readr e muito mais</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Objetivos de Aprendizagem
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Ao final deste módulo, você será capaz de:</p>
+<ul>
+<li>Explicar o que é um <strong>data frame</strong> em R e reconhecer sua importância para a análise de dados em ciências sociais.<br>
+</li>
+<li>Criar data frames simples a partir de vetores e interpretar o papel de <strong>linhas</strong> (observações) e <strong>colunas</strong> (variáveis).<br>
+</li>
+<li>Explorar a estrutura de um data frame usando funções da base R como <code>str()</code>, <code>head()</code>, <code>summary()</code>, <code>dim()</code>, <code>nrow()</code>, <code>ncol()</code> e <code>names()</code>.<br>
+</li>
+<li>Acessar variáveis específicas de um data frame.<br>
+</li>
+<li>Utilizar <strong>operadores lógicos</strong> (<code>&gt;</code>, <code>&lt;</code>, <code>==</code>, <code>!=</code>, <code>&amp;</code>, <code>|</code>, <code>!</code>, <code>%in%</code>) para construir condições em filtros e testes.<br>
+</li>
+<li>Filtrar linhas combinando múltiplas condições lógicas.<br>
+</li>
+<li>Criar <strong>novas variáveis</strong> a partir de variáveis existentes, inclusive transformando variáveis numéricas em faixas categóricas com <code>ifelse()</code>.<br>
+</li>
+<li>Importar dados de arquivos externos em diferentes formatos:
+<ul>
+<li>CSV com <code>read.csv()</code>, <code>readr::read_csv()</code> e <code>readr::read_csv2()</code>;<br>
+</li>
+<li>planilhas Excel com <code>readxl::read_excel()</code>;<br>
+</li>
+<li>objetos salvos em <code>.RData</code> com <code>save()</code> e <code>load()</code>.<br>
+</li>
+</ul></li>
+<li>Exportar data frames para outros formatos para compartilhamento, usando <code>readr::write_csv2()</code> e <code>writexl::write_xlsx()</code>.<br>
+</li>
+<li>Realizar uma <strong>primeira exploração prática</strong> de um conjunto de dados real: importar, inspecionar estrutura, identificar variáveis relevantes e calcular medidas simples (média, desvio padrão, contagens acima da média).</li>
+</ul>
+</div>
+</div>
+<section id="data-frames" class="level2">
+<h2 class="anchored" data-anchor-id="data-frames">Data Frames</h2>
+<p>Quando saímos do nível de vetores isolados e começamos a trabalhar com <strong>tabelas de dados</strong>, entramos no mundo dos <strong>data frames</strong>. Um data frame é a estrutura mais usada em R para análise de dados: cada <strong>linha</strong> representa uma observação (por exemplo, uma pessoa, um curso, um município) e cada <strong>coluna</strong> representa uma variável (idade, sexo, renda, escolaridade etc.). É nesse formato que, em geral, chegam as bases de pesquisas em ciências sociais.</p>
+<section id="criando-data-frames" class="level3">
+<h3 class="anchored" data-anchor-id="criando-data-frames">Criando data frames</h3>
+<p>No exemplo abaixo, criamos um pequeno data frame que simula dados de uma pesquisa sociológica:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Criando dados simulados de uma pesquisa sociológica</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a> df <span class="ot">&lt;-</span> base<span class="sc">::</span><span class="fu">data.frame</span>(<span class="at">id =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>                 <span class="at">idade =</span> <span class="fu">c</span>(<span class="dv">25</span>, <span class="dv">32</span>, <span class="dv">45</span>, <span class="dv">28</span>, <span class="dv">51</span>),</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>                 <span class="at">sexo =</span> <span class="fu">c</span>(<span class="st">"F"</span>, <span class="st">"M"</span>, <span class="st">"F"</span>, <span class="st">"M"</span>, <span class="st">"F"</span>),</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>                 <span class="at">renda =</span> <span class="fu">c</span>(<span class="dv">2500</span>, <span class="dv">4800</span>, <span class="dv">3200</span>, <span class="dv">5500</span>, <span class="dv">2800</span>),</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>                 <span class="at">escolaridade =</span> <span class="fu">c</span>(<span class="dv">12</span>, <span class="dv">16</span>, <span class="dv">14</span>, <span class="dv">18</span>, <span class="dv">11</span>))</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>df</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Nesse exemplo:</p>
+<ul>
+<li><code>id</code> identifica cada pessoa (1 a 5);</li>
+<li><code>idade</code> guarda as idades em anos;</li>
+<li><code>sexo</code> indica o sexo (<code>"F"</code> ou <code>"M"</code>);</li>
+<li><code>renda</code> poderia representar a <strong>renda mensal em reais</strong>;</li>
+<li><code>escolaridade</code> poderia representar <strong>anos de estudo concluídos</strong>.</li>
+</ul>
+<p>Perceba que cada coluna é, na prática, um <strong>vetor</strong> (numérico ou de texto), e o data frame organiza esses vetores <strong>lado a lado</strong>, alinhando as observações linha a linha. É exatamente nesse tipo de estrutura que vamos aplicar, ao longo do curso, <strong>inspeção, filtros, transformações, resumos e visualizações</strong>.</p>
+</section>
+</section>
+<section id="explorando-data-frames" class="level2">
+<h2 class="anchored" data-anchor-id="explorando-data-frames">Explorando data frames</h2>
+<p>Antes de começar qualquer análise, é importante <strong>explorar o data frame</strong> para entender que informações ele contém. No bloco acima usamos um conjunto de funções da base R para fazer essa “varredura inicial”:</p>
+<ul>
+<li><code>utils::str(df)</code> mostra a <strong>estrutura</strong> do objeto: tipo (data frame/tibble), número de linhas e colunas, nome de cada variável, tipo de dado de cada uma e alguns valores de exemplo.<br>
+</li>
+<li><code>utils::head(df)</code> exibe as <strong>primeiras linhas</strong> do data frame, útil para ver “a cara” dos dados.<br>
+</li>
+<li><code>base::summary(df)</code> produz um <strong>resumo estatístico</strong>: para variáveis numéricas, mostra mínimo, quartis, mediana, média e máximo; para categóricas, mostra as frequências.<br>
+</li>
+<li><code>base::dim(df)</code>, <code>base::nrow(df)</code> e <code>base::ncol(df)</code> informam as <strong>dimensões</strong> do data frame: quantas linhas (observações) e quantas colunas (variáveis) ele possui.<br>
+</li>
+<li><code>base::names(df)</code> lista os <strong>nomes das variáveis</strong>, ajudando a conferir se estão claros e consistentes.</li>
+</ul>
+<p>Essas funções formam um “kit básico de inspeção”: com poucas linhas de código você consegue ter uma visão geral do tamanho, da estrutura e do conteúdo do seu data frame antes de partir para filtros, gráficos e modelos.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Estrutura do data frame</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>utils<span class="sc">::</span><span class="fu">str</span>(df)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Primeiras linhas</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>utils<span class="sc">::</span><span class="fu">head</span>(df)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Resumo estatístico</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>base<span class="sc">::</span><span class="fu">summary</span>(df)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Dimensões (linhas x colunas)</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>base<span class="sc">::</span><span class="fu">dim</span>(df)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>base<span class="sc">::</span><span class="fu">nrow</span>(df)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>base<span class="sc">::</span><span class="fu">ncol</span>(df)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Nomes das variáveis</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>base<span class="sc">::</span><span class="fu">names</span>(df)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="acessando-variáveis" class="level2">
+<h2 class="anchored" data-anchor-id="acessando-variáveis">Acessando variáveis</h2>
+<p>Depois de conhecer a estrutura geral do data frame, o próximo passo é <strong>acessar variáveis específicas</strong> (colunas). No R, existem pelo menos três formas principais de fazer isso. A mais comum é usar o cifrão (<code>$</code>), como em <code>df$idade</code>, que pega diretamente a coluna <code>idade</code> do data frame <code>df</code>. Uma segunda forma é usar colchetes duplos <code>[[ ]]</code>, isto é, <code>df[["idade"]]</code>, que é especialmente útil quando o nome da coluna está guardado em um objeto (por exemplo, <code>nome_coluna &lt;- "idade"; df[[nome_coluna]]</code>). Por fim, podemos usar a notação geral de índices com colchetes simples, <code>df[, "idade"]</code> (selecionando a coluna pelo nome) ou <code>df[, 2]</code> (selecionando a segunda coluna pela posição). Todas essas formas devolvem a mesma informação — a diferença está em qual delas é mais conveniente ou mais clara para o tipo de código que você está escrevendo.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Usando $</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>df<span class="sc">$</span>idade</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Usando [[ ]] para apontar o nome da coluna </span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>df[[<span class="st">"idade"</span>]]</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Usando [ , ] para apontar o nome da coluna </span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>df[, <span class="st">"idade"</span>]</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>df[, <span class="dv">2</span>]  <span class="co"># para apontar a  posição da coluna </span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Em resumo, essas três formas de acessar variáveis (colunas) de um data frame fazem a mesma coisa, mas são usadas em contextos um pouco diferentes:</p>
+<p><code>df$idade</code> é a forma mais comum e intuitiva. Funciona bem quando você está explorando os dados no console ou escrevendo código rápido. O RStudio ainda ajuda com auto-complete depois do $, o que facilita bastante.</p>
+<ul>
+<li><code>df[["idade"]]</code> é mais explícito e um pouco mais “formal”. É útil quando o nome da coluna está guardado em um objeto, por exemplo: Aqui você não poderia usar <code>df\$coluna</code>, porque o R entenderia literalmente “coluna” como nome da variável.</li>
+<li><code>df[, "idade"] ou df[, 2]</code> usam a sintaxe geral de índices do R, em que o primeiro argumento é a linha e o segundo é a coluna.</li>
+<li><code>df[, "idade"]</code> seleciona a coluna pelo nome;</li>
+<li><code>df[, 2]</code> seleciona a coluna pela posição.</li>
+</ul>
+<p>Perceba que essa forma de acessar variáveis com <code>\$</code>, <code>[[]]</code> e <code>[ , ]</code> funciona bem em exemplos simples, mas o código pode ficar rápidamente mais complicado de ler e entender quando começamos a misturar muitas operações.</p>
+<p>Por exemplo, acessar uma coluna assim: <code>df$idade</code>, <code>df[, "idade"]</code> <code>df[[ "idade" ]]</code> ainda é tranquilo. Mas quando você precisa combinar várias condições e escolher várias colunas ao mesmo tempo, a sintaxe começa a ficar “poluída”. Vamos entender o porquê logo mais adiante.</p>
+</section>
+<section id="operadores-lógicos" class="level2">
+<h2 class="anchored" data-anchor-id="operadores-lógicos">Operadores lógicos</h2>
+<p>Para filtrar linhas, criar condições e fazer testes em R, usamos <strong>operadores lógicos</strong>. Eles são a base de perguntas do tipo: “quem tem mais de 30 anos?”, “quem é mulher?”, “quem tem renda acima de 3000?”, “quem pertence a determinado grupo?”.</p>
+<p>Os principais operadores lógicos em R são:</p>
+<ul>
+<li>Operadores de comparação:
+<ul>
+<li><code>&gt;</code> : maior que<br>
+</li>
+<li><code>&gt;=</code> : maior ou igual<br>
+</li>
+<li><code>&lt;</code> : menor que<br>
+</li>
+<li><code>&lt;=</code> : menor ou igual<br>
+</li>
+<li><code>==</code> : igual a<br>
+</li>
+<li><code>!=</code> : diferente de</li>
+</ul></li>
+<li>Operadores lógicos para combinar condições:
+<ul>
+<li><code>&amp;</code> : <strong>E</strong> (AND) — ambas as condições precisam ser verdadeiras<br>
+</li>
+<li><code>|</code> : <strong>OU</strong> (OR) — pelo menos uma condição precisa ser verdadeira<br>
+</li>
+<li><code>!</code> : <strong>NÃO</strong> (NOT) — inverte verdadeiro/falso</li>
+</ul></li>
+<li>Operador para testar pertença a um conjunto:
+<ul>
+<li><code>%in%</code> : verifica se um valor pertence a um vetor de valores.</li>
+</ul></li>
+</ul>
+</section>
+<section id="filtrando-linhas" class="level2">
+<h2 class="anchored" data-anchor-id="filtrando-linhas">Filtrando linhas</h2>
+<p>Filtrar linhas de um data frame é uma operação muito comum em R, especialmente quando estamos interessados em subconjuntos específicos de dados. Existem várias maneiras de filtrar dados no R, mas o princípio é sempre o mesmo: você define uma condição e seleciona apenas as linhas que atendem a essa condição.</p>
+<p>Aqui estão três exemplos de filtragem de linhas, usando a notação <code>df[condição, ]</code>, onde a condição é um teste lógico que determina quais linhas serão mantidas:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">#maiores de 30, mulheres, renda superior a 3.000,000</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>df[df<span class="sc">$</span>idade <span class="sc">&gt;</span> <span class="dv">30</span> <span class="sc">&amp;</span> df<span class="sc">$</span>sexo <span class="sc">==</span> <span class="st">"F"</span> <span class="sc">&amp;</span> df<span class="sc">$</span>renda <span class="sc">&gt;</span> <span class="dv">3000</span>, <span class="fu">c</span>(<span class="st">"id"</span>, <span class="st">"idade"</span>, <span class="st">"renda"</span>)]</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co">#exclusão de homens com idade 32, renda superior a 3.000,000</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>df[df<span class="sc">$</span>idade <span class="sc">!=</span><span class="dv">32</span> <span class="sc">&amp;</span> df<span class="sc">$</span>sexo <span class="sc">==</span> <span class="st">"M"</span>, <span class="fu">c</span>(<span class="st">"id"</span>, <span class="st">"sexo"</span>, <span class="st">"renda"</span>)]</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co">#maiores de 25, mulheres, visualizando identificador, sexo e renda</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>df[df<span class="sc">$</span>idade <span class="sc">&gt;</span><span class="dv">25</span> <span class="sc">&amp;</span> df<span class="sc">$</span>sexo <span class="sc">==</span> <span class="st">"F"</span>, <span class="fu">c</span>(<span class="st">"id"</span>, <span class="st">"sexo"</span>, <span class="st">"renda"</span>)]</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Nesse caso, estamos selecionando todas as linhas que antendem atendem à condição anotada no código, e o retorno devolve apenas essas linhas no saída do console.</p>
+<p>Ao rodar o bloco de código acima você está, na prática:</p>
+<ul>
+<li>escrevendo explicitamente todos os parâmetros na mão (linha, condição, colunas);</li>
+<li>repetindo o nome do data frame (df) e das variáveis várias vezes;</li>
+<li>misturando muitos símbolos <code>(\$, ==, &amp;, vírgula, colchetes, aspas)</code> em um mesmo comando.</li>
+</ul>
+<p>É como se, a cada bloco de código, você estivesse recriando “na unha” uma função temporária, definindo manualmente quais argumentos entram e o que sai. Isso aumenta a chance de se perder no meio do caminho: um <code>\$</code> fora do lugar, uma coluna escrita errado ou uma vírgula a menos podem quebrar tudo.</p>
+<p>Por isso, à medida que o código vai ficando mais complexo, a forma mais segura e sustentável é usar funções bem definidas – nativas do R, de pacotes (como o <code>tidyverse</code>) ou criadas por você mesmo – em vez de montar tudo “na base dos colchetes”. Assim: - você otimiza a escrita do código, reaproveitando operações que se repetem; - já conhece claramente os parâmetros que cada função espera receber; - deixa o código mais legível, porque cada função expressa uma ação específica (filtrar, selecionar, agrupar, resumir etc.).</p>
+<p>Mais adiante, quando começarmos a usar funções como <code>filter()</code>, <code>select()</code> e o operador pipe <code>(%&gt;%)</code>, você vai ver como essas ideias deixam o código muito mais fácil de ler e manter.</p>
+</section>
+<section id="criando-novas-variáveis" class="level2">
+<h2 class="anchored" data-anchor-id="criando-novas-variáveis">Criando novas variáveis</h2>
+<p>Até agora, usamos o data frame apenas “como ele veio”: filtrando linhas e acessando colunas que já existiam. Mas, na prática, uma parte fundamental da análise de dados é criar novas variáveis a partir das que já temos. É como derivar novas informações a partir dos mesmos casos. No exemplo abaixo, fazemos duas coisas muito comuns:</p>
+<ul>
+<li>criamos uma variável contínua nova (renda_percapita);</li>
+<li>criamos uma variável categórica (faixa_etaria) a partir de uma variável numérica (idade).</li>
+</ul>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Renda per capita (assumindo 3 pessoas por domicílio)</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>df<span class="sc">$</span>renda_percapita <span class="ot">&lt;-</span> df<span class="sc">$</span>renda <span class="sc">/</span> <span class="dv">3</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>df</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Faixa etária</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>df<span class="sc">$</span>faixa_etaria <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(df<span class="sc">$</span>idade <span class="sc">&lt;</span> <span class="dv">30</span>, <span class="st">"Jovem"</span>,</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ifelse</span>(df<span class="sc">$</span>idade <span class="sc">&lt;</span> <span class="dv">50</span>, <span class="st">"Adulto"</span>, <span class="st">"Maduro"</span>))</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>df</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>No primeiro caso: - <code>df$renda</code> acessa a coluna renda; - dividimos essa coluna por 3;</p>
+<p>o saída é guardado em uma nova coluna chamada renda_percapita dentro de df. Ou seja, estamos aumentando o número de colunas do data frame: depois dessa linha, df passa a ter uma variável a mais.</p>
+<p>No segundo caso: - usamos a função ifelse() para transformar uma variável numérica (idade) em uma variável de faixas: - se idade <code>&lt;30</code> → “Jovem” - se não for jovem e idade <code>&lt;50</code> → “Adulto” - caso contrário → “Maduro”</p>
+<p>Essa é uma situação muito comum para nós cientistas sociais: você pega uma variável contínua (idade, renda, nota, tempo de serviço…) e transforma em categorias que fazem sentido para a análise e que tornam a visualização mais inteligível.</p>
+<p>Em resumo, quando escrevemos algo como <code>df$nova_variavel &lt;- EXPRESSÃO_USANDO_VARIÁVEIS_EXISTENTES</code> estamos dizendo ao R:</p>
+<ul>
+<li>“Pegue esse data frame, calcule alguma coisa com as colunas que já existem e guarde o saída em uma nova variável.”</li>
+<li>Mais adiante, com o <code>tidyverse</code>, vamos fazer esse tipo de operação usando funções como <code>mutate()</code>, que deixam esse tipo de transformação ainda mais legível.</li>
+</ul>
+<p>Essa é uma situação muito comum: você pega uma variável contínua (idade, renda, nota, tempo de serviço…) e transforma em categorias que fazem sentido para a análise.</p>
+</section>
+<section id="importando-dados" class="level2">
+<h2 class="anchored" data-anchor-id="importando-dados">Importando Dados</h2>
+<p>Na prática, raramente você precisará digitar dados manualmente. A maior parte dos dados que usamos em análise de dados vem de arquivos ou de bancos de dados. Portanto, aprender a importar dados de diferentes fontes é uma habilidade essencial para trabalhar com R.</p>
+</section>
+<section id="arquivos-csv" class="level2">
+<h2 class="anchored" data-anchor-id="arquivos-csv">Arquivos CSV</h2>
+<p>Um dos formatos mais comuns e universais para armazenar dados é o CSV (Comma Separated Values), onde os dados são organizados em tabelas, com valores separados por vírgulas (ou outros delimitadores, como ponto e vírgula). Esses arquivos são amplamente usados porque são simples, legíveis e podem ser lidos por praticamente qualquer programa ou sistema.</p>
+<p>A seguir, mostramos duas maneiras de importar arquivos CSV para o R.</p>
+<section id="usando-a-função-base-r" class="level3">
+<h3 class="anchored" data-anchor-id="usando-a-função-base-r">Usando a função base R:</h3>
+<p>O R possui uma função interna, <code>read.csv()</code>, que pode ser usada para importar dados de arquivos CSV. No entanto, ela pode ser um pouco mais lenta quando lidamos com grandes volumes de dados.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Usando base R</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>dados <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"meu_arquivo.csv"</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Usando readr (mais rápido e robusto)</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readr)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>dados <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"meu_arquivo.csv"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Aqui, <code>meu_arquivo.csv</code> é o caminho do arquivo CSV que você quer importar para o R. O arquivo deve estar na mesma pasta do seu projeto ou você deve fornecer o <code>caminho relativo</code> para o arquivo.</p>
+</section>
+</section>
+<section id="usando-o-pacote-readr-oi-eu-sou-o-readr-você-tem-alguma-coisa-pra-eu-merendar" class="level2">
+<h2 class="anchored" data-anchor-id="usando-o-pacote-readr-oi-eu-sou-o-readr-você-tem-alguma-coisa-pra-eu-merendar">Usando o pacote readr: oi, eu sou o readr, você tem alguma coisa pra eu merendar?</h2>
+<p>O pacote readr oferece uma função chamada <code>read_csv()</code>, que é mais rápida e eficiente do que a função base, especialmente para grandes volumes de dados. Além disso, o readr lida automaticamente com os tipos de dados através da funcionalidade do parâmetro <code>guessing</code>, o que pode tornar a leitura do arquivo mais intuitiva.</p>
+<p>Primeiro, você precisa carregar o pacote <code>readr</code> e depois chamar a função <code>readr::read_csv()</code>. Essa função irá importar o arquivo CSV de forma mais eficiente, com menor chance de erro e com algumas funcionalidades extras, como a detecção automática de tipos de dados das colunas através do <code>guessing</code>.</p>
+<ul>
+<li><strong>Atenção ao separador decimal</strong></li>
+</ul>
+<p>No Brasil, usamos vírgula como separador decimal. Para isso existe a função <code>read_csv2</code>, que possui como <code>locale_default()</code> os seguintes parâmetros: <code>";"</code> como separador de valores e <code>","</code> como separador decimal (mesmo padrão europeu).</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Para CSVs brasileiros</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>dados <span class="ot">&lt;-</span> <span class="fu">read_csv2</span>(<span class="st">"arquivo.csv"</span>)  <span class="co"># Usa ; como separador de campo</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="arquivos-do-excel" class="level2">
+<h2 class="anchored" data-anchor-id="arquivos-do-excel">Arquivos do Excel</h2>
+<p>Além de arquivos CSV, é muito comum que os dados estejam em planilhas do Excel, nos formatos <em>.xlsx ou</em> .xls. Em vez de copiar e colar dados manualmente, o R consegue ler diretamente essas planilhas e transformar cada aba (sheet) em um data frame.</p>
+<p>Para isso, usamos o pacote <code>readxl</code>, que foi feito especificamente para importar arquivos do Excel.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readxl)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>dados <span class="ot">&lt;-</span> readxl<span class="sc">::</span><span class="fu">read_excel</span>(<span class="st">"arquivo.xlsx"</span>, <span class="at">sheet =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Ao rodar o bloco de código acima, acontecem três coisas importantes:</p>
+<ol type="1">
+<li><code>library(readxl)</code>
+<ul>
+<li>Carrega o pacote <code>readxl</code>, que contém a função <code>read_excel()</code>.</li>
+<li>Você precisa instalar o pacote uma vez (<code>install.packages("readxl")</code>) e depois carregar com <code>library()</code> sempre que for usar.</li>
+<li></li>
+</ul></li>
+<li><code>readxl::read_excel("arquivo.xlsx", sheet = 1)</code>
+<ul>
+<li><p>Diz ao R para ler o arquivo <strong>“arquivo.xlsx”</strong> que está na pasta do projeto.</p></li>
+<li><p>O argumento <code>sheet = 1</code> indica que queremos importar a <strong>primeira aba</strong> da planilha.</p></li>
+<li><p>Em vez de usar o número, você também pode usar o <strong>nome da aba</strong>, por exemplo:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>readxl<span class="sc">::</span><span class="fu">read_excel</span>(<span class="st">"arquivo.xlsx"</span>, <span class="at">sheet =</span> <span class="st">"Dados_2018"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div></li>
+</ul></li>
+<li><code>dados &lt;- ...</code>
+<ul>
+<li>O saída da leitura é guardado no objeto <code>dados</code>, que passa a ser um <strong>data frame/tibble</strong> com as colunas e linhas da planilha selecionada.</li>
+</ul></li>
+</ol>
+</section>
+<section id="arquivos-rdata" class="level2">
+<h2 class="anchored" data-anchor-id="arquivos-rdata">Arquivos RData</h2>
+<p>O RData é o formato nativo do R. O R também possui um formato nativo clássico para salvar e carregar objetos: os arquivos .RData. Eles permitem armazenar um ou vários objetos ao mesmo tempo (data frames, listas, vetores, modelos etc.) e depois recarregá-los em outra sessão.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Carregar</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>base<span class="sc">::</span><span class="fu">load</span>(<span class="st">"dados.RData"</span>)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Salvar</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>base<span class="sc">::</span><span class="fu">save</span> (df, <span class="at">file =</span> <span class="st">"meus_dados.RData"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Acontecem duas coisas importantes quando você roda o bloco acima:</p>
+<ol type="1">
+<li><code>base::save(df, file = "meus_dados.RData")</code>:</li>
+<li>Salva o objeto df em um arquivo chamado “meus_dados.RData” na pasta do projeto;</li>
+<li>Você pode salvar mais de um objeto no mesmo arquivo, por exemplo:</li>
+</ol>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Carregar</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>base<span class="sc">::</span><span class="fu">save</span>(df, outro_df, modelo, <span class="at">file =</span> <span class="st">"objetos_analise.RData"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ol start="2" type="1">
+<li><code>base::load("dados.RData")</code>:</li>
+<li>Lê o arquivo “dados.RData” e recria no ambiente todos os objetos que foram salvos ali.</li>
+<li>Esses objetos voltam com os mesmos nomes que tinham quando foram salvos.</li>
+<li>Se já existirem objetos com esses nomes no seu ambiente, eles podem ser sobrescritos sem você perceber.</li>
+</ol>
+<p>Algumas observações úteis: - Arquivos <code>.RData</code> são úteis quando você quer guardar um conjunto de objetos relacionados (vários data frames, modelos, listas etc.) em um único arquivo. - Depois de carregar um <code>.RData</code>, todos os objetos ficam disponíveis normalmente para análise: você pode visualizar, filtrar, transformar e modelar como faria com qualquer outro objeto em R.</p>
+</section>
+<section id="exportando-dados-em-outros-formatos" class="level2">
+<h2 class="anchored" data-anchor-id="exportando-dados-em-outros-formatos">Exportando Dados em outros formatos</h2>
+<p>Depois de fazer suas análises no R, é muito comum querer <strong>exportar os saídas</strong> para compartilhar com outras pessoas, enviar para uma equipe, anexar a relatórios ou abrir em outros programas (como Excel, LibreOffice, etc.).</p>
+<p>No exemplo abaixo, mostramos duas formas comuns de exportar um data frame <code>df</code>:<br>
+para <strong>CSV</strong> e para <strong>Excel</strong>.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Para CSV (formato separado por ponto e vírgula, compatível com Excel em PT-BR)</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readr)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>readr<span class="sc">::</span><span class="fu">write_csv2</span>(df, <span class="st">"saídas.csv"</span>)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Para Excel</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(writexl)</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>writexl<span class="sc">::</span><span class="fu">write_xlsx</span>(df, <span class="st">"saídas.xlsx"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Ao rodar o bloco acima, contecem duas coisas importantes: 1. <code>readr::write_csv2(df, "saídas.csv")</code>: - Usa a função <code>write_csv2</code> do pacote <code>readr</code> para salvar o data frame df em um arquivo chamado <code>saídas.csv</code>. - A variante <code>readr::write_csv2()</code> usa, por padrão, ponto e vírgula como separador e vírgula como separador de decimais, o que costuma ser mais amigável para o Excel configurado em português. - Diferente de <code>write.csv2()</code> da base R, a função do <code>readr</code> não escreve <code>row.names</code> por padrão, então você já obtém um arquivo sem coluna de nomes de linha “sobrando”.</p>
+<ol start="2" type="1">
+<li><code>writexl::write_xlsx(df, "saídas.xlsx")</code></li>
+<li>Usa a função <code>write_xlsx()</code> do pacote <code>writexl</code> para salvar o mesmo data frame df em um arquivo do Excel <code>(.xlsx)</code>.</li>
+<li>O arquivo gerado pode ser aberto diretamente no Excel, LibreOffice ou Google Sheets.</li>
+<li>Não é preciso ter o Excel instalado para rodar essa função; quem precisa do Excel é só quem vai abrir o arquivo depois.</li>
+</ol>
+<p><strong>Algumas observações úteis:</strong></p>
+<ul>
+<li>É boa prática criar uma pasta específica para saídas, por exemplo outputs/ ou saídas/, e salvar os arquivos lá.</li>
+</ul>
+<section id="exercício-1-importando-e-explorando-dados-reais" class="level3">
+<h3 class="anchored" data-anchor-id="exercício-1-importando-e-explorando-dados-reais">Exercício 1 – Importando e explorando dados reais</h3>
+<p>Se você tem um arquivo de dados de pesquisa (por exemplo, um CSV, Excel ou outro formato tabular), tente:</p>
+<ol type="1">
+<li><strong>Importar o arquivo para o R</strong>
+<ul>
+<li>Para CSV, use algo como: <code>library(readr)</code> <code>dados &lt;- readr::read_csv("seu_arquivo.csv")</code></li>
+<li>Para Excel, use algo como: <code>library(readxl)</code> <code>dados &lt;- readxl::read_excel("seu_arquivo.xlsx", sheet = 1)</code></li>
+</ul></li>
+<li><strong>Explorar a estrutura</strong> do conjunto de dados com:</li>
+</ol>
+<ul>
+<li><code>str(dados)</code></li>
+<li><code>head(dados)</code></li>
+<li><code>summary(dados)</code></li>
+</ul>
+<ol start="3" type="1">
+<li><strong>Indentificar:</strong></li>
+</ol>
+<ul>
+<li><p>Quantas <strong>linhas</strong> e <strong>colunas</strong> o conjunto de dados possui<br>
+(use <code>dim(dados)</code>, <code>nrow(dados)</code>, <code>ncol(dados)</code>);</p></li>
+<li><p>Duas variáveis que pareçam importantes para uma <strong>pergunta de pesquisa em ciências sociais</strong><br>
+(por exemplo: idade, sexo, renda, tipo de escola, região).</p></li>
+</ul>
+<p><em>(Opcional)</em> Escolher uma <strong>variável numérica</strong> e:</p>
+<ul>
+<li>calcular a média com <code>mean()</code>;<br>
+</li>
+<li>calcular o desvio padrão com <code>sd()</code>;<br>
+</li>
+<li>verificar <strong>quantos casos estão acima da média</strong> usando operadores lógicos<br>
+(por exemplo, <code>dados$variavel &gt; mean(dados$variavel)</code> combinado com <code>sum()</code>).</li>
+</ul>
+<p>Esses exercícios simulam exatamente o tipo de fluxo que você encontrará em projetos reais:<br>
+<strong>organizar vetores, montar data frames, trabalhar com fatores, filtrar casos e importar bases externas para análise.</strong></p>
+</section>
+</section>
+<section id="resumo-do-módulo" class="level2">
+<h2 class="anchored" data-anchor-id="resumo-do-módulo">Resumo do módulo</h2>
+<p>Neste módulo, saímos do nível dos vetores isolados e entramos no mundo dos <strong>data frames</strong>, a estrutura de dados mais importante para quem trabalha com pesquisas em ciências sociais no R.</p>
+<p>Vimos que:</p>
+<ul>
+<li><p>Um <strong>data frame</strong> organiza os dados em formato de <strong>tabela</strong>:</p>
+<ul>
+<li>cada <strong>linha</strong> representa uma observação (pessoa, curso, município, etc.);<br>
+</li>
+<li>cada <strong>coluna</strong> é uma variável (idade, sexo, renda, escolaridade, …).</li>
+</ul></li>
+<li><p>Aprendemos a:</p>
+<ul>
+<li><strong>criar</strong> um data frame a partir de vetores;</li>
+<li><strong>explorar</strong> sua estrutura com <code>str()</code>, <code>head()</code>, <code>summary()</code>, <code>dim()</code>, <code>nrow()</code>, <code>ncol()</code> e <code>names()</code>.</li>
+</ul></li>
+<li><p>Entendemos diferentes formas de <strong>acessar colunas</strong>:</p>
+<ul>
+<li><code>df$idade</code>,<br>
+</li>
+<li><code>df[["idade"]]</code>,<br>
+</li>
+<li><code>df[, "idade"]</code> e <code>df[, 2]</code>,<br>
+e discutimos em que situações cada uma é mais conveniente.</li>
+</ul></li>
+<li><p>Revisitamos os principais <strong>operadores lógicos</strong> (<code>&gt;</code>, <code>&lt;</code>, <code>==</code>, <code>!=</code>, <code>&amp;</code>, <code>|</code>, <code>!</code>, <code>%in%</code>) e vimos como eles são usados para construir condições de filtragem.</p></li>
+<li><p>Exercitamos a <strong>filtragem de linhas</strong> com a sintaxe <code>df[condição, ]</code>, combinando várias condições ao mesmo tempo para selecionar subconjuntos específicos de casos.</p></li>
+<li><p>Criamos <strong>novas variáveis</strong> a partir das existentes:</p>
+<ul>
+<li>transformações numéricas (como <code>renda_percapita &lt;- renda / 3</code>);<br>
+</li>
+<li>criação de faixas categóricas com <code>ifelse()</code> (por exemplo, faixas etárias).</li>
+</ul></li>
+<li><p>Aprendemos a <strong>importar dados</strong> de diferentes fontes:</p>
+<ul>
+<li>arquivos <strong>CSV</strong> com <code>read.csv()</code>, <code>readr::read_csv()</code> e <code>readr::read_csv2()</code>;<br>
+</li>
+<li>planilhas <strong>Excel</strong> com <code>readxl::read_excel()</code>;<br>
+</li>
+<li>conjuntos de objetos salvos em <strong>RData</strong> com <code>save()</code> e <code>load()</code>.</li>
+</ul></li>
+<li><p>Também vimos como <strong>exportar resultados</strong> para compartilhar com outras pessoas:</p>
+<ul>
+<li><code>readr::write_csv2(df, "saidas.csv")</code> para CSV;<br>
+</li>
+<li><code>writexl::write_xlsx(df, "saidas.xlsx")</code> para Excel.</li>
+</ul></li>
+</ul>
+<p>Em resumo, este módulo construiu o alicerce para o restante do curso: você agora sabe criar, inspecionar, filtrar, transformar, importar e exportar data frames. No próximo módulo, vamos reorganizar essas mesmas ideias usando o <strong>tidyverse</strong>, tornando o código mais legível e expressivo com funções como <code>filter()</code>, <code>select()</code>, <code>mutate()</code> e o uso do operador pipe <code>%&gt;%</code>.</p>
+
+
+<!-- -->
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiada");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiada");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
+        for (let i=0; i<detailsSrc.length; i++) {
+          const details = detailsSrc[i].parentElement;
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Código fonte</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Manipulações básica de dados com a linguagem R"</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Manipulação de dados com readr e muito mais"</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../../_shared/capitulos/02-manipulando-dados.qmd &gt;}}</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Universidade de Brasília | Dezembro 2025<br> Licença <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
